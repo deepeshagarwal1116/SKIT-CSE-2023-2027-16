@@ -342,7 +342,7 @@ The planned system will follow a layered architecture:
 
 &#x20;                   │       Backend        │
 
-&#x20;                   │ Java + Spring Boot   │
+&#x20;                   │       Node.js   │
 
 &#x20;                   └───────┬───────┬──────┘
 
@@ -355,7 +355,7 @@ The planned system will follow a layered architecture:
 &#x20;       ┌─────────────────┐          ┌─────────────────┐
 
 &#x20;       │   PostgreSQL    │          │    AI Service   │
-
+                  MongoDb
 &#x20;       │    Database     │          │    Integration  │
 
 &#x20;       └─────────────────┘          └─────────────────┘
@@ -396,9 +396,7 @@ The architecture may evolve as development progresses.
 
 
 
-\* Java
-
-\* Spring Boot
+\* Node.js
 
 \* REST APIs
 
@@ -409,7 +407,7 @@ The architecture may evolve as development progresses.
 
 
 \* PostgreSQL
-
+\* MongoDb
 
 
 \### AI
