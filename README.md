@@ -18,7 +18,7 @@ The planned platform will combine algorithm visualisation with complexity analys
 
 ### Algorithm Visualisation
 
-Planned algorithms include:
+Planned algorithms include :
 
 - Bubble sort, selection sort, insertion sort, merge sort, and quick sort
 - Linear search and binary search
