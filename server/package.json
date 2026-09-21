@@ -1,0 +1,29 @@
+{
+  "name": "algovisualizer-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "REST API for AlgoVisualizer: accounts, saved progress and the student tracker sheet (MongoDB Atlas)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "node --test",
+    "set-role": "node scripts/setRole.js"
+  },
+  "dependencies": {
+    "algo-visualizer": "file:..",
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.1",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.7.0",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.10.1",
+    "nodemailer": "^10.0.10",
+    "zod": "^3.25.76"
+  }
+}

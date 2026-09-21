@@ -1,0 +1,39 @@
+{
+  "name": "algo-visualizer",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/scanProgress.js && vite",
+    "build": "node scripts/scanProgress.js && vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "test": "node --test src/lib/progressMerge.test.js",
+    "server": "npm --prefix server run dev",
+    "dev:all": "concurrently -n web,api -c blue,green \"npm run dev\" \"npm run server\""
+  },
+  "dependencies": {
+    "@langchain/google-genai": "^1.0.0",
+    "@tailwindcss/vite": "^4.1.14",
+    "framer-motion": "^11.18.2",
+    "lucide-react": "^0.544.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-markdown": "^9.1.0",
+    "react-router-dom": "^7.9.3",
+    "react-syntax-highlighter": "^15.6.6",
+    "tailwindcss": "^4.1.14"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.38.0",
+    "@types/react": "^19.1.16",
+    "@types/react-dom": "^19.1.9",
+    "@vitejs/plugin-react": "^5.0.4",
+    "concurrently": "^9.1.0",
+    "eslint": "^9.36.0",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "eslint-plugin-react-refresh": "^0.4.22",
+    "globals": "^16.4.0",
+    "vite": "^7.1.9"
+  }
+}
