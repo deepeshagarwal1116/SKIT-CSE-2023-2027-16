@@ -34,31 +34,6 @@ import {
   Star,
 } from "lucide-react";
 
-import ArrayPage from "./Arrays/Arrays.jsx";
-import SlidingWindowsPage from "./SlidingWindows/SlidingWindows.jsx";
-import LinkedListPage from "./LinkedList/LinkedList.jsx";
-import StackPage from "./Stack/Stack.jsx";
-import TreesPage from "./Trees/Trees.jsx";
-import HeapsPage from "./Heaps/Heaps.jsx";
-import SearchingPage from "./Searching/Searching.jsx";
-import DesignPage from "./Design/Design.jsx";
-import RecursionPage from "./Recursion/Recursion.jsx";
-import SortingPage from "./Sorting/Sorting.jsx";
-import PathfindingPage from "./Pathfinding/Pathfinding.jsx";
-import { problems as PROBLEM_CATALOG } from "../search/catalog";
-import QueuePage from "./Queue/Queue.jsx";
-import BinarySearchPage from "./BinarySearch/BinarySearch.jsx";
-import DPPage from "./DynamicProgramming/DynamicProgramming.jsx";
-import ScrollToTop from "../components/ScrollToTop";
-import GraphsPage from "./Graphs/Graphs.jsx";
-import GreedyPage from "./GreedyAlgorithms/Greedy.jsx";
-import BacktrackingPage from "./Backtracking/Backtracking.jsx";
-import StringPage from "./Strings/Strings.jsx";
-import BitPage from "./BitManipulation/BitManipulation.jsx";
-import HashingPage from "./Hashing/Hashing.jsx";
-import MathsMiscPage from "./MathematicalMiscellaneous/MathematicalMiscellaneous.jsx";
-import StarredProblems from "./Starred/StarredProblems.jsx";
-import QuestDashboard from "./QuestDashboard.jsx";
 
 
 const AlgorithmCategories = ({ navigate }) => {
@@ -328,11 +303,7 @@ const AlgorithmCategories = ({ navigate }) => {
       category: c.page,
       keywords: [c.name.toLowerCase()],
     }));
-    const problemItems = PROBLEM_CATALOG.map((p) => ({
-      type: "problem",
-      ...p,
-    })).filter((p) => p.category && p.subpage); // Ensure items are valid
-    return [...categoryItems, ...problemItems];
+    return categoryItems;
   }, [categories]);
 
   const filtered = useMemo(() => {
@@ -708,87 +679,18 @@ const AlgorithmCategories = ({ navigate }) => {
 
 const HomePage = () => {
   const [page, setPage] = useState("home");
-  const [initialSubPage, setInitialSubPage] = useState(null);
   const navigate = (newPage) => {
     if (typeof newPage === "string") {
       setPage(newPage);
-      setInitialSubPage(null);
       return;
     }
     if (newPage && typeof newPage === "object" && newPage.page) {
       setPage(newPage.page);
-      setInitialSubPage(newPage.subpage || null);
     }
   };
 
   const renderPage = () => {
     switch (page) {
-      // ADD THE NEW CASE HERE
-      case "QuestDashboard":
-        return <QuestDashboard navigate={navigate} />;
-      case "Starred":
-        return <StarredProblems navigate={navigate} />;
-      case "Arrays":
-        return <ArrayPage navigate={navigate} initialPage={initialSubPage} />;
-      case "Strings":
-        return <StringPage navigate={navigate} initialPage={initialSubPage} />;
-      case "Hashing":
-        return <HashingPage navigate={navigate} initialPage={initialSubPage} />;
-      case "SlidingWindows":
-        return (
-          <SlidingWindowsPage
-            navigate={navigate}
-            initialPage={initialSubPage}
-          />
-        );
-      case "LinkedList":
-        return (
-          <LinkedListPage navigate={navigate} initialPage={initialSubPage} />
-        );
-      case "Stack":
-        return <StackPage navigate={navigate} initialPage={initialSubPage} />;
-      case "Sorting":
-        return <SortingPage navigate={navigate} initialPage={initialSubPage} />;
-      case "Searching":
-        return (
-          <SearchingPage navigate={navigate} initialPage={initialSubPage} />
-        );
-      case "Trees":
-        return <TreesPage navigate={navigate} initialPage={initialSubPage} />;
-      case "Design":
-        return <DesignPage navigate={navigate} initialPage={initialSubPage} />;
-      case "Queue":
-        return <QueuePage navigate={navigate} initialPage={initialSubPage} />;
-      case "BinarySearch":
-        return (
-          <BinarySearchPage navigate={navigate} initialPage={initialSubPage} />
-        );
-      case "Heaps":
-        return <HeapsPage navigate={navigate} initialPage={initialSubPage} />;
-      case "Recursion":
-        return (
-          <RecursionPage navigate={navigate} initialPage={initialSubPage} />
-        );
-      case "Pathfinding":
-        return (
-          <PathfindingPage navigate={navigate} initialPage={initialSubPage} />
-        );
-      case "Graphs":
-        return <GraphsPage navigate={navigate} initialPage={initialSubPage} />;
-      case "GreedyPage":
-        return <GreedyPage navigate={navigate} initialPage={initialSubPage} />;
-      case "BacktrackingPage":
-        return (
-          <BacktrackingPage navigate={navigate} initialPage={initialSubPage} />
-        );
-      case "DynamicProgramming":
-        return <DPPage navigate={navigate} initialPage={initialSubPage} />;
-      case "MathsMiscPage":
-        return (
-          <MathsMiscPage navigate={navigate} initialPage={initialSubPage} />
-        );
-      case "BitManipulation":
-        return <BitPage navigate={navigate} initialPage={initialSubPage} />;
       case "home":
       default:
         return <AlgorithmCategories navigate={navigate} />;
@@ -805,8 +707,6 @@ const HomePage = () => {
         </div>
 
         <div className="relative z-10">{children}</div>
-        <ScrollToTop />
-
         <style>{`
         .animated-gradient {
           background-size: 200% auto;
