@@ -4,9 +4,6 @@ import { useTheme } from "../context/ThemeContext.jsx";
 import Footer from "../components/Footer.jsx";
 import AccountChip from "../components/AccountChip.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
-import {Sun,Moon} from "lucide-react";
-import Footer from "../components/Footer.jsx";
-import AccountChip from "../components/AccountChip.jsx";
 import {
   ArrowLeft,
   Shapes,
