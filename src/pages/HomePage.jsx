@@ -1,9 +1,10 @@
-import React, { useState, useMemo, useRef } from "react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
 import { Sun, Moon, SearchCode, Sparkles } from "lucide-react";
 import { useTheme } from "../context/ThemeContext.jsx";
 import Footer from "../components/Footer.jsx";
 import AccountChip from "../components/AccountChip.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
+import { buildSearchIndex, rankSearchResults } from "../lib/searchUtils.js";
 import {
   ArrowLeft,
   Shapes,
@@ -297,56 +298,48 @@ import ScrollToTop from "../components/ScrollToTop";
     []
   );
 
-  // Build a lightweight search index for categories and problems
-  const SEARCH_INDEX = useMemo(() => {
-    const categoryItems = categories.map((c) => ({
-      type: "category",
-      label: c.name,
-      category: c.page,
-      keywords: [c.name.toLowerCase()],
-    }));
-    const problemItems = PROBLEM_CATALOG.map((p) => ({
-      type: "problem",
-      ...p,
-    })).filter((p) => p.category && p.subpage); // Ensure items are valid
-    return [...categoryItems, ...problemItems];
-  }, [categories]);
+  const SEARCH_INDEX = useMemo(() => buildSearchIndex(categories, PROBLEM_CATALOG), [categories]);
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return [];
-    const tokens = q.split(/\s+/);
-    const match = (item) => {
-      const hay = [
-        item.label.toLowerCase(),
-        item.category?.toLowerCase(),
-        ...(item.keywords || []),
-      ].join(" ");
-      return tokens.every((t) => hay.includes(t));
-    };
-    const results = SEARCH_INDEX.filter(match);
-    // Sort: exact prefix matches first, then by type (problem over category), then alphabetically
-    results.sort((a, b) => {
-      const ap = a.label.toLowerCase().startsWith(query.toLowerCase()) ? 0 : 1;
-      const bp = b.label.toLowerCase().startsWith(query.toLowerCase()) ? 0 : 1;
-      if (ap !== bp) return ap - bp;
-      if (a.type !== b.type) return a.type === "problem" ? -1 : 1;
-      return a.label.localeCompare(b.label);
-    });
-    return results.slice(0, 10);
-  }, [SEARCH_INDEX, query]);
+  const filtered = useMemo(() => rankSearchResults(SEARCH_INDEX, query), [SEARCH_INDEX, query]);
+
+  useEffect(() => {
+    setSelectedIndex(-1);
+  }, [query]);
 
   const handleSubmit = (e) => {
     e?.preventDefault?.();
-    const target = filtered[0];
+    const target = selectedIndex >= 0 && filtered[selectedIndex] ? filtered[selectedIndex] : filtered[0];
     if (!target) return;
+
     if (target.type === "category") {
       navigate(target.category);
     } else {
       navigate({ page: target.category, subpage: target.subpage });
     }
+
     setOpen(false);
     setQuery("");
+    setSelectedIndex(-1);
+  };
+
+  const handleSearchKeyDown = (event) => {
+    if (!open || !filtered.length) return;
+
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setSelectedIndex((current) => (current + 1) % filtered.length);
+    }
+
+    if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setSelectedIndex((current) => (current <= 0 ? filtered.length - 1 : current - 1));
+    }
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      setOpen(false);
+      setSelectedIndex(-1);
+    }
   };
 
   return (
@@ -404,6 +397,7 @@ import ScrollToTop from "../components/ScrollToTop";
                       setOpen(true);
                     }}
                     onFocus={() => setOpen(true)}
+                    onKeyDown={handleSearchKeyDown}
                     placeholder="Search problems or topics (e.g., LRU Cache, sliding window)"
                     className="w-full bg-transparent outline-none text-gray-200 placeholder:text-gray-500"
                     aria-label="Search problems or topics"
@@ -438,7 +432,10 @@ import ScrollToTop from "../components/ScrollToTop";
                             <li key={`${item.type}-${item.label}-${idx}`}>
                               <button
                                 type="button"
-                                className="w-full text-left px-4 py-3 hover:bg-gray-800/80 transition flex items-center gap-3"
+                                className={`w-full text-left px-4 py-3 transition flex items-center gap-3 ${
+                                  selectedIndex === idx ? "bg-blue-500/10 border-l-2 border-blue-400" : "hover:bg-gray-800/80"
+                                }`}
+                                onMouseEnter={() => setSelectedIndex(idx)}
                                 onClick={() => {
                                   if (item.type === "category") {
                                     navigate(item.category);
@@ -450,6 +447,7 @@ import ScrollToTop from "../components/ScrollToTop";
                                   }
                                   setOpen(false);
                                   setQuery("");
+                                  setSelectedIndex(-1);
                                 }}
                               >
                                 <span
@@ -687,6 +685,295 @@ const HomePage = () => {
   const { theme, toggleTheme } = useTheme();
   const { user } = useAuth();
   const [query, setQuery] = useState("");
+  const [open, setOpen] = useState(false);
+  const [selectedIndex, setSelectedIndex] = useState(-1);
+  const inputRef = useRef(null);
+
+  const categories = useMemo(
+    () => [
+      {
+        name: "DSA Quest Odyssey",
+        icon: Trophy,
+        description: "Unlock achievements, level up, track streaks, and test your knowledge on your Strivers DSA sheet!",
+        page: "QuestDashboard",
+        gradient: "from-violet-500 via-purple-500 to-pink-500",
+        iconBg: "bg-violet-500/20",
+        borderColor: "border-violet-500/30",
+        iconColor: "text-violet-400",
+      },
+      {
+        name: "Starred Topics",
+        icon: Star,
+        description: "Review your saved problems and topics for easy access.",
+        page: "Starred",
+        gradient: "from-yellow-400 to-amber-500",
+        iconBg: "bg-yellow-400/20",
+        borderColor: "border-yellow-400/30",
+        iconColor: "text-yellow-300",
+      },
+      {
+        name: "Sorting",
+        icon: ArrowDownUp,
+        description: "Arrange data efficiently using algorithms like QuickSort, MergeSort, and BubbleSort.",
+        page: "Sorting",
+        gradient: "from-amber-500 to-yellow-600",
+        iconBg: "bg-amber-500/20",
+        borderColor: "border-amber-500/30",
+        iconColor: "text-amber-400",
+      },
+      {
+        name: "Arrays",
+        icon: Brackets,
+        description: "Contiguous data, two-pointers, and traversals.",
+        page: "Arrays",
+        gradient: "from-sky-500 to-blue-600",
+        iconBg: "bg-sky-500/20",
+        borderColor: "border-sky-500/30",
+        iconColor: "text-sky-400",
+      },
+      {
+        name: "BinarySearch",
+        icon: SearchCode,
+        description: "Logarithmic time search in sorted data.",
+        page: "BinarySearch",
+        gradient: "from-teal-500 to-emerald-600",
+        iconBg: "bg-teal-500/20",
+        borderColor: "border-teal-500/30",
+        iconColor: "text-teal-400",
+      },
+      {
+        name: "Strings",
+        icon: Type,
+        description: "Text manipulation, pattern matching, and character operations.",
+        page: "Strings",
+        gradient: "from-purple-500 to-pink-600",
+        iconBg: "bg-purple-500/20",
+        borderColor: "border-purple-500/30",
+        iconColor: "text-purple-400",
+      },
+      {
+        name: "Searching",
+        icon: Search,
+        description: "Find elements using efficient search logic.",
+        page: "Searching",
+        gradient: "from-teal-500 to-emerald-600",
+        iconBg: "bg-teal-500/20",
+        borderColor: "border-teal-500/30",
+        iconColor: "text-teal-400",
+      },
+      {
+        name: "Hashing",
+        icon: Hash,
+        description: "Key-value pairs, hash maps, and collision resolution.",
+        page: "Hashing",
+        gradient: "from-red-500 to-orange-600",
+        iconBg: "bg-red-500/20",
+        borderColor: "border-red-500/30",
+        iconColor: "text-red-400",
+      },
+      {
+        name: "Linked List",
+        icon: GitBranch,
+        description: "Nodes, pointers, cycle detection, and list manipulation.",
+        page: "LinkedList",
+        gradient: "from-blue-500 to-indigo-600",
+        iconBg: "bg-blue-500/20",
+        borderColor: "border-blue-500/30",
+        iconColor: "text-blue-400",
+      },
+      {
+        name: "Recursion",
+        icon: Repeat,
+        description: "Solve problems by breaking them into smaller instances.",
+        page: "Recursion",
+        gradient: "from-indigo-500 to-blue-600",
+        iconBg: "bg-indigo-500/20",
+        borderColor: "border-indigo-500/30",
+        iconColor: "text-indigo-400",
+      },
+      {
+        name: "Bit Manipulation",
+        icon: Binary,
+        description: "Work with data at the binary level for ultimate efficiency.",
+        page: "BitManipulation",
+        gradient: "from-slate-500 to-gray-600",
+        iconBg: "bg-slate-500/20",
+        borderColor: "border-slate-500/30",
+        iconColor: "text-slate-400",
+      },
+      {
+        name: "Stack",
+        icon: Layers,
+        description: "LIFO-based problems, expression evaluation, and histograms.",
+        page: "Stack",
+        gradient: "from-violet-500 to-purple-600",
+        iconBg: "bg-violet-500/20",
+        borderColor: "border-violet-500/30",
+        iconColor: "text-violet-400",
+      },
+      {
+        name: "Queue",
+        icon: ArrowRightLeft,
+        description: "FIFO principle, breadth-first search, and schedulers.",
+        page: "Queue",
+        gradient: "from-cyan-500 to-blue-600",
+        iconBg: "bg-cyan-500/20",
+        borderColor: "border-cyan-500/30",
+        iconColor: "text-cyan-400",
+      },
+      {
+        name: "Sliding Window",
+        icon: ScanLine,
+        description: "Optimize subarray processing with two-pointer window logic.",
+        page: "SlidingWindows",
+        gradient: "from-fuchsia-500 to-violet-600",
+        iconBg: "bg-fuchsia-500/20",
+        borderColor: "border-fuchsia-500/30",
+        iconColor: "text-fuchsia-400",
+      },
+      {
+        name: "Heaps",
+        icon: Workflow,
+        description: "Prioritize data with heaps, priority queues, and ordering tricks.",
+        page: "Heaps",
+        gradient: "from-orange-500 to-amber-600",
+        iconBg: "bg-orange-500/20",
+        borderColor: "border-orange-500/30",
+        iconColor: "text-orange-400",
+      },
+      {
+        name: "Trees",
+        icon: Share2,
+        description: "Navigate rooted structures, traversals, and recursive reasoning.",
+        page: "Trees",
+        gradient: "from-emerald-500 to-green-600",
+        iconBg: "bg-emerald-500/20",
+        borderColor: "border-emerald-500/30",
+        iconColor: "text-emerald-400",
+      },
+      {
+        name: "Graphs",
+        icon: Network,
+        description: "Represent connections, traversals, and shortest-path problems.",
+        page: "Graphs",
+        gradient: "from-sky-500 to-cyan-600",
+        iconBg: "bg-sky-500/20",
+        borderColor: "border-sky-500/30",
+        iconColor: "text-sky-400",
+      },
+      {
+        name: "Pathfinding",
+        icon: Navigation,
+        description: "Traverse graphs efficiently with BFS, DFS, and shortest-path logic.",
+        page: "Pathfinding",
+        gradient: "from-indigo-500 to-blue-600",
+        iconBg: "bg-indigo-500/20",
+        borderColor: "border-indigo-500/30",
+        iconColor: "text-indigo-400",
+      },
+      {
+        name: "Greedy",
+        icon: Target,
+        description: "Choose locally optimal moves to solve global optimization problems.",
+        page: "GreedyPage",
+        gradient: "from-lime-500 to-green-600",
+        iconBg: "bg-lime-500/20",
+        borderColor: "border-lime-500/30",
+        iconColor: "text-lime-400",
+      },
+      {
+        name: "Backtracking",
+        icon: CheckCircle,
+        description: "Explore possibilities recursively and prune invalid branches.",
+        page: "BacktrackingPage",
+        gradient: "from-pink-500 to-rose-600",
+        iconBg: "bg-pink-500/20",
+        borderColor: "border-pink-500/30",
+        iconColor: "text-pink-400",
+      },
+      {
+        name: "Dynamic Programming",
+        icon: Zap,
+        description: "Break down complex problems into overlapping subproblems and optimal states.",
+        page: "DynamicProgramming",
+        gradient: "from-violet-500 to-purple-600",
+        iconBg: "bg-violet-500/20",
+        borderColor: "border-violet-500/30",
+        iconColor: "text-violet-400",
+      },
+      {
+        name: "Data Structures",
+        icon: Layers,
+        description: "Build and reason about custom structures like trees, heaps, and maps.",
+        page: "Design",
+        gradient: "from-orange-500 to-red-600",
+        iconBg: "bg-orange-500/20",
+        borderColor: "border-orange-500/30",
+        iconColor: "text-orange-400",
+      },
+      {
+        name: "Mathematical & Miscellaneous",
+        icon: Calculator,
+        description: "Master the numerical foundations and essential utilities for efficient problem-solving.",
+        page: "MathsMiscPage",
+        gradient: "from-blue-500 to-cyan-600",
+        iconBg: "bg-blue-500/20",
+        borderColor: "border-blue-500/30",
+        iconColor: "text-blue-400",
+      },
+    ],
+    []
+  );
+
+  const SEARCH_INDEX = useMemo(() => buildSearchIndex(categories, PROBLEM_CATALOG), [categories]);
+
+  const filtered = useMemo(() => rankSearchResults(SEARCH_INDEX, query), [SEARCH_INDEX, query]);
+
+  useEffect(() => {
+    setSelectedIndex(-1);
+  }, [query]);
+
+  const focusResult = (item) => {
+    const targetId = item.type === "category" ? item.category : item.category;
+    const target = document.getElementById(targetId);
+
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      target.classList.add("ring-2", "ring-blue-500/60");
+      window.setTimeout(() => target.classList.remove("ring-2", "ring-blue-500/60"), 1200);
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    setOpen(false);
+    setQuery("");
+  };
+
+  const handleSubmit = (event) => {
+    event.preventDefault();
+    const target = selectedIndex >= 0 && filtered[selectedIndex] ? filtered[selectedIndex] : filtered[0];
+    if (!target) return;
+    focusResult(target);
+  };
+
+  const handleSearchKeyDown = (event) => {
+    if (!open || !filtered.length) return;
+
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      setSelectedIndex((current) => (current + 1) % filtered.length);
+    }
+
+    if (event.key === "ArrowUp") {
+      event.preventDefault();
+      setSelectedIndex((current) => (current <= 0 ? filtered.length - 1 : current - 1));
+    }
+
+    if (event.key === "Escape") {
+      setOpen(false);
+      setSelectedIndex(-1);
+    }
+  };
 
   return (
     <>
@@ -720,24 +1007,149 @@ const HomePage = () => {
                 <p className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-light text-gray-100 max-w-5xl mx-auto leading-tight px-4">
                   Master algorithms through <span className="font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400 animate-text-shimmer">interactive visualizations</span>
                 </p>
+
                 <div className="max-w-2xl mx-auto px-4">
-                  <form onSubmit={(event) => event.preventDefault()} className="relative z-50">
+                  <form onSubmit={handleSubmit} className="relative z-50">
                     <div className="flex items-center gap-2 bg-gray-900/80 border border-gray-800 rounded-2xl px-4 py-3 shadow-lg focus-within:border-blue-500/50">
                       <SearchCode className="h-5 w-5 text-gray-400" />
-                      <input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search problems or topics (e.g., LRU Cache, sliding window)" className="w-full bg-transparent outline-none text-gray-200 placeholder:text-gray-500" aria-label="Search problems or topics" />
-                      <button type="submit" className="px-3 py-1.5 text-sm rounded-lg bg-blue-600/80 hover:bg-blue-600 text-white transition cursor-pointer" aria-label="Search">Search</button>
+                      <input
+                        ref={inputRef}
+                        value={query}
+                        onChange={(event) => {
+                          setQuery(event.target.value);
+                          setOpen(true);
+                        }}
+                        onFocus={() => setOpen(true)}
+                        onKeyDown={handleSearchKeyDown}
+                        placeholder="Search problems or topics (e.g., LRU Cache, sliding window)"
+                        className="w-full bg-transparent outline-none text-gray-200 placeholder:text-gray-500"
+                        aria-label="Search problems or topics"
+                      />
+                      <button
+                        type="submit"
+                        className="px-3 py-1.5 text-sm rounded-lg bg-blue-600/80 hover:bg-blue-600 text-white transition cursor-pointer"
+                        aria-label="Search"
+                      >
+                        Search
+                      </button>
                     </div>
+
+                    {open && query && (
+                      <>
+                        <div className="fixed inset-0 z-40" onClick={() => setOpen(false)} />
+                        <div className="absolute left-0 right-0 mt-2 bg-gray-900/95 border border-gray-800 rounded-xl shadow-2xl overflow-hidden backdrop-blur-xl z-50" onMouseDown={(event) => event.preventDefault()}>
+                          {filtered.length === 0 ? (
+                            <div className="px-4 py-3 text-sm text-gray-500">No matches</div>
+                          ) : (
+                            <ul className="max-h-72 overflow-auto divide-y divide-gray-800">
+                              {filtered.map((item, index) => (
+                                <li key={`${item.type}-${item.label}-${index}`}>
+                                  <button
+                                    type="button"
+                                    className={`w-full text-left px-4 py-3 transition flex items-center gap-3 ${
+                                      selectedIndex === index ? "bg-blue-500/10 border-l-2 border-blue-400" : "hover:bg-gray-800/80"
+                                    }`}
+                                    onMouseEnter={() => setSelectedIndex(index)}
+                                    onClick={() => focusResult(item)}
+                                  >
+                                    <span className={`text-xs font-medium px-2 py-0.5 rounded-md border ${item.type === "problem" ? "text-purple-300 bg-purple-400/10 border-purple-400/30" : "text-blue-300 bg-blue-400/10 border-blue-400/30"}`}>
+                                      {item.type === "problem" ? "Problem" : "Topic"}
+                                    </span>
+                                    <span className="text-gray-200 font-semibold">
+                                      {item.type === "problem" && item.number && (
+                                        <span className="text-gray-500 font-mono mr-2">#{item.number}</span>
+                                      )}
+                                      {item.label}
+                                      {item.type === "problem" && (
+                                        <span className="text-gray-500 font-normal ml-2">
+                                          — {item.category}
+                                          {item.platforms && item.platforms.length > 0 && (
+                                            <span className="ml-2 font-mono text-xs px-2 py-0.5 rounded bg-gray-700/50 border border-gray-600">
+                                              {item.platforms.join(", ")}
+                                            </span>
+                                          )}
+                                        </span>
+                                      )}
+                                    </span>
+                                  </button>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </div>
+                      </>
+                    )}
                   </form>
                 </div>
+
                 <p className="text-xs sm:text-sm text-gray-400 max-w-3xl mx-auto px-4 leading-relaxed">Clear, step-by-step demonstrations that bring algorithms to life.</p>
               </div>
 
               <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-8 sm:mb-10 md:mb-12 px-4">
-                <button onClick={toggleTheme} className="group px-6 py-3 bg-gradient-to-r from-gray-500/15 to-slate-500/15 rounded-2xl border border-gray-500/40 backdrop-blur-sm hover:scale-110 hover:shadow-lg hover:shadow-gray-500/20 transition-all duration-300 cursor-pointer" aria-label="Toggle theme"><div className="flex items-center gap-3">{theme === "dark" ? <Sun className="h-5 w-5 text-yellow-400" /> : <Moon className="h-5 w-5 text-blue-400" />}<span className="text-base font-semibold text-gray-200">{theme === "dark" ? "Light Mode" : "Dark Mode"}</span></div></button>
+                <button onClick={toggleTheme} className="group px-6 py-3 bg-gradient-to-r from-gray-500/15 to-slate-500/15 rounded-2xl border border-gray-500/40 backdrop-blur-sm hover:scale-110 hover:shadow-lg hover:shadow-gray-500/20 transition-all duration-300 cursor-pointer" aria-label="Toggle theme">
+                  <div className="flex items-center gap-3">
+                    {theme === "dark" ? <Sun className="h-5 w-5 text-yellow-400" /> : <Moon className="h-5 w-5 text-blue-400" />}
+                    <span className="text-base font-semibold text-gray-200">{theme === "dark" ? "Light Mode" : "Dark Mode"}</span>
+                  </div>
+                </button>
                 <AccountChip />
               </div>
             </div>
           </header>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6 lg:gap-8">
+            {categories.map((cat, index) => {
+              const isPlaceholder = cat.page === "placeholder";
+              const isHovered = index === 0;
+              const Icon = cat.icon;
+
+              return (
+                <div
+                  key={cat.name}
+                  id={cat.page}
+                  onClick={() => !isPlaceholder && focusResult({ type: "category", label: cat.name, category: cat.page })}
+                  onMouseEnter={() => {}}
+                  onMouseLeave={() => {}}
+                  className={`group relative h-40 sm:h-48 transition-all duration-500 transform ${
+                    isPlaceholder ? "opacity-40 cursor-not-allowed" : "cursor-pointer hover:-translate-y-4 hover:scale-[1.03]"
+                  }`}
+                  style={{ animationDelay: `${index * 50}ms` }}
+                >
+                  <div className={`absolute -inset-2 rounded-3xl bg-gradient-to-br ${cat.gradient} opacity-0 group-hover:opacity-25 transition-all duration-500 blur-md`} />
+
+                  <div className={`relative bg-gray-900/95 backdrop-blur-sm rounded-3xl p-5 sm:p-6 border ${cat.borderColor} transition-all duration-500 shadow-xl shadow-gray-900/40 w-full h-full flex flex-col justify-between card-shadow card-glow`}>
+                    <div className="flex items-start gap-2 sm:gap-3 mb-3 sm:mb-4">
+                      <div className={`p-3 ${cat.iconBg} rounded-2xl transition-all duration-300 group-hover:scale-110 group-hover:rotate-6`}>
+                        <Icon className={`h-8 w-8 sm:h-10 sm:w-10 ${cat.iconColor} transition-colors duration-300`} />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <h2 className="text-lg sm:text-xl font-bold transition-colors duration-300 leading-tight text-gray-200">{cat.name}</h2>
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col flex-grow justify-between">
+                      <p className="text-sm leading-relaxed text-gray-500">{cat.description}</p>
+
+                      {!isPlaceholder && (
+                        <div className="pt-4 mt-6 border-t border-gray-800/50 flex items-center justify-between opacity-100 translate-y-0">
+                          <span className="text-xs text-gray-400 font-medium">Click to explore</span>
+                          <div className="flex items-center gap-2">
+                            <div className="w-2 h-2 rounded-full bg-gradient-to-r from-blue-400 to-purple-400 animate-pulse" />
+                            <div className="w-2 h-2 rounded-full bg-gradient-to-r from-purple-400 to-pink-400 animate-pulse" style={{ animationDelay: "0.2s" }} />
+                            <div className="w-2 h-2 rounded-full bg-gradient-to-r from-pink-400 to-rose-400 animate-pulse" style={{ animationDelay: "0.4s" }} />
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="mt-16 text-center">
+            <p className="text-gray-600 text-sm">More categories coming soon • Built with React & Tailwind CSS</p>
+          </div>
         </div>
 
         <style>{`
