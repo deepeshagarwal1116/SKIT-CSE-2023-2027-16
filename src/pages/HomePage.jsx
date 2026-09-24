@@ -379,7 +379,7 @@ const AlgorithmCategories = ({ navigate }) => {
 
           {/* Hero Description */}
           <div className="space-y-4 sm:space-y-6 mb-8 sm:mb-10 md:mb-12">
-            <p className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-light text-gray-100 max-w-5xl mx-auto leading-tight px-4">
+            <p className="text-lg sm:text-xl md:text-2xl lg:text-3xl font-light text-gray-300 max-w-5xl mx-auto leading-tight px-4">
               Master algorithms through{" "}
               <span className="font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400 animate-text-shimmer">
                 interactive visualizations
