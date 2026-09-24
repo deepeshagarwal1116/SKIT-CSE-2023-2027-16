@@ -1,5 +1,5 @@
 import React from "react";
-import { Github, Mail, Heart, Code2 } from "lucide-react";
+import { Github, Mail, Code2 } from "lucide-react";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -72,9 +72,7 @@ export default function Footer() {
             <span>© {currentYear} AlgoVisualizer</span>
             <span>•</span>
             <span className="flex items-center gap-1">
-              Made with
-              <Heart className="w-4 h-4 text-red-500 animate-pulse" />
-              by{" "}
+              Made by{" "}
               <a
                 href="https://github.com/deepeshagarwal1116/SKIT-CSE-2023-2027-16"
                 target="_blank"
