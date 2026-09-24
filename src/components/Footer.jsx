@@ -25,7 +25,7 @@ export default function Footer() {
           </p>
           <div className="flex gap-3 pt-2">
             <a
-              href="https://github.com/mahaveergurjar/AlgoVisualizer"
+              href="https://github.com/deepeshagarwal1116/SKIT-CSE-2023-2027-16"
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 hover:scale-110 transition-all"
@@ -45,7 +45,7 @@ export default function Footer() {
         <div className="flex flex-col items-center md:items-end text-sm gap-3 text-gray-500">
           <div className="flex gap-6">
             <a
-              href="https://github.com/mahaveergurjar/AlgoVisualizer"
+              href="https://github.com/deepeshagarwal1116/SKIT-CSE-2023-2027-16"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-blue-400 transition-colors"
@@ -53,7 +53,7 @@ export default function Footer() {
               GitHub
             </a>
             <a
-              href="https://github.com/mahaveergurjar/AlgoVisualizer/blob/main/LICENSE.md"
+              href="https://github.com/deepeshagarwal1116/SKIT-CSE-2023-2027-16/blob/main/LICENSE.md"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:text-blue-400 transition-colors"
@@ -76,12 +76,12 @@ export default function Footer() {
               <Heart className="w-4 h-4 text-red-500 animate-pulse" />
               by{" "}
               <a
-                href="https://github.com/mahaveergurjar"
+                href="https://github.com/deepeshagarwal1116/SKIT-CSE-2023-2027-16"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-blue-400 hover:text-blue-300 transition-colors"
               >
-                Mahaveer Gurjar
+                Deepesh Agarwal, Aditya Soni, Agrani Gupta, and Badal Jangid
               </a>
             </span>
           </div>
