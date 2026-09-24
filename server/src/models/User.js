@@ -9,6 +9,7 @@ const userSchema = new mongoose.Schema(
     role: { type: String, enum: ["student", "teacher", "admin"], default: "student" },
     // Bumped when the password changes, which signs the person out everywhere.
     tokenVersion: { type: Number, default: 0 },
+    lastLoginAt: { type: Date, default: null },
     resetTokenHash: { type: String, select: false },
     resetTokenExpires: { type: Date, select: false },
   },
@@ -16,7 +17,14 @@ const userSchema = new mongoose.Schema(
 );
 
 userSchema.methods.toPublic = function toPublic() {
-  return { id: this._id.toString(), name: this.name, email: this.email, role: this.role };
+  return {
+    id: this._id.toString(),
+    name: this.name,
+    email: this.email,
+    role: this.role,
+    lastLoginAt: this.lastLoginAt ? this.lastLoginAt.toISOString() : null,
+    createdAt: this.createdAt ? this.createdAt.toISOString() : null,
+  };
 };
 
 export const User = mongoose.models.User || mongoose.model("User", userSchema);

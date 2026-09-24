@@ -68,6 +68,10 @@ export function authRouter(config, mailer, requireAuthMw) {
     const user = await User.findOne({ email: address }).select("+passwordHash");
     const ok = await bcrypt.compare(password, user?.passwordHash ?? dummyHash);
     if (!user || !ok) throw new HttpError(401, "Email or password is incorrect.");
+
+    user.lastLoginAt = new Date();
+    await user.save();
+
     res.json(session(user));
   });
 

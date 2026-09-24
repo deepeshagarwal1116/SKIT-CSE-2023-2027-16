@@ -4,6 +4,8 @@ import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import mongoose from "mongoose";
 import { authRouter } from "./routes/auth.js";
+import { profileRouter } from "./routes/profile.js";
+import { progressRouter } from "./routes/progress.js";
 import { requireAuth } from "./middleware/auth.js";
 import { errorHandler, notFound } from "./middleware/errors.js";
 
@@ -50,6 +52,8 @@ export function createApp(config, { mailer }) {
 
   // Authentication routes: signup, login, forgot/reset password, /me
   app.use("/api/auth", authRouter(config, mailer, auth));
+  app.use("/api/profile", profileRouter(config, auth));
+  app.use("/api/progress", progressRouter(config, auth));
 
   app.use(notFound);
   app.use(errorHandler(config));
