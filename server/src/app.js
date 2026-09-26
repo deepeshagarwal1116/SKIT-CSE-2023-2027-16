@@ -3,7 +3,9 @@ import cors from "cors";
 import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import mongoose from "mongoose";
+
 import { authRouter } from "./routes/auth.js";
+import { submissionRouter } from "./routes/submissions.js";
 import { requireAuth } from "./middleware/auth.js";
 import { errorHandler, notFound } from "./middleware/errors.js";
 
@@ -48,8 +50,15 @@ export function createApp(config, { mailer }) {
 
   const auth = requireAuth(config);
 
-  // Authentication routes: signup, login, forgot/reset password, /me
+  // Authentication routes:
+  // signup, login, forgot/reset password, /me
   app.use("/api/auth", authRouter(config, mailer, auth));
+
+  // Submission tracking:
+  // POST /api/submissions
+  // GET  /api/submissions
+  // GET  /api/submissions/stats
+  app.use("/api/submissions", submissionRouter(auth));
 
   app.use(notFound);
   app.use(errorHandler(config));
