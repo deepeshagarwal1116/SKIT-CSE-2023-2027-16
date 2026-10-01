@@ -1,0 +1,81 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+
+import { QUIZ_BANKS } from "../src/content/quizzes/index.js";
+import { gradeAttempt, listQuizzes, selectQuestions, toPublicQuestion } from "../src/services/quizService.js";
+
+const bank = {
+  topicId: "demo",
+  title: "Demo",
+  questionsPerAttempt: 2,
+  questions: [
+    { id: "q1", prompt: "1?", options: ["a", "b"], answer: 0, explanation: "e1" },
+    { id: "q2", prompt: "2?", options: ["a", "b"], answer: 1, explanation: "e2" },
+    { id: "q3", prompt: "3?", options: ["a", "b"], answer: 1, explanation: "e3" },
+  ],
+};
+
+test("every question bank is well formed", () => {
+  const topicIds = new Set();
+  const questionIds = new Set();
+  for (const b of QUIZ_BANKS) {
+    assert.match(b.topicId, /^[a-z0-9-]+$/, `${b.topicId}: topicId must be kebab-case`);
+    assert.ok(!topicIds.has(b.topicId), `${b.topicId}: duplicate bank`);
+    topicIds.add(b.topicId);
+    assert.ok(b.questionsPerAttempt >= 1, `${b.topicId}: questionsPerAttempt`);
+    for (const q of b.questions) {
+      assert.ok(!questionIds.has(q.id), `${q.id}: question ids must be unique`);
+      questionIds.add(q.id);
+      assert.ok(q.prompt && q.explanation, `${q.id}: prompt and explanation are required`);
+      assert.ok(q.options.length >= 2, `${q.id}: needs at least two options`);
+      assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length, `${q.id}: answer out of range`);
+    }
+  }
+});
+
+test("listQuizzes caps questionsPerAttempt at the bank size", () => {
+  const binarySearch = listQuizzes().find((q) => q.topicId === "binary-search");
+  assert.equal(binarySearch.questionCount, 15);
+  assert.equal(binarySearch.questionsPerAttempt, 5);
+  const hashing = listQuizzes().find((q) => q.topicId === "hashing");
+  assert.equal(hashing.questionsPerAttempt, 1);
+});
+
+test("selectQuestions picks distinct questions and prefers unseen ones", () => {
+  const seen = new Map([["q1", 3], ["q2", 1]]);
+  const picked = selectQuestions(bank.questions, 2, seen).map((q) => q.id).sort();
+  assert.deepEqual(picked, ["q2", "q3"]);
+});
+
+test("selectQuestions never returns more than the bank holds", () => {
+  assert.equal(selectQuestions(bank.questions, 10).length, 3);
+});
+
+test("public questions hide the answer and explanation", () => {
+  assert.deepEqual(Object.keys(toPublicQuestion(bank.questions[0])).sort(), ["id", "options", "prompt"]);
+});
+
+test("gradeAttempt scores answers and treats skips as incorrect", () => {
+  const graded = gradeAttempt(bank, [
+    { questionId: "q1", selectedIndex: 0 },
+    { questionId: "q2", selectedIndex: null },
+  ]);
+  assert.equal(graded.correctCount, 1);
+  assert.equal(graded.incorrectCount, 1);
+  assert.equal(graded.score, 50);
+  assert.equal(graded.results[1].correctIndex, 1);
+  assert.equal(graded.results[1].selectedIndex, null);
+});
+
+test("gradeAttempt rejects unknown, repeated or too many questions", () => {
+  assert.throws(() => gradeAttempt(bank, [{ questionId: "nope", selectedIndex: 0 }]), { status: 400 });
+  assert.throws(
+    () => gradeAttempt(bank, [{ questionId: "q1", selectedIndex: 0 }, { questionId: "q1", selectedIndex: 0 }]),
+    { status: 400 }
+  );
+  assert.throws(
+    () => gradeAttempt(bank, bank.questions.map((q) => ({ questionId: q.id, selectedIndex: 0 }))),
+    { status: 400 }
+  );
+  assert.throws(() => gradeAttempt(bank, []), { status: 400 });
+});

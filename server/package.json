@@ -3,18 +3,16 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "REST API for AlgoVisualizer: accounts, saved progress and the student tracker sheet (MongoDB Atlas)",
+  "description": "REST API for the DSA learning platform: accounts, quizzes, learning progress (MongoDB)",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
-    "test": "node --test",
-    "set-role": "node scripts/setRole.js"
+    "test": "node --test"
   },
   "dependencies": {
-    "algo-visualizer": "file:..",
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.6",
     "dotenv": "^18.0.1",

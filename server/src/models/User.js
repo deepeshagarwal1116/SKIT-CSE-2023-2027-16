@@ -5,7 +5,7 @@ const userSchema = new mongoose.Schema(
     name: { type: String, required: true, trim: true, maxlength: 60 },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true, maxlength: 254 },
     passwordHash: { type: String, required: true, select: false },
-    // "student" is the default. Promote people with: npm run set-role -- someone@example.com teacher
+    // "student" is the default. Change it directly in MongoDB for teachers/admins.
     role: { type: String, enum: ["student", "teacher", "admin"], default: "student" },
     // Bumped when the password changes, which signs the person out everywhere.
     tokenVersion: { type: Number, default: 0 },

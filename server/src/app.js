@@ -8,6 +8,8 @@ import { authRouter } from "./routes/auth.js";
 import { profileRouter } from "./routes/profile.js";
 import { progressRouter } from "./routes/progress.js";
 import { submissionRouter } from "./routes/submissions.js";
+import { quizRouter } from "./routes/quizzes.js";
+import { analyticsRouter } from "./routes/analytics.js";
 import { requireAuth } from "./middleware/auth.js";
 import { errorHandler, notFound } from "./middleware/errors.js";
 
@@ -52,16 +54,16 @@ export function createApp(config, { mailer }) {
 
   const auth = requireAuth(config);
 
-  // Authentication routes:
-  // signup, login, forgot/reset password, /me
+  // Auth & user: signup, login, forgot/reset password, /me, profile
   app.use("/api/auth", authRouter(config, mailer, auth));
   app.use("/api/profile", profileRouter(config, auth));
+  // Bookmarks and legacy quiz points synced from the browser (see src/features/progress/cloudSync.js)
   app.use("/api/progress", progressRouter(config, auth));
-
-  // Submission tracking:
-  // POST /api/submissions
-  // GET  /api/submissions
-  // GET  /api/submissions/stats
+  // Quizzes: question banks live in src/content/quizzes
+  app.use("/api/quizzes", quizRouter(auth));
+  // Learning progress computed from quiz attempts
+  app.use("/api/analytics", analyticsRouter(auth));
+  // Practice submissions with streak and heatmap stats (no frontend yet)
   app.use("/api/submissions", submissionRouter(auth));
 
   app.use(notFound);

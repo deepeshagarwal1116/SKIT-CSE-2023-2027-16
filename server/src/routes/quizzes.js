@@ -1,0 +1,93 @@
+import { Router } from "express";
+import { z } from "zod";
+import { QuizAttempt } from "../models/QuizAttempt.js";
+import { getBank, gradeAttempt, listQuizzes, selectQuestions, toPublicQuestion } from "../services/quizService.js";
+import { parse } from "../utils/httpError.js";
+
+const attemptSchema = z.object({
+  answers: z
+    .array(
+      z.object({
+        questionId: z.string().min(1).max(100),
+        selectedIndex: z.number().int().min(0).max(20).nullable(),
+      })
+    )
+    .min(1, "Answer at least one question.")
+    .max(50),
+});
+
+const toAttemptSummary = (a) => ({
+  id: a._id.toString(),
+  topicId: a.topicId,
+  totalQuestions: a.totalQuestions,
+  correctCount: a.correctCount,
+  incorrectCount: a.incorrectCount,
+  score: a.score,
+  createdAt: a.createdAt,
+});
+
+// GET  /api/quizzes                      quizzes that exist
+// GET  /api/quizzes/:topicId             start an attempt: a fresh set of questions
+// POST /api/quizzes/:topicId/attempts    submit answers, get them graded and saved
+// GET  /api/quizzes/:topicId/attempts    the user's recent attempts for this topic
+export function quizRouter(requireAuthMw) {
+  const router = Router();
+  router.use(requireAuthMw);
+
+  router.get("/", (_req, res) => {
+    res.json({ quizzes: listQuizzes() });
+  });
+
+  router.get("/:topicId", async (req, res) => {
+    const bank = getBank(req.params.topicId);
+
+    // How often has this user already been asked each question? Used to rotate the bank.
+    const seenRows = await QuizAttempt.aggregate([
+      { $match: { user: req.user._id, topicId: bank.topicId } },
+      { $unwind: "$answers" },
+      { $group: { _id: "$answers.questionId", count: { $sum: 1 } } },
+    ]);
+    const seenCounts = new Map(seenRows.map((row) => [row._id, row.count]));
+
+    const questions = selectQuestions(bank.questions, bank.questionsPerAttempt, seenCounts);
+    res.json({
+      topicId: bank.topicId,
+      title: bank.title,
+      questions: questions.map(toPublicQuestion),
+    });
+  });
+
+  router.post("/:topicId/attempts", async (req, res) => {
+    const bank = getBank(req.params.topicId);
+    const { answers } = parse(attemptSchema, req.body);
+    const graded = gradeAttempt(bank, answers);
+
+    const attempt = await QuizAttempt.create({
+      user: req.user._id,
+      topicId: bank.topicId,
+      answers: graded.results.map(({ questionId, selectedIndex, correctIndex, isCorrect }) => ({
+        questionId,
+        selectedIndex,
+        correctIndex,
+        isCorrect,
+      })),
+      totalQuestions: graded.totalQuestions,
+      correctCount: graded.correctCount,
+      incorrectCount: graded.incorrectCount,
+      score: graded.score,
+    });
+
+    res.status(201).json({ attempt: toAttemptSummary(attempt), results: graded.results });
+  });
+
+  router.get("/:topicId/attempts", async (req, res) => {
+    const bank = getBank(req.params.topicId);
+    const attempts = await QuizAttempt.find({ user: req.user._id, topicId: bank.topicId })
+      .sort({ createdAt: -1 })
+      .limit(20)
+      .lean();
+    res.json({ attempts: attempts.map(toAttemptSummary) });
+  });
+
+  return router;
+}
