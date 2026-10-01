@@ -17,7 +17,9 @@ translator/ (Python, IndicTrans2, 127.0.0.1:8001)  English → Indian languages
 
 Visualizer explanations can be read aloud (browser Web Speech API) in English or, through
 the translator service, in Indian languages. Each step carries `narration`: a plain English
-sentence written to be spoken. `useNarration` translates the run's sentences in one batch,
+sentence written to be spoken, and `authored.hinglish` = { text (Roman, shown), speech
+(Devanagari, read by a Hindi voice) } written by hand. `useNarration` translates the run's
+English sentences in one batch for machine-translated languages,
 speaks each step as it appears and holds autoplay until the sentence has finished, so voice
 and animation stay in sync. Without the translator the app narrates in English.
 

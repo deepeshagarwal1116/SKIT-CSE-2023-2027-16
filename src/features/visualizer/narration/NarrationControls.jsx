@@ -21,12 +21,16 @@ export default function NarrationControls({ narration }) {
           onChange={(e) => setLanguage(e.target.value)}
           className="cursor-pointer bg-transparent outline-none"
         >
-          {LANGUAGES.map((l) => (
-            <option key={l.code} value={l.code} disabled={l.code !== ENGLISH && serviceChecked && !serviceAvailable} className="bg-gray-900">
-              {l.code === ENGLISH ? l.label : `${l.native} (${l.label})`}
-              {l.code !== ENGLISH && serviceChecked && !serviceAvailable ? " – translator offline" : ""}
-            </option>
-          ))}
+          {LANGUAGES.map((l) => {
+            // English and hand-written languages (Hinglish) work without the translator.
+            const offline = l.code !== ENGLISH && !l.authored && serviceChecked && !serviceAvailable;
+            return (
+              <option key={l.code} value={l.code} disabled={offline} className="bg-gray-900">
+                {l.code === ENGLISH || l.native === l.label ? l.label : `${l.native} (${l.label})`}
+                {offline ? " – translator offline" : ""}
+              </option>
+            );
+          })}
         </select>
       </label>
       <button

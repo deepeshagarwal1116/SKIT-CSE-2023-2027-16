@@ -35,3 +35,11 @@ test("every step has a spoken sentence", () => {
     assert.ok(step.narration && step.narration.length < 500, step.message);
   }
 });
+
+test("every step has Hinglish text (Roman) and speech (Devanagari)", () => {
+  for (const step of [...binarySearchSteps([1, 3, 5, 7, 9], 4), ...binarySearchSteps([1, 3, 5, 7, 9], 7)]) {
+    const { text, speech } = step.authored.hinglish;
+    assert.match(text, /^[ -~]+$/, `Roman only: ${text}`);
+    assert.match(speech, /[ऀ-ॿ]/, `Devanagari: ${speech}`);
+  }
+});

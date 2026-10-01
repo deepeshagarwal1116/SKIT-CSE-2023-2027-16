@@ -105,7 +105,7 @@ Checks: `npm run lint`, `npm test` (frontend), `npm --prefix server test` (API),
 | Quiz questions | Append to the topic's or algorithm's bank file (aim for ~15; 5 are shown per attempt). Never reuse or renumber an existing question id. |
 | Progress / analytics | Server: `server/src/routes/analytics.js` (aggregates `QuizAttempt`). Rules (mastery, badges): `src/features/progress/mastery.js`. UI: `src/features/progress/components/`. |
 | LeetCode / GfG problems | Add `{ id, title, platform, url, difficulty }` under the topic or algorithm id in `src/features/practice/practiceProblems.js`. |
-| Narration for a visualizer | Give every step a `narration` sentence, call `useNarration(visualizer)`, `await narration.prepare(steps)` before `load`, and pass `NarrationControls` to `VisualizerLayout` (see the Binary Search visualizer). |
+| Narration for a visualizer | Write each step's sentences in a `SAY` table (English + Hinglish `text`/`speech`, see `classic-binary-search/binarySearchSteps.js`), call `useNarration(visualizer)`, `await narration.prepare(steps)` before `load`, and pass `NarrationControls` to `VisualizerLayout`. Other Indian languages are machine-translated from the English. |
 | A new API area | Model in `server/src/models/`, router in `server/src/routes/`, mount it in `server/src/app.js`, client in `src/features/<feature>/api.js`. |
 
 ## Weekly Progress Reports

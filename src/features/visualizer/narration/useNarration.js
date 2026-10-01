@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ENGLISH, getLanguage } from "../../translation/languages";
+import { ENGLISH, LANGUAGES, getLanguage } from "../../translation/languages";
 import { getTranslationStatus, translateTexts } from "../../translation/api";
 import { loadVoices, pickVoice, speak, speechSupported, stopSpeaking } from "./speech";
 
@@ -13,8 +13,11 @@ const readPrefs = () => {
   }
 };
 
-/** What a step says out loud: its translation, else its English narration, else the message. */
+/** The explanation shown for a step: its translation, else its English narration, else the message. */
 export const spokenText = (step) => step?.spoken ?? step?.narration ?? step?.message ?? "";
+
+/** What the voice reads: a separate speech version when there is one (Hinglish in Devanagari). */
+export const speechText = (step) => step?.speech ?? spokenText(step);
 
 /**
  * Reads each visualizer step aloud, in English or an Indian language, and keeps autoplay in
@@ -24,7 +27,8 @@ export const spokenText = (step) => step?.spoken ?? step?.narration ?? step?.mes
  *   const narration = useNarration(visualizer);
  *   visualizer.load(await narration.prepare(steps));   // translates when needed
  *
- * Steps should carry `narration` (plain English sentence written to be spoken).
+ * Steps should carry `narration` (plain English sentence written to be spoken) and may
+ * carry `authored[languageCode]` = { text, speech } for hand-written languages (Hinglish).
  */
 export function useNarration(visualizer) {
   const [prefs, setPrefs] = useState(readPrefs);
@@ -53,11 +57,21 @@ export function useNarration(visualizer) {
     }
   }, [prefs]);
 
-  /** Attach `spoken` translations to the steps for the chosen language. */
+  /** Attach the chosen language to the steps: `spoken` (shown) and optionally `speech` (read). */
   const prepare = useCallback(
     async (steps, targetLanguage = language) => {
-      const plain = steps.map(({ spoken: _ignored, ...step }) => step);
+      const plain = steps.map(({ spoken: _spoken, speech: _speech, ...step }) => step);
       if (targetLanguage === ENGLISH) return plain;
+
+      // Hand-written languages come with the steps; no translation service needed.
+      if (getLanguage(targetLanguage).authored) {
+        setNotice("");
+        if (!plain.every((s) => s.authored?.[targetLanguage])) {
+          setNotice(`${getLanguage(targetLanguage).label} is not written for this visualizer yet. Showing English.`);
+          return plain;
+        }
+        return plain.map((s) => ({ ...s, spoken: s.authored[targetLanguage].text, speech: s.authored[targetLanguage].speech }));
+      }
 
       const request = ++latestRequest.current;
       setPreparing(true);
@@ -88,7 +102,7 @@ export function useNarration(visualizer) {
   }, [language]);
 
   // Speak each step as it appears. useLayoutEffect sets the hold before autoplay can move on.
-  const text = spokenText(currentStepData);
+  const text = speechText(currentStepData);
   const canSpeak = enabled && supported && isLoaded && Boolean(text) && (voice || language === ENGLISH);
   useLayoutEffect(() => {
     if (!canSpeak) {
@@ -110,6 +124,8 @@ export function useNarration(visualizer) {
   }, [enabled, isLoaded]);
 
   const missingVoice = enabled && supported && voices.length > 0 && !voice && language !== ENGLISH;
+  // Hinglish is spoken by a Hindi voice, so name the voice language, not the display language.
+  const voiceLanguage = LANGUAGES.find((l) => l.speech === lang.speech && !l.authored)?.label ?? lang.label;
 
   return {
     supported,
@@ -120,7 +136,7 @@ export function useNarration(visualizer) {
     serviceAvailable: service.available,
     serviceChecked: service.checked,
     notice: missingVoice
-      ? `This browser has no ${lang.label} voice, so the explanation is shown as text only. Chrome and Edge include Hindi voices.`
+      ? `This browser has no ${voiceLanguage} voice, so the explanation is shown as text only. Chrome and Edge include Hindi voices.`
       : notice,
     voiceName: voice?.name ?? null,
     setEnabled: (on) => setPrefs((p) => ({ ...p, enabled: on })),

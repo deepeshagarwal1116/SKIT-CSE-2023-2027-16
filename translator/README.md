@@ -38,6 +38,9 @@ Quick check: `curl http://127.0.0.1:8001/health`
 
 ## Languages
 
+Hinglish is not machine-translated: it is written by hand in each visualizer's steps
+(Roman text on screen, Devanagari for the voice), so it works without this service.
+
 Hindi, Bengali, Marathi, Gujarati, Punjabi, Tamil, Telugu, Kannada, Malayalam
 (`LANGUAGES` in `app.py`, `server/src/routes/translate.js` and
 `src/features/translation/languages.js`; keep the three lists in sync).
