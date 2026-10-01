@@ -1,33 +1,40 @@
 import React, { useState } from "react";
-import { Play } from "lucide-react";
+import { Loader2, Play } from "lucide-react";
 import VisualizerLayout from "../../components/VisualizerLayout";
 import VisualizerPointer from "../../components/VisualizerPointer";
 import { useVisualizer } from "../../engine/useVisualizer";
+import { spokenText, useNarration } from "../../narration/useNarration";
+import NarrationControls from "../../narration/NarrationControls";
 import { CODE, binarySearchSteps, parseArrayInput } from "./binarySearchSteps";
 
 const CONTAINER_ID = "bs-array";
 
-// Reference implementation for visualizers: inputs + Run, a pure step generator, and the
-// shared VisualizerLayout (code panel, controls, explanation, stats). Copy this folder to
+// Reference implementation for visualizers: inputs + Run, a pure step generator, the
+// shared VisualizerLayout (code panel, controls, explanation, stats) and narration
+// (explanations read aloud, optionally translated into Indian languages). Copy this folder to
 // add a new algorithm, then register it in ../../registry.js.
 export default function BinarySearchVisualizer() {
   const visualizer = useVisualizer({ defaultSpeed: 900 });
+  const narration = useNarration(visualizer);
   const [arrayText, setArrayText] = useState("1, 3, 5, 7, 9, 11, 13, 15, 17");
   const [targetText, setTargetText] = useState("13");
   const [array, setArray] = useState([]);
   const [error, setError] = useState("");
 
-  const run = () => {
+  const run = async () => {
     setError("");
+    let nums, target;
     try {
-      const nums = parseArrayInput(arrayText);
-      const target = Number(targetText);
+      nums = parseArrayInput(arrayText);
+      target = Number(targetText);
       if (targetText.trim() === "" || !Number.isFinite(target)) throw new Error("Enter a number to search for.");
-      setArray(nums);
-      visualizer.load(binarySearchSteps(nums, target));
     } catch (e) {
       setError(e.message);
+      return;
     }
+    const steps = await narration.prepare(binarySearchSteps(nums, target));
+    setArray(nums);
+    visualizer.load(steps);
   };
 
   const step = visualizer.currentState;
@@ -54,9 +61,10 @@ export default function BinarySearchVisualizer() {
       </label>
       <button
         onClick={run}
-        className="mt-5 inline-flex items-center gap-2 rounded-xl bg-cyan-600 px-4 py-2 text-sm font-bold text-white hover:bg-cyan-700 cursor-pointer"
+        disabled={narration.preparing}
+        className="mt-5 inline-flex items-center gap-2 rounded-xl bg-cyan-600 px-4 py-2 text-sm font-bold text-white hover:bg-cyan-700 cursor-pointer disabled:cursor-progress disabled:opacity-70"
       >
-        <Play className="h-4 w-4" /> Run
+        {narration.preparing ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />} Run
       </button>
       {error && (
         <p role="alert" className="mt-5 text-sm text-rose-400">
@@ -81,7 +89,10 @@ export default function BinarySearchVisualizer() {
       inputSection={inputSection}
       codeContent={CODE}
       activeLine={step.line}
-      message={step.message}
+      message={spokenText(step)}
+      explanationDetail={step.message}
+      explanationActions={<NarrationControls narration={narration} />}
+      explanationNotice={narration.notice}
       visualizerState={visualizer}
       placeholderText="Enter a sorted array and a target, then press Run."
       statsSection={

@@ -8,7 +8,20 @@ Browser (React SPA, react-router)
    │  fetch /api/*  (JWT in Authorization header)
    ▼
 Express API  ──►  MongoDB Atlas (users, quiz attempts, progress, submissions)
+   │  /api/translate (optional)
+   ▼
+translator/ (Python, IndicTrans2, 127.0.0.1:8001)  English → Indian languages
 ```
+
+### Narration
+
+Visualizer explanations can be read aloud (browser Web Speech API) in English or, through
+the translator service, in Indian languages. Each step carries `narration`: a plain English
+sentence written to be spoken, and `authored.hinglish` = { text (Roman, shown), speech
+(Devanagari, read by a Hindi voice) } written by hand. `useNarration` translates the run's
+English sentences in one batch for machine-translated languages,
+speaks each step as it appears and holds autoplay until the sentence has finished, so voice
+and animation stay in sync. Without the translator the app narrates in English.
 
 ## User flow
 
@@ -44,7 +57,9 @@ src/
     ├── topics/              curriculum.js (topics → algorithms, plain data), topics.js (+ icons),
     │                        TopicPage (Algorithms/Topic Quiz/Practice), AlgorithmPage (Visualize/Quiz/Practice)
     ├── visualizer/          engine/ (useVisualizer), components/ (layout, controls, code panel, pointer),
-    │                        algorithms/<algorithm-id>/, registry.js (algorithm → visualizer)
+    │                        narration/ (speech + translation sync), algorithms/<algorithm-id>/,
+    │                        registry.js (algorithm → visualizer)
+    ├── translation/         languages.js, api.js (client for /api/translate)
     ├── quiz/                api.js, QuizPanel (start → answer → graded results)
     ├── progress/            ProgressPage (profile, mastery ring, badges, heatmap, recent quizzes),
     │                        mastery.js (pure rules), bookmarks (stars), cloudSync
@@ -92,6 +107,7 @@ server/src/
 | `GET /api/quizzes/:quizId` | start: a rotated set of questions, answers hidden | Quiz |
 | `POST /api/quizzes/:quizId/attempts` | grade + store an attempt | Quiz |
 | `GET /api/quizzes/:quizId/attempts` | recent attempts for a topic/algorithm quiz | Quiz |
+| `GET /api/translate/status`, `POST /api/translate` | English → Indian language text via the translator service (cached) | Visualization |
 | `GET /api/analytics/quizzes` | totals, per-quiz best scores, past-year calendar + streaks, recent attempts | Progress/Analytics |
 | `GET/POST /api/submissions`, `GET /stats` | practice submissions, streak, heatmap (no UI yet) | Practice |
 | `GET /api/health` | liveness + DB status | — |

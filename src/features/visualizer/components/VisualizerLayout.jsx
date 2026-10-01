@@ -5,6 +5,11 @@ import VisualizerControls from "./VisualizerControls";
 
 /**
  * Reusable blueprint layout for all algorithms.
+ *
+ * message             main explanation for the current step (what narration reads)
+ * explanationDetail   optional secondary line, e.g. the formula behind the step
+ * explanationActions  optional controls in the explanation header (narration)
+ * explanationNotice   optional warning under the explanation
  */
 export default function VisualizerLayout({
   title,
@@ -14,6 +19,9 @@ export default function VisualizerLayout({
   codeContent,
   activeLine,
   message,
+  explanationDetail,
+  explanationActions,
+  explanationNotice,
   visualizerState,
   statsSection,
   placeholderText = "Enter inputs and click Load to begin the visualization.",
@@ -100,12 +108,19 @@ export default function VisualizerLayout({
 
             {/* Explanation box */}
             <div className="p-4 bg-gray-900/50 backdrop-blur-md rounded-2xl border border-gray-700/60 shadow-2xl">
-              <h4 className="text-gray-300 text-sm mb-2 font-semibold flex items-center gap-2 select-none">
-                <Activity size={16} /> Explanation
-              </h4>
-              <p className="text-gray-200 min-h-[2.5rem] flex items-center justify-center text-center font-medium leading-relaxed">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                <h4 className="text-gray-300 text-sm font-semibold flex items-center gap-2 select-none">
+                  <Activity size={16} /> Explanation
+                </h4>
+                {explanationActions}
+              </div>
+              <p className="text-gray-200 min-h-[2.5rem] flex items-center justify-center text-center font-medium leading-relaxed" aria-live="polite">
                 {message || "Processing..."}
               </p>
+              {explanationDetail && (
+                <p className="mt-1 text-center font-mono text-xs text-gray-500">{explanationDetail}</p>
+              )}
+              {explanationNotice && <p className="mt-2 text-center text-xs text-amber-300">{explanationNotice}</p>}
             </div>
 
             {/* Stats section (pointers, variables, state flags) */}
