@@ -48,6 +48,15 @@ system. Without a voice the translated text is still shown.
 
 ## Notes
 
+- Speed on a laptop CPU (i5-12500H): about 5 s to translate one Binary Search run (7
+  sentences) into a new language; repeats come from the API cache instantly. Greedy
+  decoding (`TRANSLATOR_BEAMS=1`) is about 4x faster than beam search with near-identical
+  output for these short sentences.
+- `use_cache=False` in `generate()` is required: the model's own code is not compatible
+  with the key/value cache of recent `transformers` versions.
+- The model revision is pinned in `app.py` because the model runs code from its repository.
+- Write narration for translation: "the low pointer moves to index 5", not "Low moves to
+  index 5"; bare variable names get translated as ordinary words.
 - Translations are cached by the Express API, so replaying a visualization is instant.
 - `TRANSLATOR_MODEL=ai4bharat/indictrans2-en-indic-1B` gives better quality but is slower
   on CPU and about 4 GB.

@@ -13,9 +13,8 @@ Run:  python translator/app.py            (see translator/README.md for setup)
 import json
 import os
 import sys
-import threading
 import time
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler, HTTPServer
 
 # Anaconda's PyTorch build can load two OpenMP runtimes on Windows and abort at import.
 # This only affects this standalone service.
@@ -26,6 +25,8 @@ from indictrans_processor import IndicProcessor  # noqa: E402
 from transformers import AutoModelForSeq2SeqLM, AutoTokenizer  # noqa: E402
 
 MODEL_NAME = os.environ.get("TRANSLATOR_MODEL", "ai4bharat/indictrans2-en-indic-dist-200M")
+# The model ships its own Python code (trust_remote_code), so pin the reviewed version.
+MODEL_REVISION = os.environ.get("TRANSLATOR_MODEL_REVISION", "173b94239f7c38886b2747b8d4a5db771a7e1232")
 PORT = int(os.environ.get("TRANSLATOR_PORT", "8001"))
 SRC_LANG = "eng_Latn"
 
@@ -42,6 +43,10 @@ LANGUAGES = {
     "mal_Mlym": "Malayalam",
 }
 
+# 1 = greedy decoding: about 4x faster than beam search on CPU with near-identical output
+# for short explanation sentences. Raise it for higher quality on a GPU.
+NUM_BEAMS = int(os.environ.get("TRANSLATOR_BEAMS", "1"))
+
 MAX_TEXTS = 50
 MAX_CHARS = 500
 
@@ -49,9 +54,10 @@ DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 
 print(f"[translator] loading {MODEL_NAME} on {DEVICE} ...", flush=True)
 started = time.time()
-tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME, trust_remote_code=True)
+tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME, revision=MODEL_REVISION, trust_remote_code=True)
 model = AutoModelForSeq2SeqLM.from_pretrained(
     MODEL_NAME,
+    revision=MODEL_REVISION,
     trust_remote_code=True,
     # float16 is only worth it on a GPU; CPUs are faster (and safer) in float32.
     torch_dtype=torch.float16 if DEVICE == "cuda" else torch.float32,
@@ -60,15 +66,13 @@ model.eval()
 processor = IndicProcessor(inference=True)
 print(f"[translator] ready in {time.time() - started:.1f}s", flush=True)
 
-# The model is not safe to call from several threads at once.
-model_lock = threading.Lock()
-
-
 def translate(texts, lang):
     batch = processor.preprocess_batch(texts, src_lang=SRC_LANG, tgt_lang=lang)
     inputs = tokenizer(batch, truncation=True, padding="longest", return_tensors="pt").to(DEVICE)
-    with model_lock, torch.inference_mode():
-        generated = model.generate(**inputs, max_length=256, num_beams=5, num_return_sequences=1)
+    with torch.inference_mode():
+        # use_cache=False: the model's own code breaks with the key/value cache of recent
+        # transformers versions ("'NoneType' object has no attribute 'shape'").
+        generated = model.generate(**inputs, max_length=256, num_beams=NUM_BEAMS, num_return_sequences=1, use_cache=False)
     decoded = tokenizer.batch_decode(generated, skip_special_tokens=True, clean_up_tokenization_spaces=True)
     return processor.postprocess_batch(decoded, lang=lang)
 
@@ -121,6 +125,8 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     # Only listen on this machine; the Express API is the public entry point.
-    server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
+    # Single-threaded on purpose: the model handles one batch at a time anyway, and PyTorch's
+    # CPU thread pool runs about 3x slower when called from a new thread per request.
+    server = HTTPServer(("127.0.0.1", PORT), Handler)
     print(f"[translator] listening on http://127.0.0.1:{PORT}", flush=True)
     server.serve_forever()

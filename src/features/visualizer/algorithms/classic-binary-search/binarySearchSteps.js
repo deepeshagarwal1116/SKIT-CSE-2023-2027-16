@@ -16,6 +16,8 @@ export const CODE = {
 /**
  * Each step has `message` (short technical line, shown under the explanation) and
  * `narration` (a plain English sentence written to be read aloud and translated).
+ * Say "the low pointer", not just "Low": bare variable names get translated as ordinary
+ * words ("Low moves" became "moves less" in Marathi).
  *
  * @param {number[]} array  sorted ascending
  * @param {number} target
@@ -32,7 +34,7 @@ export function binarySearchSteps(array, target) {
 
   while (true) {
     if (lo > hi) {
-      push(2, `lo (${lo}) > hi (${hi})`, `Low is now greater than high, so there is nothing left to search.`);
+      push(2, `lo (${lo}) > hi (${hi})`, `The low pointer is now past the high pointer, so there is nothing left to search.`);
       push(8, `return -1`, `${target} is not in the array. It would be inserted at index ${lo}.`);
       return steps;
     }
@@ -47,10 +49,10 @@ export function binarySearchSteps(array, target) {
     }
 
     if (array[mid] < target) {
-      push(5, `a[${mid}] < ${target}  =>  lo = ${mid + 1}`, `${array[mid]} is smaller than ${target}, so the target can only be on the right side. Low moves to index ${mid + 1}.`, { mid });
+      push(5, `a[${mid}] < ${target}  =>  lo = ${mid + 1}`, `${array[mid]} is smaller than ${target}, so the target can only be on the right side. The low pointer moves to index ${mid + 1}.`, { mid });
       lo = mid + 1;
     } else {
-      push(6, `a[${mid}] > ${target}  =>  hi = ${mid - 1}`, `${array[mid]} is greater than ${target}, so the target can only be on the left side. High moves to index ${mid - 1}.`, { mid });
+      push(6, `a[${mid}] > ${target}  =>  hi = ${mid - 1}`, `${array[mid]} is greater than ${target}, so the target can only be on the left side. The high pointer moves to index ${mid - 1}.`, { mid });
       hi = mid - 1;
     }
   }
