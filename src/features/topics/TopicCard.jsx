@@ -3,11 +3,12 @@ import { Link } from "react-router-dom";
 import { accentOf } from "./topics";
 import StarButton from "../progress/StarButton";
 
-// Dashboard card for a topic, e.g. "Sorting · 7 algorithms · 2 mastered".
+// Dashboard card for a topic. "Mastered" counts the topic quiz plus its algorithms' quizzes.
 export default function TopicCard({ topic, progress, starred, onToggleStar }) {
   const accent = accentOf(topic);
   const Icon = topic.icon;
-  const total = topic.algorithms.length;
+  const algorithmCount = topic.algorithms.length;
+  const total = progress?.total ?? 1;
   const mastered = progress?.mastered ?? 0;
 
   return (
@@ -25,7 +26,7 @@ export default function TopicCard({ topic, progress, starred, onToggleStar }) {
           <div className="min-w-0 flex-1">
             <h3 className="font-bold leading-tight text-gray-200">{topic.name}</h3>
             <p className="mt-0.5 text-xs text-gray-500">
-              {topic.category} · {total} algorithm{total === 1 ? "" : "s"}
+              {topic.category} · {algorithmCount ? `${algorithmCount} algorithm${algorithmCount === 1 ? "" : "s"}` : "algorithms coming soon"}
             </p>
           </div>
           {onToggleStar && <StarButton starred={starred} onToggle={onToggleStar} label={topic.name} />}

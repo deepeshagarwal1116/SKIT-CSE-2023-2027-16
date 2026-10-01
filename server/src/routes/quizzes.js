@@ -18,7 +18,7 @@ const attemptSchema = z.object({
 
 const toAttemptSummary = (a) => ({
   id: a._id.toString(),
-  algorithmId: a.algorithmId,
+  quizId: a.quizId,
   totalQuestions: a.totalQuestions,
   correctCount: a.correctCount,
   incorrectCount: a.incorrectCount,
@@ -27,9 +27,9 @@ const toAttemptSummary = (a) => ({
 });
 
 // GET  /api/quizzes                           quizzes that exist
-// GET  /api/quizzes/:algorithmId              start an attempt: a fresh set of questions
-// POST /api/quizzes/:algorithmId/attempts     submit answers, get them graded and saved
-// GET  /api/quizzes/:algorithmId/attempts     the user's recent attempts for this algorithm
+// GET  /api/quizzes/:quizId              start an attempt: a fresh set of questions
+// POST /api/quizzes/:quizId/attempts     submit answers, get them graded and saved
+// GET  /api/quizzes/:quizId/attempts     the user's recent attempts for this quiz
 export function quizRouter(requireAuthMw) {
   const router = Router();
   router.use(requireAuthMw);
@@ -38,12 +38,12 @@ export function quizRouter(requireAuthMw) {
     res.json({ quizzes: listQuizzes() });
   });
 
-  router.get("/:algorithmId", async (req, res) => {
-    const bank = getBank(req.params.algorithmId);
+  router.get("/:quizId", async (req, res) => {
+    const bank = getBank(req.params.quizId);
 
     // How often has this user already been asked each question? Used to rotate the bank.
     const seenRows = await QuizAttempt.aggregate([
-      { $match: { user: req.user._id, algorithmId: bank.algorithmId } },
+      { $match: { user: req.user._id, quizId: bank.quizId } },
       { $unwind: "$answers" },
       { $group: { _id: "$answers.questionId", count: { $sum: 1 } } },
     ]);
@@ -51,20 +51,20 @@ export function quizRouter(requireAuthMw) {
 
     const questions = selectQuestions(bank.questions, bank.questionsPerAttempt, seenCounts);
     res.json({
-      algorithmId: bank.algorithmId,
+      quizId: bank.quizId,
       title: bank.title,
       questions: questions.map(toPublicQuestion),
     });
   });
 
-  router.post("/:algorithmId/attempts", async (req, res) => {
-    const bank = getBank(req.params.algorithmId);
+  router.post("/:quizId/attempts", async (req, res) => {
+    const bank = getBank(req.params.quizId);
     const { answers } = parse(attemptSchema, req.body);
     const graded = gradeAttempt(bank, answers);
 
     const attempt = await QuizAttempt.create({
       user: req.user._id,
-      algorithmId: bank.algorithmId,
+      quizId: bank.quizId,
       answers: graded.results.map(({ questionId, selectedIndex, correctIndex, isCorrect }) => ({
         questionId,
         selectedIndex,
@@ -80,9 +80,9 @@ export function quizRouter(requireAuthMw) {
     res.status(201).json({ attempt: toAttemptSummary(attempt), results: graded.results });
   });
 
-  router.get("/:algorithmId/attempts", async (req, res) => {
-    const bank = getBank(req.params.algorithmId);
-    const attempts = await QuizAttempt.find({ user: req.user._id, algorithmId: bank.algorithmId })
+  router.get("/:quizId/attempts", async (req, res) => {
+    const bank = getBank(req.params.quizId);
+    const attempts = await QuizAttempt.find({ user: req.user._id, quizId: bank.quizId })
       .sort({ createdAt: -1 })
       .limit(20)
       .lean();

@@ -12,8 +12,12 @@ Express API  ──►  MongoDB Atlas (users, quiz attempts, progress, submissio
 
 ## User flow
 
-Signup / Login → Dashboard (topic cards) → Topic (e.g. Sorting) → Algorithm (e.g. Merge Sort)
-→ **Visualize** → **Quiz** → **Practice** (LeetCode / GfG) → **Progress** (LeetCode-style profile built from quiz results).
+Signup / Login → Dashboard (topic cards) → Topic (Algorithms / Topic Quiz / Practice tabs)
+→ Algorithm (**Visualize** / **Quiz** / **Practice**) → **Progress** (LeetCode-style profile built from quiz results).
+
+For now every topic has a 1-question topic quiz and no algorithms, except Binary Search,
+which keeps Classic Binary Search (visualizer + 15-question bank) as the reference example.
+The team will decide each topic's algorithm list later.
 
 ## Frontend: `src/`
 
@@ -38,7 +42,7 @@ src/
     ├── auth/                login, signup, forgot/reset password, AuthContext, logout chip
     ├── dashboard/           DashboardPage: greeting, search, progress snapshot, topic cards
     ├── topics/              curriculum.js (topics → algorithms, plain data), topics.js (+ icons),
-    │                        TopicPage (algorithm list), AlgorithmPage (Visualize/Quiz/Practice tabs)
+    │                        TopicPage (Algorithms/Topic Quiz/Practice), AlgorithmPage (Visualize/Quiz/Practice)
     ├── visualizer/          engine/ (useVisualizer), components/ (layout, controls, code panel, pointer),
     │                        algorithms/<algorithm-id>/, registry.js (algorithm → visualizer)
     ├── quiz/                api.js, QuizPanel (start → answer → graded results)
@@ -52,14 +56,15 @@ src/
 
 `src/features/topics/curriculum.js` lists every topic and the algorithms inside it. Ids are
 unique across both (e.g. topic `binary-search`, algorithm `classic-binary-search`).
-Algorithm ids key visualizers (`visualizer/registry.js`), practice problems
-(`practice/practiceProblems.js`), server quiz banks (`server/src/content/quizzes/`) and the
-`algorithmId` stored on quiz attempts. Bookmarks may hold either kind of id. Never rename
+Both topics and algorithms can have a quiz and practice problems, so a **quiz id** is a topic
+id or an algorithm id: it keys server quiz banks (`server/src/content/quizzes/`), practice
+problems (`practice/practiceProblems.js`) and the `quizId` stored on quiz attempts.
+Visualizers (`visualizer/registry.js`) are per algorithm. Bookmarks may hold either kind of id. Never rename
 an id after release. The server tests fail if a quiz bank names an unknown algorithm.
 
 ### Progress rules
 
-An algorithm is **mastered** when the learner's best quiz score is at least 80%
+A topic or algorithm is **mastered** when the learner's best score on its quiz is at least 80%
 (`MASTERY_SCORE` in `progress/mastery.js`). The Progress page shows mastered/total split by
 Easy/Medium/Hard, badges, a past-year quiz calendar with active days and streaks, and recent
 quizzes. Opening a visualizer does not count as progress.
@@ -84,10 +89,10 @@ server/src/
 | `GET/PUT /api/profile` | name / profile | User |
 | `GET/PUT /api/progress` | bookmarks (+ legacy quiz points) synced from the browser | Progress |
 | `GET /api/quizzes` | quizzes that exist | Quiz |
-| `GET /api/quizzes/:algorithmId` | start: a rotated set of questions, answers hidden | Quiz |
-| `POST /api/quizzes/:algorithmId/attempts` | grade + store an attempt | Quiz |
-| `GET /api/quizzes/:algorithmId/attempts` | recent attempts for an algorithm | Quiz |
-| `GET /api/analytics/quizzes` | totals, per-algorithm best scores, past-year calendar + streaks, recent attempts | Progress/Analytics |
+| `GET /api/quizzes/:quizId` | start: a rotated set of questions, answers hidden | Quiz |
+| `POST /api/quizzes/:quizId/attempts` | grade + store an attempt | Quiz |
+| `GET /api/quizzes/:quizId/attempts` | recent attempts for a topic/algorithm quiz | Quiz |
+| `GET /api/analytics/quizzes` | totals, per-quiz best scores, past-year calendar + streaks, recent attempts | Progress/Analytics |
 | `GET/POST /api/submissions`, `GET /stats` | practice submissions, streak, heatmap (no UI yet) | Practice |
 | `GET /api/health` | liveness + DB status | — |
 

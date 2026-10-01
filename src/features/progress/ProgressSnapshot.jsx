@@ -19,7 +19,7 @@ export default function ProgressSnapshot({ analytics, mastery }) {
           <h2 className="font-bold text-gray-200">Learning progress</h2>
           <p className="text-sm text-gray-400">
             {analytics?.totals.attempts
-              ? `${mastery.mastered}/${mastery.total} algorithms mastered · ${analytics.totals.attempts} quizzes · ${streak}-day streak`
+              ? `${mastery.mastered}/${mastery.total} mastered · ${analytics.totals.attempts} quizzes · ${streak}-day streak`
               : "Take a quiz to start tracking what you have learned."}
           </p>
         </div>

@@ -86,8 +86,8 @@ export default function AlgorithmPage() {
               The {algorithm.name} visualizer is not built yet. You can still take the quiz or practice problems.
             </EmptyState>
           ))}
-        {tab === "quiz" && <QuizPanel algorithmId={algorithm.id} algorithmName={algorithm.name} />}
-        {tab === "practice" && <PracticeList algorithmId={algorithm.id} algorithmName={algorithm.name} />}
+        {tab === "quiz" && <QuizPanel quizId={algorithm.id} name={algorithm.name} />}
+        {tab === "practice" && <PracticeList itemId={algorithm.id} name={algorithm.name} />}
       </section>
     </div>
   );

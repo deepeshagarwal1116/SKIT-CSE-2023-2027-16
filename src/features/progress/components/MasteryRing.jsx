@@ -1,7 +1,8 @@
 import React from "react";
 import { DIFFICULTIES, DIFFICULTY_COLORS, MASTERY_SCORE } from "../mastery";
 
-// LeetCode-style gauge: one arc segment per difficulty, sized by how many algorithms it has,
+// LeetCode-style gauge: one arc segment per difficulty, sized by how many topics and
+// algorithms it has,
 // filled by how many are mastered.
 
 const R = 70;
@@ -24,7 +25,7 @@ export default function MasteryRing({ mastery }) {
   return (
     <div className="flex flex-col items-center gap-6 rounded-3xl border border-gray-800 bg-gray-900/60 p-6 sm:flex-row sm:justify-around">
       <div className="relative h-44 w-44">
-        <svg viewBox="0 0 180 180" className="h-full w-full" role="img" aria-label={`${mastered} of ${total} algorithms mastered`}>
+        <svg viewBox="0 0 180 180" className="h-full w-full" role="img" aria-label={`${mastered} of ${total} mastered`}>
           {/* Start at 120° (bottom-left) and sweep clockwise, leaving the bottom open. */}
           <g transform="rotate(120 90 90)" fill="none" strokeWidth="7" strokeLinecap="round">
             {segments.map((s) => (

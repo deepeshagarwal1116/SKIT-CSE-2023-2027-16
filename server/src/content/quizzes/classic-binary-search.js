@@ -2,7 +2,7 @@
 // questions picked from this bank (see services/quizService.js).
 // `answer` is the index of the correct option. Question ids must never be reused.
 export default {
-  algorithmId: "classic-binary-search",
+  quizId: "classic-binary-search",
   title: "Classic Binary Search",
   questionsPerAttempt: 5,
   questions: [

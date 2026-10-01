@@ -24,15 +24,15 @@ The source of truth for learning progress.
 | Field | Type | Notes |
 |---|---|---|
 | user | ObjectId → users | |
-| algorithmId | String | e.g. `classic-binary-search` (its topic comes from the curriculum) |
+| quizId | String | topic or algorithm id, e.g. `sorting` or `classic-binary-search` |
 | answers[] | `{ questionId, selectedIndex (null = skipped), correctIndex, isCorrect }` | which questions were asked and how they were answered |
 | totalQuestions / correctCount / incorrectCount | Number | |
 | score | Number | percentage 0–100 |
 | createdAt | Date | submission time (performance over time) |
 
-Indexes: `{ user, algorithmId, createdAt: -1 }`, `{ user, createdAt: -1 }`.
+Indexes: `{ user, quizId, createdAt: -1 }`, `{ user, createdAt: -1 }`.
 
-"Mastered" is derived, not stored: best score ≥ 80% for that algorithm.
+"Mastered" is derived, not stored: best score ≥ 80% on that quiz.
 
 ## ✅ userprogresses — `server/src/models/UserProgress.js`
 
@@ -50,10 +50,10 @@ the activity heatmap. No frontend uses it yet.
 
 ## Quiz question banks (files today)
 
-`server/src/content/quizzes/<algorithm-id>.js`:
+`server/src/content/quizzes/<topic-or-algorithm-id>.js`:
 
 ```js
-{ algorithmId, title, questionsPerAttempt,
+{ quizId, title, questionsPerAttempt,
   questions: [{ id, prompt, options: [String], answer: Number, explanation }] }
 ```
 
@@ -69,5 +69,5 @@ without a deploy: `topics { _id: "sorting", name, description, category, order }
 Visualizer availability stays in code (it is code).
 
 **practiceproblems** — today `src/features/practice/practiceProblems.js`. As a collection:
-`{ _id: "lc-704", algorithmId, title, platform, url, difficulty }`, index `{ algorithmId: 1 }`.
+`{ _id: "lc-704", itemId (topic or algorithm), title, platform, url, difficulty }`, index `{ itemId: 1 }`.
 `Submission.problemId` should then reference these ids.

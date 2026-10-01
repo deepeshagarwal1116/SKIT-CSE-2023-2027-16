@@ -23,7 +23,7 @@ import {
   Wrench,
   Zap,
 } from "lucide-react";
-import { CURRICULUM, ALL_ALGORITHMS } from "./curriculum";
+import { CURRICULUM, ALL_ALGORITHMS, QUIZ_ITEMS } from "./curriculum";
 
 // Tailwind only ships classes it can find written out in full, so colours are listed here
 // rather than built from strings like `text-${color}-400`.
@@ -75,8 +75,16 @@ export const TOPICS = CURRICULUM.map((topic) => ({ icon: Layers, accent: "slate"
 const TOPIC_BY_ID = new Map(TOPICS.map((t) => [t.id, t]));
 const ALGORITHM_BY_ID = new Map(ALL_ALGORITHMS.map((a) => [a.id, a]));
 
-export { ALL_ALGORITHMS };
+export { ALL_ALGORITHMS, QUIZ_ITEMS };
 export const getTopic = (id) => TOPIC_BY_ID.get(id) ?? null;
 /** The algorithm with its `topicId`, or null. */
 export const getAlgorithm = (id) => ALGORITHM_BY_ID.get(id) ?? null;
+const QUIZ_ITEM_BY_ID = new Map(QUIZ_ITEMS.map((i) => [i.id, i]));
+
+/** A topic or algorithm (anything with a quiz) plus the page it lives on, or null. */
+export const getQuizItem = (id) => {
+  const item = QUIZ_ITEM_BY_ID.get(id);
+  if (!item) return null;
+  return { ...item, to: item.kind === "topic" ? `/topics/${item.id}` : `/topics/${item.topicId}/${item.id}` };
+};
 export const accentOf = (topic) => ACCENTS[topic?.accent] ?? ACCENTS.slate;

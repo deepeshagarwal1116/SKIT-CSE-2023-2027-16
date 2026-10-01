@@ -1,7 +1,7 @@
-// Starter bank for "floyd-warshall", carried over from the old Concept Arena quiz. Grow it to ~15 questions.
+// Topic quiz for "dynamic-programming". One starter question for now; grow it to ~15.
 export default {
-  algorithmId: "floyd-warshall",
-  title: "Floyd-Warshall",
+  quizId: "dynamic-programming",
+  title: "Dynamic Programming",
   questionsPerAttempt: 5,
   questions: [
     {

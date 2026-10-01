@@ -59,7 +59,7 @@ export default function ProfileSidebar({ user, analytics, mastery }) {
                       key={t.id}
                       to={`/topics/${t.id}`}
                       className="rounded-full bg-gray-800/70 px-3 py-1 text-xs text-gray-300 hover:bg-gray-700"
-                      title={`${m.mastered} of ${m.total} algorithms mastered`}
+                      title={`${m.mastered} of ${m.total} mastered (topic quiz + algorithm quizzes)`}
                     >
                       {t.name} <span className="text-gray-500">{m.mastered}/{m.total}</span>
                     </Link>

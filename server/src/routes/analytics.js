@@ -2,17 +2,17 @@ import { Router } from "express";
 import { QuizAttempt } from "../models/QuizAttempt.js";
 import { addDays, calculateStreak, dateKey } from "../utils/activity.js";
 
-// Learning progress, computed from quiz attempts. The server returns raw per-algorithm
-// numbers; the frontend combines them with the curriculum (difficulty, topic) to decide
-// what is "mastered" (see src/features/progress/mastery.js).
+// Learning progress, computed from quiz attempts. The server returns raw per-quiz numbers
+// (a quiz belongs to a topic or an algorithm); the frontend combines them with the
+// curriculum (difficulty, topic) to decide what is "mastered" (src/features/progress/mastery.js).
 //
 // GET /api/analytics/quizzes
 //   {
 //     totals:     { attempts, questionsAnswered, correctAnswers, accuracy },
-//     algorithms: [{ algorithmId, attempts, bestScore, lastScore, lastAttemptAt }],
+//     quizzes:    [{ quizId, attempts, bestScore, lastScore, lastAttemptAt }],
 //     activity:   { calendar: [{ date: "YYYY-MM-DD", count }] (last 365 days, oldest first),
 //                   attemptsInYear, activeDays, currentStreak, maxStreak },
-//     recent:     [{ id, algorithmId, score, correctCount, totalQuestions, createdAt }]  newest first
+//     recent:     [{ id, quizId, score, correctCount, totalQuestions, createdAt }]  newest first
 //   }
 export function analyticsRouter(requireAuthMw) {
   const router = Router();
@@ -21,13 +21,13 @@ export function analyticsRouter(requireAuthMw) {
   router.get("/quizzes", async (req, res) => {
     const user = req.user._id;
 
-    const [algorithmRows, dayRows, recent] = await Promise.all([
+    const [quizRows, dayRows, recent] = await Promise.all([
       QuizAttempt.aggregate([
         { $match: { user } },
         { $sort: { createdAt: 1 } },
         {
           $group: {
-            _id: "$algorithmId",
+            _id: "$quizId",
             attempts: { $sum: 1 },
             bestScore: { $max: "$score" },
             lastScore: { $last: "$score" },
@@ -49,7 +49,7 @@ export function analyticsRouter(requireAuthMw) {
       QuizAttempt.find({ user }).sort({ createdAt: -1 }).limit(20).lean(),
     ]);
 
-    const sum = (key) => algorithmRows.reduce((n, row) => n + row[key], 0);
+    const sum = (key) => quizRows.reduce((n, row) => n + row[key], 0);
     const questionsAnswered = sum("questionsAnswered");
     const correctAnswers = sum("correctAnswers");
 
@@ -70,8 +70,8 @@ export function analyticsRouter(requireAuthMw) {
         correctAnswers,
         accuracy: questionsAnswered ? Math.round((correctAnswers / questionsAnswered) * 100) : 0,
       },
-      algorithms: algorithmRows.map(({ _id, attempts, bestScore, lastScore, lastAttemptAt }) => ({
-        algorithmId: _id,
+      quizzes: quizRows.map(({ _id, attempts, bestScore, lastScore, lastAttemptAt }) => ({
+        quizId: _id,
         attempts,
         bestScore,
         lastScore,
@@ -86,7 +86,7 @@ export function analyticsRouter(requireAuthMw) {
       },
       recent: recent.map((a) => ({
         id: a._id.toString(),
-        algorithmId: a.algorithmId,
+        quizId: a.quizId,
         score: a.score,
         correctCount: a.correctCount,
         totalQuestions: a.totalQuestions,

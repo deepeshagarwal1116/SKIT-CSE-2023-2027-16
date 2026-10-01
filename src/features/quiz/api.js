@@ -5,15 +5,15 @@ import { api } from "../../shared/api/client";
 
 const enc = encodeURIComponent;
 
-/** [{ algorithmId, title, questionCount, questionsPerAttempt }] */
+/** [{ quizId, title, questionCount, questionsPerAttempt }] */
 export const listQuizzes = () => api("/api/quizzes").then((r) => r.quizzes);
 
-/** A fresh set of questions: { algorithmId, title, questions: [{ id, prompt, options }] } */
-export const startQuiz = (algorithmId) => api(`/api/quizzes/${enc(algorithmId)}`);
+/** A fresh set of questions: { quizId, title, questions: [{ id, prompt, options }] } */
+export const startQuiz = (quizId) => api(`/api/quizzes/${enc(quizId)}`);
 
 /** answers: [{ questionId, selectedIndex }]. Resolves with { attempt, results }. */
-export const submitQuizAttempt = (algorithmId, answers) =>
-  api(`/api/quizzes/${enc(algorithmId)}/attempts`, { method: "POST", body: { answers } });
+export const submitQuizAttempt = (quizId, answers) =>
+  api(`/api/quizzes/${enc(quizId)}/attempts`, { method: "POST", body: { answers } });
 
-/** The user's recent attempts for one algorithm, newest first. */
-export const getQuizAttempts = (algorithmId) => api(`/api/quizzes/${enc(algorithmId)}/attempts`).then((r) => r.attempts);
+/** The user's recent attempts for one quiz (a topic or an algorithm), newest first. */
+export const getQuizAttempts = (quizId) => api(`/api/quizzes/${enc(quizId)}/attempts`).then((r) => r.attempts);

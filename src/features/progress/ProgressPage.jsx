@@ -28,7 +28,7 @@ export default function ProgressPage() {
           <BadgesCard badges={badges} />
         </div>
         <ActivityHeatmap activity={analytics.activity} />
-        <RecentQuizzes recent={analytics.recent} algorithms={analytics.algorithms} />
+        <RecentQuizzes recent={analytics.recent} quizzes={analytics.quizzes} />
       </div>
     </div>
   );

@@ -4,10 +4,10 @@ import { getQuizAttempts, startQuiz, submitQuizAttempt } from "./api";
 import { useApi } from "../../shared/hooks/useApi";
 import { EmptyState, ErrorMessage, Loading } from "../../shared/components/Status";
 
-// Quiz for one algorithm: intro -> answering -> results. Every submitted attempt is stored on
+// Quiz for one topic or algorithm: intro -> answering -> results. Every submitted attempt is stored on
 // the server and feeds the Progress page.
-export default function QuizPanel({ algorithmId, algorithmName }) {
-  const history = useApi(() => getQuizAttempts(algorithmId), [algorithmId]);
+export default function QuizPanel({ quizId, name }) {
+  const history = useApi(() => getQuizAttempts(quizId), [quizId]);
   const [quiz, setQuiz] = useState(null); // { questions }
   const [answers, setAnswers] = useState({}); // questionId -> option index
   const [result, setResult] = useState(null); // { attempt, results }
@@ -18,7 +18,7 @@ export default function QuizPanel({ algorithmId, algorithmName }) {
     setBusy(true);
     setError(null);
     try {
-      setQuiz(await startQuiz(algorithmId));
+      setQuiz(await startQuiz(quizId));
       setAnswers({});
       setResult(null);
     } catch (e) {
@@ -34,7 +34,7 @@ export default function QuizPanel({ algorithmId, algorithmName }) {
     setError(null);
     try {
       const payload = quiz.questions.map((q) => ({ questionId: q.id, selectedIndex: answers[q.id] ?? null }));
-      setResult(await submitQuizAttempt(algorithmId, payload));
+      setResult(await submitQuizAttempt(quizId, payload));
       history.reload();
     } catch (e) {
       setError(e);
@@ -46,8 +46,8 @@ export default function QuizPanel({ algorithmId, algorithmName }) {
   if (history.loading && !quiz) return <Loading />;
   if (history.error?.status === 404) {
     return (
-      <EmptyState icon={HelpCircle} title="No quiz for this algorithm yet">
-        Quiz questions for {algorithmName} have not been written yet.
+      <EmptyState icon={HelpCircle} title="No quiz here yet">
+        Quiz questions for {name} have not been written yet.
       </EmptyState>
     );
   }
@@ -60,7 +60,7 @@ export default function QuizPanel({ algorithmId, algorithmName }) {
     return (
       <div className="mx-auto max-w-2xl rounded-3xl border border-gray-800 bg-gray-900/60 p-8 text-center">
         <HelpCircle className="mx-auto h-10 w-10 text-violet-400" aria-hidden="true" />
-        <h3 className="mt-3 text-xl font-bold text-gray-200">{algorithmName} quiz</h3>
+        <h3 className="mt-3 text-xl font-bold text-gray-200">{name} quiz</h3>
         <p className="mt-2 text-sm text-gray-400">
           Each attempt picks a new set of questions from the question bank. Your score is saved to your progress.
         </p>
