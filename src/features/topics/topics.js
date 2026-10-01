@@ -1,8 +1,5 @@
-// The list of DSA topics on the platform. This is the single source of truth for topic
-// ids: visualizers, practice problems and the server's quiz banks are all keyed by `id`.
-//
-// To add a topic, append an entry here. Keep `id` stable once released, because quiz
-// attempts and bookmarks stored in MongoDB refer to it.
+// Topics and algorithms as the UI uses them: curriculum.js data plus icon and colour.
+// Edit curriculum.js to add topics or algorithms; edit TOPIC_LOOK below for their appearance.
 import {
   ArrowDownUp,
   ArrowRightLeft,
@@ -26,6 +23,7 @@ import {
   Wrench,
   Zap,
 } from "lucide-react";
+import { CURRICULUM, ALL_ALGORITHMS } from "./curriculum";
 
 // Tailwind only ships classes it can find written out in full, so colours are listed here
 // rather than built from strings like `text-${color}-400`.
@@ -47,64 +45,38 @@ export const ACCENTS = {
   pink: { gradient: "from-pink-500 to-rose-600", iconBg: "bg-pink-500/20", iconColor: "text-pink-400", border: "border-pink-500/30" },
 };
 
-/**
- * @typedef {object} Topic
- * @property {string} id          stable kebab-case id, used in URLs and the database
- * @property {string} name
- * @property {string} description
- * @property {"Fundamentals"|"Data Structures"|"Techniques"|"Advanced"} category
- * @property {"Easy"|"Medium"|"Hard"} difficulty
- * @property {import("react").ComponentType} icon
- * @property {keyof ACCENTS} accent
- */
 
-/** @type {Topic[]} */
-export const TOPICS = [
-  { id: "sorting", name: "Sorting", category: "Fundamentals", difficulty: "Easy", icon: ArrowDownUp, accent: "amber",
-    description: "Arrange data efficiently using algorithms like QuickSort, MergeSort, and BubbleSort." },
-  { id: "arrays", name: "Arrays", category: "Data Structures", difficulty: "Easy", icon: Brackets, accent: "sky",
-    description: "Contiguous data, two-pointers, and traversals." },
-  { id: "binary-search", name: "Binary Search", category: "Fundamentals", difficulty: "Easy", icon: SearchCode, accent: "teal",
-    description: "Logarithmic time search in sorted data." },
-  { id: "strings", name: "Strings", category: "Data Structures", difficulty: "Easy", icon: Type, accent: "purple",
-    description: "Text manipulation, pattern matching, and character operations." },
-  { id: "searching", name: "Searching", category: "Fundamentals", difficulty: "Easy", icon: Search, accent: "teal",
-    description: "Find elements using efficient search logic." },
-  { id: "hashing", name: "Hashing", category: "Data Structures", difficulty: "Easy", icon: Hash, accent: "red",
-    description: "Key-value pairs, hash maps, and collision resolution." },
-  { id: "linked-list", name: "Linked List", category: "Data Structures", difficulty: "Medium", icon: GitBranch, accent: "blue",
-    description: "Nodes, pointers, cycle detection, and list manipulation." },
-  { id: "recursion", name: "Recursion", category: "Techniques", difficulty: "Medium", icon: Repeat, accent: "indigo",
-    description: "Solve problems by breaking them into smaller instances." },
-  { id: "bit-manipulation", name: "Bit Manipulation", category: "Techniques", difficulty: "Medium", icon: Binary, accent: "slate",
-    description: "Work with data at the binary level for ultimate efficiency." },
-  { id: "stack", name: "Stack", category: "Data Structures", difficulty: "Easy", icon: Layers, accent: "violet",
-    description: "LIFO-based problems, expression evaluation, and histograms." },
-  { id: "queue", name: "Queue", category: "Data Structures", difficulty: "Easy", icon: ArrowRightLeft, accent: "cyan",
-    description: "FIFO principle, breadth-first search, and schedulers." },
-  { id: "sliding-window", name: "Sliding Window", category: "Techniques", difficulty: "Medium", icon: ScanLine, accent: "fuchsia",
-    description: "Optimize subarray processing with two-pointer window logic." },
-  { id: "heaps", name: "Heaps", category: "Data Structures", difficulty: "Medium", icon: Workflow, accent: "orange",
-    description: "Prioritize data with heaps, priority queues, and ordering tricks." },
-  { id: "trees", name: "Trees", category: "Data Structures", difficulty: "Medium", icon: Share2, accent: "emerald",
-    description: "Navigate rooted structures, traversals, and recursive reasoning." },
-  { id: "graphs", name: "Graphs", category: "Advanced", difficulty: "Hard", icon: Network, accent: "sky",
-    description: "Represent connections, traversals, and shortest-path problems." },
-  { id: "pathfinding", name: "Pathfinding", category: "Advanced", difficulty: "Hard", icon: Navigation, accent: "indigo",
-    description: "Traverse graphs efficiently with BFS, DFS, and shortest-path logic." },
-  { id: "greedy", name: "Greedy", category: "Techniques", difficulty: "Medium", icon: Target, accent: "lime",
-    description: "Choose locally optimal moves to solve global optimization problems." },
-  { id: "backtracking", name: "Backtracking", category: "Techniques", difficulty: "Hard", icon: CheckCircle, accent: "pink",
-    description: "Explore possibilities recursively and prune invalid branches." },
-  { id: "dynamic-programming", name: "Dynamic Programming", category: "Advanced", difficulty: "Hard", icon: Zap, accent: "violet",
-    description: "Break down complex problems into overlapping subproblems and optimal states." },
-  { id: "design", name: "Data Structure Design", category: "Advanced", difficulty: "Hard", icon: Wrench, accent: "orange",
-    description: "Build and reason about custom structures like LRU caches, heaps, and maps." },
-  { id: "math", name: "Mathematical & Miscellaneous", category: "Fundamentals", difficulty: "Medium", icon: Calculator, accent: "blue",
-    description: "Master the numerical foundations and essential utilities for efficient problem-solving." },
-];
+const TOPIC_LOOK = {
+  sorting: { icon: ArrowDownUp, accent: "amber" },
+  arrays: { icon: Brackets, accent: "sky" },
+  "binary-search": { icon: SearchCode, accent: "teal" },
+  strings: { icon: Type, accent: "purple" },
+  searching: { icon: Search, accent: "teal" },
+  hashing: { icon: Hash, accent: "red" },
+  "linked-list": { icon: GitBranch, accent: "blue" },
+  recursion: { icon: Repeat, accent: "indigo" },
+  "bit-manipulation": { icon: Binary, accent: "slate" },
+  stack: { icon: Layers, accent: "violet" },
+  queue: { icon: ArrowRightLeft, accent: "cyan" },
+  "sliding-window": { icon: ScanLine, accent: "fuchsia" },
+  heaps: { icon: Workflow, accent: "orange" },
+  trees: { icon: Share2, accent: "emerald" },
+  graphs: { icon: Network, accent: "sky" },
+  pathfinding: { icon: Navigation, accent: "indigo" },
+  greedy: { icon: Target, accent: "lime" },
+  backtracking: { icon: CheckCircle, accent: "pink" },
+  "dynamic-programming": { icon: Zap, accent: "violet" },
+  design: { icon: Wrench, accent: "orange" },
+  math: { icon: Calculator, accent: "blue" },
+};
 
-const BY_ID = new Map(TOPICS.map((t) => [t.id, t]));
+export const TOPICS = CURRICULUM.map((topic) => ({ icon: Layers, accent: "slate", ...TOPIC_LOOK[topic.id], ...topic }));
 
-export const getTopic = (id) => BY_ID.get(id) ?? null;
+const TOPIC_BY_ID = new Map(TOPICS.map((t) => [t.id, t]));
+const ALGORITHM_BY_ID = new Map(ALL_ALGORITHMS.map((a) => [a.id, a]));
+
+export { ALL_ALGORITHMS };
+export const getTopic = (id) => TOPIC_BY_ID.get(id) ?? null;
+/** The algorithm with its `topicId`, or null. */
+export const getAlgorithm = (id) => ALGORITHM_BY_ID.get(id) ?? null;
 export const accentOf = (topic) => ACCENTS[topic?.accent] ?? ACCENTS.slate;

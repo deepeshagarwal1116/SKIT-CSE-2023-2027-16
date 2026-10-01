@@ -1,7 +1,7 @@
-// Starter bank for "graphs", carried over from the old Concept Arena quiz. Grow it to ~15 questions.
+// Starter bank for "bfs", carried over from the old Concept Arena quiz. Grow it to ~15 questions.
 export default {
-  topicId: "graphs",
-  title: "Graphs",
+  algorithmId: "bfs",
+  title: "Breadth-First Search",
   questionsPerAttempt: 5,
   questions: [
     {

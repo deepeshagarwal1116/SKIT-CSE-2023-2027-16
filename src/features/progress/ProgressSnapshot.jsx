@@ -1,13 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ChevronRight, TrendingUp } from "lucide-react";
-import { getQuizAnalytics } from "./api";
-import { useApi } from "../../shared/hooks/useApi";
 
 // Compact summary for the dashboard. The full view is ProgressPage.
-export default function ProgressSnapshot() {
-  const { data } = useApi(getQuizAnalytics, []);
-  const totals = data?.totals;
+export default function ProgressSnapshot({ analytics, mastery }) {
+  const streak = analytics?.activity.currentStreak ?? 0;
 
   return (
     <Link
@@ -21,8 +18,8 @@ export default function ProgressSnapshot() {
         <div>
           <h2 className="font-bold text-gray-200">Learning progress</h2>
           <p className="text-sm text-gray-400">
-            {totals?.attempts
-              ? `${totals.attempts} quiz attempt${totals.attempts === 1 ? "" : "s"} · ${totals.averageScore}% of answers correct`
+            {analytics?.totals.attempts
+              ? `${mastery.mastered}/${mastery.total} algorithms mastered · ${analytics.totals.attempts} quizzes · ${streak}-day streak`
               : "Take a quiz to start tracking what you have learned."}
           </p>
         </div>

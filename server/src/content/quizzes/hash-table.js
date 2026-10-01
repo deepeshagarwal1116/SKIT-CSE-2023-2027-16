@@ -1,7 +1,7 @@
-// Starter bank for "hashing", carried over from the old Concept Arena quiz. Grow it to ~15 questions.
+// Starter bank for "hash-table", carried over from the old Concept Arena quiz. Grow it to ~15 questions.
 export default {
-  topicId: "hashing",
-  title: "Hashing",
+  algorithmId: "hash-table",
+  title: "Hash Table Operations",
   questionsPerAttempt: 5,
   questions: [
     {

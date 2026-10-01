@@ -3,8 +3,9 @@ export function normalizeSearchValue(value = "") {
 }
 
 /**
- * Build the searchable list from topics (src/features/topics/topics.js) and the problem
- * catalog. `category` holds the topic name so both kinds of entry match on it.
+ * Build the searchable list from topics (with their algorithms, see
+ * src/features/topics/curriculum.js) and the problem catalog. `category` holds the topic
+ * name so every kind of entry matches on it.
  */
 export function buildSearchIndex(topics = [], problems = []) {
   const topicName = new Map(topics.map((topic) => [topic.id, topic.name]));
@@ -17,6 +18,18 @@ export function buildSearchIndex(topics = [], problems = []) {
     keywords: [topic.name.toLowerCase(), topic.id],
     description: topic.description || "",
   }));
+
+  const algorithmItems = topics.flatMap((topic) =>
+    (topic.algorithms || []).map((algorithm) => ({
+      type: "algorithm",
+      label: algorithm.name,
+      topicId: topic.id,
+      algorithmId: algorithm.id,
+      category: topic.name,
+      keywords: [algorithm.name.toLowerCase(), algorithm.id],
+      description: algorithm.description || "",
+    }))
+  );
 
   const problemItems = problems
     .filter((problem) => topicName.has(problem.topicId))
@@ -31,7 +44,7 @@ export function buildSearchIndex(topics = [], problems = []) {
       description: problem.description || "",
     }));
 
-  return [...topicItems, ...problemItems];
+  return [...topicItems, ...algorithmItems, ...problemItems];
 }
 
 export function getSearchTokens(query = "") {
@@ -96,8 +109,8 @@ export function rankSearchResults(searchIndex = [], query = "") {
       score: scoreSearchItem(item, query),
     }))
     .sort((left, right) => {
-      const leftExactTopic = left.type === "topic" && normalizeSearchValue(left.label) === normalizedQuery;
-      const rightExactTopic = right.type === "topic" && normalizeSearchValue(right.label) === normalizedQuery;
+      const leftExactTopic = left.type !== "problem" && normalizeSearchValue(left.label) === normalizedQuery;
+      const rightExactTopic = right.type !== "problem" && normalizeSearchValue(right.label) === normalizedQuery;
 
       if (leftExactTopic !== rightExactTopic) {
         return Number(rightExactTopic) - Number(leftExactTopic);

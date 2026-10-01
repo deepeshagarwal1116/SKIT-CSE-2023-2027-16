@@ -2,10 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import { QUIZ_BANKS } from "../src/content/quizzes/index.js";
+import { ALL_ALGORITHMS } from "../../src/features/topics/curriculum.js";
 import { gradeAttempt, listQuizzes, selectQuestions, toPublicQuestion } from "../src/services/quizService.js";
 
 const bank = {
-  topicId: "demo",
+  algorithmId: "demo",
   title: "Demo",
   questionsPerAttempt: 2,
   questions: [
@@ -16,13 +17,14 @@ const bank = {
 };
 
 test("every question bank is well formed", () => {
-  const topicIds = new Set();
+  const bankIds = new Set();
   const questionIds = new Set();
+  const algorithmIds = new Set(ALL_ALGORITHMS.map((a) => a.id));
   for (const b of QUIZ_BANKS) {
-    assert.match(b.topicId, /^[a-z0-9-]+$/, `${b.topicId}: topicId must be kebab-case`);
-    assert.ok(!topicIds.has(b.topicId), `${b.topicId}: duplicate bank`);
-    topicIds.add(b.topicId);
-    assert.ok(b.questionsPerAttempt >= 1, `${b.topicId}: questionsPerAttempt`);
+    assert.ok(algorithmIds.has(b.algorithmId), `${b.algorithmId}: not an algorithm in src/features/topics/curriculum.js`);
+    assert.ok(!bankIds.has(b.algorithmId), `${b.algorithmId}: duplicate bank`);
+    bankIds.add(b.algorithmId);
+    assert.ok(b.questionsPerAttempt >= 1, `${b.algorithmId}: questionsPerAttempt`);
     for (const q of b.questions) {
       assert.ok(!questionIds.has(q.id), `${q.id}: question ids must be unique`);
       questionIds.add(q.id);
@@ -34,10 +36,10 @@ test("every question bank is well formed", () => {
 });
 
 test("listQuizzes caps questionsPerAttempt at the bank size", () => {
-  const binarySearch = listQuizzes().find((q) => q.topicId === "binary-search");
+  const binarySearch = listQuizzes().find((q) => q.algorithmId === "classic-binary-search");
   assert.equal(binarySearch.questionCount, 15);
   assert.equal(binarySearch.questionsPerAttempt, 5);
-  const hashing = listQuizzes().find((q) => q.topicId === "hashing");
+  const hashing = listQuizzes().find((q) => q.algorithmId === "hash-table");
   assert.equal(hashing.questionsPerAttempt, 1);
 });
 

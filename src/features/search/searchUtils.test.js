@@ -8,6 +8,7 @@ const topics = [
     id: "binary-search",
     name: "Binary Search",
     description: "Search in sorted data.",
+    algorithms: [{ id: "lower-upper-bound", name: "Lower & Upper Bound", description: "First position not less than target." }],
   },
   {
     id: "dynamic-programming",
@@ -37,10 +38,12 @@ const problems = [
 
 test("search index includes topics and problem entries", () => {
   const index = buildSearchIndex(topics, problems);
-  assert.equal(index.length, 4);
+  assert.equal(index.length, 5);
   assert.equal(index[0].type, "topic");
-  assert.equal(index[2].category, "Binary Search");
-  assert.equal(index[2].type, "problem");
+  assert.equal(index[2].type, "algorithm");
+  assert.equal(index[2].algorithmId, "lower-upper-bound");
+  assert.equal(index[3].type, "problem");
+  assert.equal(index[3].category, "Binary Search");
 });
 
 test("exact topic names rank above general matches", () => {
@@ -60,5 +63,10 @@ test("empty query returns no results", () => {
 
 test("problems whose topic is unknown are left out", () => {
   const index = buildSearchIndex(topics, [{ label: "Orphan", topicId: "nope" }]);
-  assert.equal(index.length, 2);
+  assert.equal(index.length, 3);
+});
+
+test("algorithms are searchable by name", () => {
+  const results = rankSearchResults(buildSearchIndex(topics, problems), "upper bound");
+  assert.equal(results[0].type, "algorithm");
 });

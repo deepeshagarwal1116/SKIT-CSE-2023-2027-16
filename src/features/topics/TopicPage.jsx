@@ -1,33 +1,30 @@
-import React, { Suspense } from "react";
-import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
-import { ArrowLeft, Code2, Eye, HelpCircle } from "lucide-react";
+import React from "react";
+import { Link, Navigate, useParams } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
 import { accentOf, getTopic } from "./topics";
-import { getVisualizer } from "../visualizer/registry";
-import QuizPanel from "../quiz/QuizPanel";
-import PracticeList from "../practice/PracticeList";
+import AlgorithmCard from "./AlgorithmCard";
+import { hasVisualizer } from "../visualizer/registry";
+import { getPracticeProblems } from "../practice/practiceProblems";
+import { listQuizzes } from "../quiz/api";
 import StarButton from "../progress/StarButton";
 import { useBookmarks } from "../progress/useBookmarks";
-import { EmptyState, Loading } from "../../shared/components/Status";
+import { useProgress } from "../progress/useProgress";
+import { useApi } from "../../shared/hooks/useApi";
 
-const TABS = [
-  { id: "visualize", label: "Visualize", icon: Eye },
-  { id: "quiz", label: "Quiz", icon: HelpCircle },
-  { id: "practice", label: "Practice", icon: Code2 },
-];
-
-// One topic = learn (visualize) -> test (quiz) -> practice. Each tab is owned by its feature.
+// A topic (e.g. Sorting) and the algorithms inside it.
 export default function TopicPage() {
   const { topicId } = useParams();
-  const [params, setParams] = useSearchParams();
   const { isBookmarked, toggle } = useBookmarks();
+  const { mastery } = useProgress();
+  const quizzes = useApi(listQuizzes, []);
   const topic = getTopic(topicId);
 
   if (!topic) return <Navigate to="/" replace />;
 
-  const tab = TABS.some((t) => t.id === params.get("tab")) ? params.get("tab") : "visualize";
   const accent = accentOf(topic);
   const Icon = topic.icon;
-  const Visualizer = getVisualizer(topic.id);
+  const quizIds = new Set((quizzes.data ?? []).map((q) => q.algorithmId));
+  const progress = mastery.byTopic[topic.id];
 
   return (
     <div className="animate-fade-in-up">
@@ -43,42 +40,30 @@ export default function TopicPage() {
           <h1 className="text-3xl font-extrabold text-gray-200 sm:text-4xl">{topic.name}</h1>
           <p className="mt-1 text-gray-400">{topic.description}</p>
           <p className="mt-1 text-xs text-gray-500">
-            {topic.category} · {topic.difficulty}
+            {topic.category} · {topic.algorithms.length} algorithms · {progress.mastered} mastered
           </p>
         </div>
         <StarButton starred={isBookmarked(topic.id)} onToggle={() => toggle(topic.id)} label={topic.name} />
       </header>
 
-      <div role="tablist" aria-label={`${topic.name} sections`} className="mt-6 flex gap-4 overflow-x-auto border-b border-gray-800">
-        {TABS.map(({ id, label, icon: TabIcon }) => (
-          <button
-            key={id}
-            role="tab"
-            aria-selected={tab === id}
-            onClick={() => setParams({ tab: id }, { replace: true })}
-            className={`-mb-px flex items-center gap-2 whitespace-nowrap border-b-2 pb-3 text-sm font-semibold transition cursor-pointer ${
-              tab === id ? "border-violet-400 text-violet-300" : "border-transparent text-gray-400 hover:text-gray-200"
-            }`}
-          >
-            <TabIcon className="h-4 w-4" aria-hidden="true" /> {label}
-          </button>
+      <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {topic.algorithms.map((algorithm) => (
+          <AlgorithmCard
+            key={algorithm.id}
+            topicId={topic.id}
+            algorithm={algorithm}
+            features={{
+              visualizer: hasVisualizer(algorithm.id),
+              quiz: quizIds.has(algorithm.id),
+              practice: getPracticeProblems(algorithm.id).length,
+            }}
+            status={mastery.statusOf(algorithm.id)}
+            bestScore={mastery.stat(algorithm.id)?.bestScore ?? null}
+            starred={isBookmarked(algorithm.id)}
+            onToggleStar={() => toggle(algorithm.id)}
+          />
         ))}
       </div>
-
-      <section role="tabpanel" className="mt-6">
-        {tab === "visualize" &&
-          (Visualizer ? (
-            <Suspense fallback={<Loading label="Loading visualizer…" />}>
-              <Visualizer />
-            </Suspense>
-          ) : (
-            <EmptyState icon={Eye} title="Visualization coming soon">
-              The {topic.name} visualizer is not built yet. You can still take the quiz or practice problems.
-            </EmptyState>
-          ))}
-        {tab === "quiz" && <QuizPanel topicId={topic.id} topicName={topic.name} />}
-        {tab === "practice" && <PracticeList topicId={topic.id} topicName={topic.name} />}
-      </section>
     </div>
   );
 }

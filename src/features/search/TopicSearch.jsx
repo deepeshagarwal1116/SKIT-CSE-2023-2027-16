@@ -7,7 +7,14 @@ import { buildSearchIndex, rankSearchResults } from "./searchUtils";
 
 const SEARCH_INDEX = buildSearchIndex(TOPICS, PROBLEM_CATALOG);
 
-// Search over topics and known problems; choosing a result opens its topic.
+const BADGE = {
+  topic: { label: "Topic", className: "border-blue-400/30 bg-blue-400/10 text-blue-300" },
+  algorithm: { label: "Algorithm", className: "border-emerald-400/30 bg-emerald-400/10 text-emerald-300" },
+  problem: { label: "Problem", className: "border-purple-400/30 bg-purple-400/10 text-purple-300" },
+};
+
+// Search over topics, algorithms and known problems. An algorithm opens its own page;
+// topics and problems open the topic.
 export default function TopicSearch() {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
@@ -23,7 +30,7 @@ export default function TopicSearch() {
   const choose = (item) => {
     setOpen(false);
     setQuery("");
-    navigate(`/topics/${item.topicId}`);
+    navigate(item.type === "algorithm" ? `/topics/${item.topicId}/${item.algorithmId}` : `/topics/${item.topicId}`);
   };
 
   const handleSubmit = (event) => {
@@ -58,7 +65,7 @@ export default function TopicSearch() {
           }}
           onFocus={() => setOpen(true)}
           onKeyDown={handleKeyDown}
-          placeholder="Search problems or topics (e.g., LRU Cache, sliding window)"
+          placeholder="Search topics, algorithms or problems (e.g., merge sort, LRU Cache)"
           className="w-full bg-transparent text-gray-200 outline-none placeholder:text-gray-500"
           aria-label="Search problems or topics"
         />
@@ -90,20 +97,18 @@ export default function TopicSearch() {
                     >
                       <span
                         className={`rounded-md border px-2 py-0.5 text-xs font-medium ${
-                          item.type === "problem"
-                            ? "border-purple-400/30 bg-purple-400/10 text-purple-300"
-                            : "border-blue-400/30 bg-blue-400/10 text-blue-300"
+                          BADGE[item.type].className
                         }`}
                       >
-                        {item.type === "problem" ? "Problem" : "Topic"}
+                        {BADGE[item.type].label}
                       </span>
                       <span className="font-semibold text-gray-200">
                         {item.type === "problem" && item.number && <span className="mr-2 font-mono text-gray-500">#{item.number}</span>}
                         {item.label}
-                        {item.type === "problem" && (
+                        {item.type !== "topic" && (
                           <span className="ml-2 font-normal text-gray-500">
                             — {item.category}
-                            {item.platforms.length > 0 && (
+                            {item.platforms?.length > 0 && (
                               <span className="ml-2 rounded border border-gray-600 bg-gray-700/50 px-2 py-0.5 font-mono text-xs">
                                 {item.platforms.join(", ")}
                               </span>

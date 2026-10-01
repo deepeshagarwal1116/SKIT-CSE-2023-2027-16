@@ -3,19 +3,19 @@
 import { QUIZ_BANKS } from "../content/quizzes/index.js";
 import { HttpError } from "../utils/httpError.js";
 
-const BANKS = new Map(QUIZ_BANKS.map((bank) => [bank.topicId, bank]));
+const BANKS = new Map(QUIZ_BANKS.map((bank) => [bank.algorithmId, bank]));
 
 export const listQuizzes = () =>
   QUIZ_BANKS.map((bank) => ({
-    topicId: bank.topicId,
+    algorithmId: bank.algorithmId,
     title: bank.title,
     questionCount: bank.questions.length,
     questionsPerAttempt: Math.min(bank.questionsPerAttempt, bank.questions.length),
   }));
 
-export function getBank(topicId) {
-  const bank = BANKS.get(topicId);
-  if (!bank) throw new HttpError(404, "There is no quiz for this topic yet.");
+export function getBank(algorithmId) {
+  const bank = BANKS.get(algorithmId);
+  if (!bank) throw new HttpError(404, "There is no quiz for this algorithm yet.");
   return bank;
 }
 

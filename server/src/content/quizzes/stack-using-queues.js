@@ -1,7 +1,7 @@
-// Starter bank for "stack", carried over from the old Concept Arena quiz. Grow it to ~15 questions.
+// Starter bank for "stack-using-queues", carried over from the old Concept Arena quiz. Grow it to ~15 questions.
 export default {
-  topicId: "stack",
-  title: "Stack",
+  algorithmId: "stack-using-queues",
+  title: "Stack Using Queues",
   questionsPerAttempt: 5,
   questions: [
     {

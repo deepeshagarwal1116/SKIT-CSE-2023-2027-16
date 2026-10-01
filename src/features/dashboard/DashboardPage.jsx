@@ -1,34 +1,30 @@
 import React from "react";
-import { Eye, HelpCircle, Sparkles, Star } from "lucide-react";
+import { Link } from "react-router-dom";
+import { LayoutGrid, Sparkles, Star } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
-import { TOPICS, getTopic } from "../topics/topics";
+import { TOPICS, getAlgorithm, getTopic } from "../topics/topics";
 import TopicCard from "../topics/TopicCard";
 import TopicSearch from "../search/TopicSearch";
-import { hasVisualizer } from "../visualizer/registry";
-import { listQuizzes } from "../quiz/api";
 import ProgressSnapshot from "../progress/ProgressSnapshot";
 import { useBookmarks } from "../progress/useBookmarks";
-import { useApi } from "../../shared/hooks/useApi";
-import { ErrorMessage, Loading } from "../../shared/components/Status";
+import { useProgress } from "../progress/useProgress";
 
 // The dashboard only composes pieces owned by other features; keep feature logic out of it.
 export default function DashboardPage() {
   const { user } = useAuth();
   const { bookmarks, isBookmarked, toggle } = useBookmarks();
-  const quizzes = useApi(listQuizzes, []);
+  const { analytics, mastery } = useProgress();
 
-  const starredTopics = bookmarks.map(getTopic).filter(Boolean);
-  const quizTopics = (quizzes.data ?? []).map((q) => ({ quiz: q, topic: getTopic(q.topicId) })).filter((x) => x.topic);
-
-  const card = (topic, extra) => (
-    <TopicCard
-      key={topic.id}
-      topic={topic}
-      starred={isBookmarked(topic.id)}
-      onToggleStar={() => toggle(topic.id)}
-      {...extra}
-    />
-  );
+  // Bookmarks can be topics or algorithms; ids are unique across both.
+  const starred = bookmarks
+    .map((id) => {
+      const topic = getTopic(id);
+      if (topic) return { id, label: topic.name, to: `/topics/${id}` };
+      const algorithm = getAlgorithm(id);
+      if (algorithm) return { id, label: algorithm.name, to: `/topics/${algorithm.topicId}/${id}` };
+      return null;
+    })
+    .filter(Boolean);
 
   return (
     <div className="space-y-14">
@@ -58,34 +54,33 @@ export default function DashboardPage() {
         </div>
       </header>
 
-      <ProgressSnapshot />
+      <ProgressSnapshot analytics={analytics} mastery={mastery} />
 
-      {starredTopics.length > 0 && (
-        <Section icon={Star} title="Starred topics">
-          {starredTopics.map((topic) => card(topic, { to: `/topics/${topic.id}` }))}
-        </Section>
+      {starred.length > 0 && (
+        <section>
+          <h2 className="mb-3 flex items-center gap-2 text-lg font-bold text-gray-200">
+            <Star className="h-5 w-5 text-yellow-400" aria-hidden="true" /> Starred
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            {starred.map((s) => (
+              <Link key={s.id} to={s.to} className="rounded-full border border-yellow-400/30 bg-yellow-400/10 px-3 py-1.5 text-sm text-yellow-200 hover:bg-yellow-400/20">
+                {s.label}
+              </Link>
+            ))}
+          </div>
+        </section>
       )}
 
-      <Section icon={Eye} title="Algorithm Visualization" subtitle="Watch each algorithm run step by step with your own input.">
-        {TOPICS.map((topic) => {
-          const ready = hasVisualizer(topic.id);
-          return card(topic, {
-            to: `/topics/${topic.id}?tab=visualize`,
-            badge: ready ? "Interactive visualizer" : "Visualizer coming soon",
-            muted: !ready,
-          });
-        })}
-      </Section>
-
-      <Section icon={HelpCircle} title="Algorithm Quiz" subtitle="Test what you learned. Your scores build your progress graph.">
-        {quizzes.loading && <Loading label="Loading quizzes…" />}
-        {quizzes.error && <ErrorMessage error={quizzes.error} onRetry={quizzes.reload} />}
-        {quizTopics.map(({ quiz, topic }) =>
-          card(topic, {
-            to: `/topics/${topic.id}?tab=quiz`,
-            badge: `${quiz.questionsPerAttempt} of ${quiz.questionCount} questions per attempt`,
-          })
-        )}
+      <Section icon={LayoutGrid} title="Topics" subtitle="Pick a topic, then an algorithm: visualize it, take its quiz, and practice.">
+        {TOPICS.map((topic) => (
+          <TopicCard
+            key={topic.id}
+            topic={topic}
+            progress={mastery.byTopic[topic.id]}
+            starred={isBookmarked(topic.id)}
+            onToggleStar={() => toggle(topic.id)}
+          />
+        ))}
       </Section>
     </div>
   );

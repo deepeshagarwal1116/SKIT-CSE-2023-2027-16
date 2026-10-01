@@ -1,9 +1,9 @@
-// Question bank for the "binary-search" topic. Each attempt shows `questionsPerAttempt`
+// Question bank for the "classic-binary-search" algorithm. Each attempt shows `questionsPerAttempt`
 // questions picked from this bank (see services/quizService.js).
 // `answer` is the index of the correct option. Question ids must never be reused.
 export default {
-  topicId: "binary-search",
-  title: "Binary Search",
+  algorithmId: "classic-binary-search",
+  title: "Classic Binary Search",
   questionsPerAttempt: 5,
   questions: [
     {

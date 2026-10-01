@@ -1,8 +1,8 @@
 # Database Design (MongoDB)
 
 Implemented collections are marked ✅. Planned ones are described so they can be added
-without restructuring. Topic ids (e.g. `binary-search`) are plain strings shared with the
-frontend registry in `src/features/topics/topics.js`.
+without restructuring. Topic and algorithm ids (e.g. `sorting`, `merge-sort`) are plain
+strings defined in `src/features/topics/curriculum.js`.
 
 ## ✅ users — `server/src/models/User.js`
 
@@ -24,13 +24,15 @@ The source of truth for learning progress.
 | Field | Type | Notes |
 |---|---|---|
 | user | ObjectId → users | |
-| topicId | String | e.g. `binary-search` |
+| algorithmId | String | e.g. `classic-binary-search` (its topic comes from the curriculum) |
 | answers[] | `{ questionId, selectedIndex (null = skipped), correctIndex, isCorrect }` | which questions were asked and how they were answered |
 | totalQuestions / correctCount / incorrectCount | Number | |
 | score | Number | percentage 0–100 |
 | createdAt | Date | submission time (performance over time) |
 
-Indexes: `{ user, topicId, createdAt: -1 }`, `{ user, createdAt: -1 }`.
+Indexes: `{ user, algorithmId, createdAt: -1 }`, `{ user, createdAt: -1 }`.
+
+"Mastered" is derived, not stored: best score ≥ 80% for that algorithm.
 
 ## ✅ userprogresses — `server/src/models/UserProgress.js`
 
@@ -38,7 +40,7 @@ One document per user, synced from the browser (`src/features/progress/cloudSync
 
 | Field | Notes |
 |---|---|
-| starred[] | bookmarked topic ids |
+| starred[] | bookmarked topic or algorithm ids |
 | quizScore, completedQuizzes[] | **legacy** points from the removed "Concept Arena" quiz; kept so existing data is not lost |
 
 ## ✅ submissions — `server/src/models/Submission.js`
@@ -48,10 +50,10 @@ the activity heatmap. No frontend uses it yet.
 
 ## Quiz question banks (files today)
 
-`server/src/content/quizzes/<topic-id>.js`:
+`server/src/content/quizzes/<algorithm-id>.js`:
 
 ```js
-{ topicId, title, questionsPerAttempt,
+{ algorithmId, title, questionsPerAttempt,
   questions: [{ id, prompt, options: [String], answer: Number, explanation }] }
 ```
 
@@ -61,10 +63,11 @@ change only `quizService.getBank()` / `listQuizzes()`.
 
 ## Planned
 
-**topics** — move `topics.js` into the DB only if topics need editing without a deploy:
-`{ _id: "binary-search", name, description, category, difficulty, order }`. Visualization
-availability stays in code (it is code).
+**topics / algorithms** — move `curriculum.js` into the DB only if content must change
+without a deploy: `topics { _id: "sorting", name, description, category, order }` and
+`algorithms { _id: "merge-sort", topicId, name, difficulty, description, order }`.
+Visualizer availability stays in code (it is code).
 
 **practiceproblems** — today `src/features/practice/practiceProblems.js`. As a collection:
-`{ _id: "lc-704", topicId, title, platform, url, difficulty }`, index `{ topicId: 1 }`.
+`{ _id: "lc-704", algorithmId, title, platform, url, difficulty }`, index `{ algorithmId: 1 }`.
 `Submission.problemId` should then reference these ids.

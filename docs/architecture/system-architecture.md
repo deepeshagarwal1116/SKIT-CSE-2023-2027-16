@@ -12,8 +12,8 @@ Express API  ──►  MongoDB Atlas (users, quiz attempts, progress, submissio
 
 ## User flow
 
-Signup / Login → Dashboard → choose a topic → **Visualize** → **Quiz** → **Practice** (LeetCode / GfG)
-→ **Progress** (built from quiz results).
+Signup / Login → Dashboard (topic cards) → Topic (e.g. Sorting) → Algorithm (e.g. Merge Sort)
+→ **Visualize** → **Quiz** → **Practice** (LeetCode / GfG) → **Progress** (LeetCode-style profile built from quiz results).
 
 ## Frontend: `src/`
 
@@ -27,7 +27,7 @@ src/
 ├── index.css                Tailwind + light-mode overrides + shared animations
 ├── app/                     wiring only: providers, routes, page layout
 │   ├── App.jsx              Theme → Auth → Router → AuthGate
-│   ├── AppRoutes.jsx        "/", "/topics/:topicId?tab=…", "/progress"
+│   ├── AppRoutes.jsx        "/", "/topics/:topicId", "/topics/:topicId/:algorithmId?tab=…", "/progress"
 │   └── AppLayout.jsx        top bar, background, footer
 ├── shared/                  used by every feature, knows nothing about DSA
 │   ├── api/client.js        fetch wrapper (token, errors, VITE_API_URL)
@@ -36,22 +36,33 @@ src/
 │   └── hooks/useApi.js      load data on mount: { data, error, loading, reload }
 └── features/
     ├── auth/                login, signup, forgot/reset password, AuthContext, logout chip
-    ├── dashboard/           DashboardPage: composes the sections below
-    ├── topics/              topics.js (topic registry), TopicPage (tabs), TopicCard
+    ├── dashboard/           DashboardPage: greeting, search, progress snapshot, topic cards
+    ├── topics/              curriculum.js (topics → algorithms, plain data), topics.js (+ icons),
+    │                        TopicPage (algorithm list), AlgorithmPage (Visualize/Quiz/Practice tabs)
     ├── visualizer/          engine/ (useVisualizer), components/ (layout, controls, code panel, pointer),
-    │                        algorithms/<topic-id>/, registry.js (topic → visualizer)
+    │                        algorithms/<algorithm-id>/, registry.js (algorithm → visualizer)
     ├── quiz/                api.js, QuizPanel (start → answer → graded results)
-    ├── progress/            ProgressPage, ProgressSnapshot, bookmarks (stars), cloudSync
+    ├── progress/            ProgressPage (profile, mastery ring, badges, heatmap, recent quizzes),
+    │                        mastery.js (pure rules), bookmarks (stars), cloudSync
     ├── practice/            practiceProblems.js (links per topic), PracticeList
     └── search/              catalog.js (problem index), searchUtils, TopicSearch
 ```
 
-### Topic ids are the contract
+### Topic and algorithm ids are the contract
 
-`src/features/topics/topics.js` defines every topic and its `id` (e.g. `binary-search`).
-The same id keys visualizers (`visualizer/registry.js`), practice problems
-(`practice/practiceProblems.js`), server quiz banks (`server/src/content/quizzes/`) and
-the `topicId` stored on quiz attempts. Never rename an id after release.
+`src/features/topics/curriculum.js` lists every topic and the algorithms inside it. Ids are
+unique across both (e.g. topic `binary-search`, algorithm `classic-binary-search`).
+Algorithm ids key visualizers (`visualizer/registry.js`), practice problems
+(`practice/practiceProblems.js`), server quiz banks (`server/src/content/quizzes/`) and the
+`algorithmId` stored on quiz attempts. Bookmarks may hold either kind of id. Never rename
+an id after release. The server tests fail if a quiz bank names an unknown algorithm.
+
+### Progress rules
+
+An algorithm is **mastered** when the learner's best quiz score is at least 80%
+(`MASTERY_SCORE` in `progress/mastery.js`). The Progress page shows mastered/total split by
+Easy/Medium/Hard, badges, a past-year quiz calendar with active days and streaks, and recent
+quizzes. Opening a visualizer does not count as progress.
 
 ## Backend: `server/src/`
 
@@ -64,7 +75,7 @@ server/src/
 ├── routes/                  one router per area (see table)
 ├── services/quizService.js  pure quiz logic: pick questions, grade answers (unit-tested)
 ├── content/quizzes/         question banks, one file per topic
-└── utils/                   HttpError + zod parse helper, mailer
+└── utils/                   HttpError + zod parse helper, mailer, activity (dates/streaks)
 ```
 
 | Route | Purpose | Owner area |
@@ -73,10 +84,10 @@ server/src/
 | `GET/PUT /api/profile` | name / profile | User |
 | `GET/PUT /api/progress` | bookmarks (+ legacy quiz points) synced from the browser | Progress |
 | `GET /api/quizzes` | quizzes that exist | Quiz |
-| `GET /api/quizzes/:topicId` | start: a rotated set of questions, answers hidden | Quiz |
-| `POST /api/quizzes/:topicId/attempts` | grade + store an attempt | Quiz |
-| `GET /api/quizzes/:topicId/attempts` | recent attempts for a topic | Quiz |
-| `GET /api/analytics/quizzes` | totals, per-topic and over-time quiz performance | Progress/Analytics |
+| `GET /api/quizzes/:algorithmId` | start: a rotated set of questions, answers hidden | Quiz |
+| `POST /api/quizzes/:algorithmId/attempts` | grade + store an attempt | Quiz |
+| `GET /api/quizzes/:algorithmId/attempts` | recent attempts for an algorithm | Quiz |
+| `GET /api/analytics/quizzes` | totals, per-algorithm best scores, past-year calendar + streaks, recent attempts | Progress/Analytics |
 | `GET/POST /api/submissions`, `GET /stats` | practice submissions, streak, heatmap (no UI yet) | Practice |
 | `GET /api/health` | liveness + DB status | — |
 
@@ -96,7 +107,7 @@ server/src/
 | 1 | Visualization | `src/features/visualizer/` |
 | 2 | Quiz | `src/features/quiz/`, `server/src/content/quizzes/`, `server/src/services/quizService.js`, `routes/quizzes.js` |
 | 3 | Progress / Analytics | `src/features/progress/`, `server/src/routes/analytics.js` |
-| 4 | Backend / API / Data | `server/src/models/`, routes, `topics.js`, `practiceProblems.js`, docs |
+| 4 | Backend / API / Data | `server/src/models/`, routes, `curriculum.js`, `practiceProblems.js`, docs |
 
 ## Deployment notes
 

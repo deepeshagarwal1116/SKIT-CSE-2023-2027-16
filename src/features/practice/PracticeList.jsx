@@ -9,13 +9,13 @@ const DIFFICULTY_STYLE = {
   Hard: "text-rose-400 bg-rose-400/10 border-rose-400/30",
 };
 
-export default function PracticeList({ topicId, topicName }) {
-  const problems = getPracticeProblems(topicId);
+export default function PracticeList({ algorithmId, algorithmName }) {
+  const problems = getPracticeProblems(algorithmId);
 
   if (!problems.length) {
     return (
       <EmptyState icon={Code2} title="No practice problems yet">
-        Practice problems for {topicName} will be added soon.
+        Practice problems for {algorithmName} will be added soon.
       </EmptyState>
     );
   }

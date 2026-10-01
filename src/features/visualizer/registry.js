@@ -1,12 +1,11 @@
 import { lazy } from "react";
 
-// Topic id -> visualizer component. Each visualizer is loaded only when its topic is opened.
+// Algorithm id -> visualizer component. Each one is loaded only when its algorithm is opened.
 //
-// To add one: create algorithms/<topic-id>/ (copy binary-search/) and add a line here.
-// A topic may later have several visualizers; keep this map pointing at the main one.
+// To add one: create algorithms/<algorithm-id>/ (copy classic-binary-search/) and add a line here.
 const VISUALIZERS = {
-  "binary-search": lazy(() => import("./algorithms/binary-search/BinarySearchVisualizer")),
+  "classic-binary-search": lazy(() => import("./algorithms/classic-binary-search/BinarySearchVisualizer")),
 };
 
-export const getVisualizer = (topicId) => VISUALIZERS[topicId] ?? null;
-export const hasVisualizer = (topicId) => topicId in VISUALIZERS;
+export const getVisualizer = (algorithmId) => VISUALIZERS[algorithmId] ?? null;
+export const hasVisualizer = (algorithmId) => algorithmId in VISUALIZERS;
