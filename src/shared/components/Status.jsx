@@ -28,7 +28,7 @@ export function ErrorMessage({ error, onRetry }) {
 
 export function EmptyState({ icon: Icon, title, children }) {
   return (
-    <div className="rounded-3xl border border-dashed border-gray-800 px-6 py-14 text-center">
+    <div className="rounded-3xl border border-dashed border-gray-800 px-6 py-10 text-center">
       {Icon && <Icon className="mx-auto mb-3 h-8 w-8 text-gray-500" aria-hidden="true" />}
       <h3 className="text-lg font-semibold text-gray-200">{title}</h3>
       {children && <div className="mx-auto mt-2 max-w-md text-sm text-gray-400">{children}</div>}

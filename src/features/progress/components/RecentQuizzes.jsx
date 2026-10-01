@@ -29,7 +29,7 @@ export default function RecentQuizzes({ recent, quizzes }) {
             role="tab"
             aria-selected={tab === id}
             onClick={() => setTab(id)}
-            className={`flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition cursor-pointer ${
+            className={`recent-quiz-tab flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition cursor-pointer ${
               tab === id ? "bg-gray-800 text-gray-200" : "text-gray-400 hover:text-gray-200"
             }`}
           >
@@ -48,7 +48,7 @@ export default function RecentQuizzes({ recent, quizzes }) {
             const item = getQuizItem(r.quizId);
             const name = item?.name ?? r.quizId;
             return (
-              <li key={r.key} className={`rounded-xl ${i % 2 === 0 ? "bg-gray-800/40" : ""}`}>
+              <li key={r.key} className={`recent-quiz-row rounded-xl ${i % 2 === 0 ? "bg-gray-800/40" : ""}`}>
                 <div className="flex items-center justify-between gap-4 px-4 py-3">
                   {item ? (
                     <Link to={`${item.to}?tab=quiz`} className="truncate font-medium text-gray-200 hover:underline">

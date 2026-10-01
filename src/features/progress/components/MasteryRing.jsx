@@ -52,7 +52,7 @@ export default function MasteryRing({ mastery }) {
 
       <div className="flex w-full flex-col gap-2 sm:w-32">
         {DIFFICULTIES.map((d) => (
-          <div key={d} className="rounded-xl bg-gray-800/60 px-3 py-2 text-center">
+          <div key={d} className="mastery-difficulty rounded-xl bg-gray-800/60 px-3 py-2 text-center">
             <p className={`text-xs font-semibold ${DIFFICULTY_COLORS[d].text}`}>{d === "Medium" ? "Med." : d}</p>
             <p className="text-sm font-semibold text-gray-200">
               {byDifficulty[d].mastered}/{byDifficulty[d].total}

@@ -5,7 +5,7 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative bg-[#0B0E14] text-gray-400 border-t border-gray-800 backdrop-blur-md">
+    <footer className="site-footer relative bg-[#0B0E14] text-gray-400 border-t border-gray-800 backdrop-blur-md">
       {/* Subtle Glow Background */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute left-0 bottom-0 w-72 h-72 bg-blue-600/10 blur-3xl" />

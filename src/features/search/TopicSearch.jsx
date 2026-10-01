@@ -55,7 +55,7 @@ export default function TopicSearch() {
 
   return (
     <form onSubmit={handleSubmit} className="relative z-30" role="search">
-      <div className="flex items-center gap-2 rounded-2xl border border-gray-800 bg-gray-900/80 px-4 py-3 shadow-lg focus-within:border-blue-500/50">
+      <div className="search-surface flex items-center gap-2 rounded-2xl border border-gray-800 bg-gray-900/80 px-4 py-3 shadow-lg focus-within:border-blue-500/50">
         <SearchCode className="h-5 w-5 text-gray-400" aria-hidden="true" />
         <input
           value={query}

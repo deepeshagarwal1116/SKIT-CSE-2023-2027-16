@@ -82,7 +82,14 @@ export default function TopicPage() {
         {tab === "algorithms" &&
           (topic.algorithms.length === 0 ? (
             <EmptyState icon={ListTree} title="Algorithms coming soon">
-              The {topic.name} algorithms have not been added yet. Meanwhile, try the topic quiz.
+              <p>The {topic.name} algorithms have not been added yet.</p>
+              <button
+                type="button"
+                onClick={() => setParams({ tab: "quiz" })}
+                className="mt-4 inline-flex items-center gap-2 rounded-lg bg-violet-600 px-4 py-2 font-semibold text-white transition hover:bg-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
+              >
+                Try the topic quiz
+              </button>
             </EmptyState>
           ) : (
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

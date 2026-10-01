@@ -39,7 +39,7 @@ export default function DashboardPage() {
             </svg>
             <Sparkles className="absolute -right-2 -top-2 h-4 w-4 text-white sm:h-5 sm:w-5" aria-hidden="true" />
           </div>
-          <h1 className="animated-gradient bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text pb-1 text-4xl font-black leading-[1.15] tracking-tighter text-transparent sm:text-5xl md:text-7xl">
+          <h1 className="dashboard-greeting animated-gradient bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text pb-1 text-4xl font-black leading-[1.15] tracking-tighter text-transparent sm:text-5xl md:text-7xl">
             Hi, {user?.name || "there"} 👋
           </h1>
         </div>
