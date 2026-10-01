@@ -14,39 +14,43 @@ export const CODE = {
 };
 
 /**
+ * Each step has `message` (short technical line, shown under the explanation) and
+ * `narration` (a plain English sentence written to be read aloud and translated).
+ *
  * @param {number[]} array  sorted ascending
  * @param {number} target
- * @returns {{ lo:number, hi:number, mid:number|null, line:number, message:string, found:number|null }[]}
+ * @returns {{ lo:number, hi:number, mid:number|null, line:number, message:string, narration:string, found:number|null }[]}
  */
 export function binarySearchSteps(array, target) {
   const steps = [];
   let lo = 0;
   let hi = array.length - 1;
-  const push = (line, message, extra = {}) => steps.push({ lo, hi, mid: null, found: null, line, message, ...extra });
+  const push = (line, message, narration, extra = {}) =>
+    steps.push({ lo, hi, mid: null, found: null, line, message, narration, ...extra });
 
-  push(1, `Search the whole array: lo = 0, hi = ${hi}.`);
+  push(1, `lo = 0, hi = ${hi}`, `We are searching for ${target}. We start with the whole array, from index 0 to index ${hi}.`);
 
   while (true) {
     if (lo > hi) {
-      push(2, `lo (${lo}) > hi (${hi}): the range is empty.`);
-      push(8, `${target} is not in the array. It would be inserted at index ${lo}.`);
+      push(2, `lo (${lo}) > hi (${hi})`, `Low is now greater than high, so there is nothing left to search.`);
+      push(8, `return -1`, `${target} is not in the array. It would be inserted at index ${lo}.`);
       return steps;
     }
-    push(2, `lo (${lo}) ≤ hi (${hi}), so keep searching.`);
+    push(2, `lo (${lo}) <= hi (${hi})`, `The range from index ${lo} to index ${hi} is not empty, so we keep searching.`);
 
     const mid = lo + Math.floor((hi - lo) / 2);
-    push(3, `mid = ${lo} + (${hi} - ${lo}) / 2 = ${mid}. a[mid] = ${array[mid]}.`, { mid });
+    push(3, `mid = ${lo} + (${hi} - ${lo}) / 2 = ${mid}`, `The middle index is ${mid}, and the value there is ${array[mid]}.`, { mid });
 
     if (array[mid] === target) {
-      push(4, `a[${mid}] = ${array[mid]} equals the target. Found at index ${mid}!`, { mid, found: mid });
+      push(4, `a[${mid}] == ${target}`, `${array[mid]} is equal to the target. We found it at index ${mid}.`, { mid, found: mid });
       return steps;
     }
 
     if (array[mid] < target) {
-      push(5, `${array[mid]} < ${target}: the target can only be to the right. lo = ${mid + 1}.`, { mid });
+      push(5, `a[${mid}] < ${target}  =>  lo = ${mid + 1}`, `${array[mid]} is smaller than ${target}, so the target can only be on the right side. Low moves to index ${mid + 1}.`, { mid });
       lo = mid + 1;
     } else {
-      push(6, `${array[mid]} > ${target}: the target can only be to the left. hi = ${mid - 1}.`, { mid });
+      push(6, `a[${mid}] > ${target}  =>  hi = ${mid - 1}`, `${array[mid]} is greater than ${target}, so the target can only be on the left side. High moves to index ${mid - 1}.`, { mid });
       hi = mid - 1;
     }
   }

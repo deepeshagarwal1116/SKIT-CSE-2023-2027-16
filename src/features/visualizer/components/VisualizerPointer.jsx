@@ -23,53 +23,58 @@ const VisualizerPointer = ({
   const [position, setPosition] = useState({ opacity: 0, left: 0 });
 
   useEffect(() => {
-    // Hide pointer if index is invalid
-    if (index === null || index < -1) {
-      setPosition({ opacity: 0 });
-      return;
-    }
-
     const container = document.getElementById(containerId);
-    if (!container) {
-      setPosition({ opacity: 0 });
-      return;
-    }
 
-    let offset = 0;
+    const measure = () => {
+      // Hide pointer if index is invalid
+      if (index === null || index < -1 || !container) {
+        setPosition({ opacity: 0 });
+        return;
+      }
 
-    // Special case: position at the end of container
-    if (isEnd) {
-      const lastEl = container.lastChild;
-      if (lastEl) {
-        const containerRect = container.getBoundingClientRect();
-        const lastElRect = lastEl.getBoundingClientRect();
-        offset = lastElRect.right - containerRect.left + 16;
+      let offset = 0;
+
+      // Special case: position at the end of container
+      if (isEnd) {
+        const lastEl = container.lastChild;
+        if (lastEl) {
+          const containerRect = container.getBoundingClientRect();
+          const lastElRect = lastEl.getBoundingClientRect();
+          offset = lastElRect.right - containerRect.left + 16;
+        }
       }
-    } 
-    // Special case: negative index (position before first element)
-    else if (index === -1) {
-      const firstEl = container.firstChild;
-      if (firstEl) {
-        const containerRect = container.getBoundingClientRect();
-        const firstElRect = firstEl.getBoundingClientRect();
-        offset = firstElRect.left - containerRect.left - 80;
+      // Special case: negative index (position before first element)
+      else if (index === -1) {
+        const firstEl = container.firstChild;
+        if (firstEl) {
+          const containerRect = container.getBoundingClientRect();
+          const firstElRect = firstEl.getBoundingClientRect();
+          offset = firstElRect.left - containerRect.left - 80;
+        }
       }
-    } 
-    // Normal case: position at specific element
-    else {
-      const element = document.getElementById(`${containerId}-element-${index}`);
-      if (container && element) {
+      // Normal case: position at specific element
+      else {
+        const element = document.getElementById(`${containerId}-element-${index}`);
+        if (!element) {
+          setPosition({ opacity: 0 });
+          return;
+        }
         const containerRect = container.getBoundingClientRect();
         const elementRect = element.getBoundingClientRect();
         // Center the pointer (12 is half of pointer width: 24px / 2)
         offset = elementRect.left - containerRect.left + elementRect.width / 2 - 12;
-      } else {
-        setPosition({ opacity: 0 });
-        return;
       }
-    }
 
-    setPosition({ opacity: 1, left: offset });
+      setPosition({ opacity: 1, left: offset });
+    };
+
+    measure();
+    // Re-measure when the layout around the elements changes (window resize, a scrollbar
+    // appearing, panels growing), otherwise the pointer is left at a stale position.
+    if (!container || typeof ResizeObserver === "undefined") return undefined;
+    const observer = new ResizeObserver(measure);
+    observer.observe(container);
+    return () => observer.disconnect();
   }, [index, containerId, isEnd]);
 
   // Color mapping for Tailwind classes (fixes dynamic class generation issue)

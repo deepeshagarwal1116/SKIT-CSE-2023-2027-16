@@ -1,0 +1,4 @@
+# Translation service (IndicTrans2). PyTorch is installed separately; see README.md.
+transformers>=4.33,<5
+sentencepiece
+IndicTransToolkit

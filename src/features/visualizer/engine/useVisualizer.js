@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback } from "react";
 
 const MAX_SPEED = 1500;
 
@@ -15,7 +15,7 @@ export function useVisualizer({ defaultSpeed = 1200 } = {}) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [speed, setSpeed] = useState(defaultSpeed);
   const [isLoaded, setIsLoaded] = useState(false);
-  const playRef = useRef(null);
+  const [hold, setHold] = useState(false);
 
   const stepForward = useCallback(() => {
     setCurrentStep((curr) => {
@@ -38,7 +38,11 @@ export function useVisualizer({ defaultSpeed = 1200 } = {}) {
     setHistory([]);
     setCurrentStep(-1);
     setIsPlaying(false);
-    if (playRef.current) clearInterval(playRef.current);
+  }, []);
+
+  /** Swap the steps (e.g. after translating them) without moving the current position. */
+  const replaceHistory = useCallback((newHistory) => {
+    setHistory((old) => (newHistory.length === old.length ? newHistory : old));
   }, []);
 
   const load = useCallback((newHistory) => {
@@ -49,31 +53,19 @@ export function useVisualizer({ defaultSpeed = 1200 } = {}) {
     setIsPlaying(false);
   }, []);
 
-  // Autoplay effect
+  // Autoplay: advance one step at a time. While `hold` is set (for example while the
+  // narration is still speaking the current step) the next step waits.
   useEffect(() => {
-    if (isPlaying) {
-      if (currentStep >= history.length - 1) {
-        setIsPlaying(false);
-        return;
-      }
-      playRef.current = setInterval(() => {
-        setCurrentStep((curr) => {
-          if (curr >= history.length - 1) {
-            clearInterval(playRef.current);
-            setIsPlaying(false);
-            return curr;
-          }
-          return curr + 1;
-        });
-      }, MAX_SPEED - speed);
-    } else {
-      if (playRef.current) clearInterval(playRef.current);
+    if (!isPlaying || hold) return;
+    if (currentStep >= history.length - 1) {
+      setIsPlaying(false);
+      return;
     }
-
-    return () => {
-      if (playRef.current) clearInterval(playRef.current);
-    };
-  }, [isPlaying, speed, history.length, currentStep]);
+    const id = setTimeout(() => {
+      setCurrentStep((curr) => Math.min(curr + 1, history.length - 1));
+    }, MAX_SPEED - speed);
+    return () => clearTimeout(id);
+  }, [isPlaying, hold, speed, history.length, currentStep]);
 
   // Keyboard shortcut listeners (Space = play/pause, ArrowRight = next, ArrowLeft = back)
   useEffect(() => {
@@ -107,7 +99,9 @@ export function useVisualizer({ defaultSpeed = 1200 } = {}) {
     togglePlay,
     reset,
     load,
+    replaceHistory,
     setSpeed,
-    setCurrentStep
+    setCurrentStep,
+    setHold
   };
 }

@@ -75,6 +75,8 @@ cp server/.env.example server/.env   # then fill in MONGODB_URI and JWT_SECRET
 npm run dev:all                      # web on :5173, API on :5000
 ```
 
+Optional, for narration in Indian languages: see [translator/README.md](translator/README.md).
+
 Checks: `npm run lint`, `npm test` (frontend), `npm --prefix server test` (API), `npm run build`.
 
 ## Repository Structure
@@ -87,6 +89,7 @@ Checks: `npm run lint`, `npm test` (frontend), `npm --prefix server test` (API),
 │   └── features/           auth, dashboard, topics, visualizer, quiz, progress, practice, search
 ├── server/                 Express API
 │   └── src/                routes, models, services, content/quizzes, middleware
+├── translator/             optional Python service: IndicTrans2 translation for narration
 ├── docs/                   architecture, requirements, forms
 ├── weekly_reports/         generated Form-3 PDFs
 └── generate_report.py      weekly report generator
@@ -102,6 +105,7 @@ Checks: `npm run lint`, `npm test` (frontend), `npm --prefix server test` (API),
 | Quiz questions | Append to the topic's or algorithm's bank file (aim for ~15; 5 are shown per attempt). Never reuse or renumber an existing question id. |
 | Progress / analytics | Server: `server/src/routes/analytics.js` (aggregates `QuizAttempt`). Rules (mastery, badges): `src/features/progress/mastery.js`. UI: `src/features/progress/components/`. |
 | LeetCode / GfG problems | Add `{ id, title, platform, url, difficulty }` under the topic or algorithm id in `src/features/practice/practiceProblems.js`. |
+| Narration for a visualizer | Give every step a `narration` sentence, call `useNarration(visualizer)`, `await narration.prepare(steps)` before `load`, and pass `NarrationControls` to `VisualizerLayout` (see the Binary Search visualizer). |
 | A new API area | Model in `server/src/models/`, router in `server/src/routes/`, mount it in `server/src/app.js`, client in `src/features/<feature>/api.js`. |
 
 ## Weekly Progress Reports

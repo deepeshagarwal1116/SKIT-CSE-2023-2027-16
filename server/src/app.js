@@ -10,6 +10,7 @@ import { progressRouter } from "./routes/progress.js";
 import { submissionRouter } from "./routes/submissions.js";
 import { quizRouter } from "./routes/quizzes.js";
 import { analyticsRouter } from "./routes/analytics.js";
+import { translateRouter } from "./routes/translate.js";
 import { requireAuth } from "./middleware/auth.js";
 import { errorHandler, notFound } from "./middleware/errors.js";
 
@@ -63,6 +64,8 @@ export function createApp(config, { mailer }) {
   app.use("/api/quizzes", quizRouter(auth));
   // Learning progress computed from quiz attempts
   app.use("/api/analytics", analyticsRouter(auth));
+  // English -> Indian language translation for narration, via the local /translator service
+  app.use("/api/translate", translateRouter(config, auth));
   // Practice submissions with streak and heatmap stats (no frontend yet)
   app.use("/api/submissions", submissionRouter(auth));
 

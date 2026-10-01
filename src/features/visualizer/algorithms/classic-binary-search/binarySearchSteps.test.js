@@ -29,3 +29,9 @@ test("parseArrayInput sorts and validates", () => {
   assert.throws(() => parseArrayInput(""), /at least one/);
   assert.throws(() => parseArrayInput("1, x"), /numbers only/);
 });
+
+test("every step has a spoken sentence", () => {
+  for (const step of binarySearchSteps([1, 3, 5, 7, 9], 4)) {
+    assert.ok(step.narration && step.narration.length < 500, step.message);
+  }
+});
