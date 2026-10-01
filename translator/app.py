@@ -22,7 +22,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
 
 import torch  # noqa: E402
-from IndicTransToolkit.processor import IndicProcessor  # noqa: E402
+from indictrans_processor import IndicProcessor  # noqa: E402
 from transformers import AutoModelForSeq2SeqLM, AutoTokenizer  # noqa: E402
 
 MODEL_NAME = os.environ.get("TRANSLATOR_MODEL", "ai4bharat/indictrans2-en-indic-dist-200M")

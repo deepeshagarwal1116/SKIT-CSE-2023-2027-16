@@ -1,4 +1,9 @@
 # Translation service (IndicTrans2). PyTorch is installed separately; see README.md.
+# IndicTransToolkit's processor is vendored as indictrans_processor.py (its PyPI package
+# needs a C++ compiler on Windows), so only its pure-Python dependencies are listed.
 transformers>=4.33,<5
 sentencepiece
-IndicTransToolkit
+sacremoses
+indic-nlp-library-itt
+regex
+tqdm

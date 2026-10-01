@@ -16,7 +16,8 @@ If it is not running, the app keeps working and narrates in English.
 
 1. **Python 3.10+ with PyTorch.** CPU build is enough:
    `pip install torch --index-url https://download.pytorch.org/whl/cpu`
-2. **Packages:** `pip install -r translator/requirements.txt`
+2. **Packages:** `pip install -r translator/requirements.txt` (no C++ compiler needed: the
+   IndicTransToolkit processor is included as `indictrans_processor.py`)
 3. **Model access (the model is gated):**
    - Sign in at huggingface.co, open the model page above and accept the conditions.
    - Create a *read* token under Settings → Access Tokens.
