@@ -61,25 +61,48 @@ The architecture may evolve as development progresses. The current design notes 
 
 ## Technology Stack
 
-- **Frontend:** React, TypeScript, HTML5, CSS, and Tailwind CSS
-- **Backend:** Node.js and REST APIs
-- **Database:** PostgreSQL or MongoDB, pending final project decisions
-- **AI:** AI/LLM API integration
-- **Tools:** Git, GitHub, VS Code, and Postman
+- **Frontend:** React 19 (JavaScript), Vite, Tailwind CSS 4, react-router, lucide-react
+- **Backend:** Node.js 20+, Express 5, zod validation, JWT auth
+- **Database:** MongoDB Atlas via Mongoose
+- **Tools:** Git, GitHub, VS Code, Postman
+
+## Running Locally
+
+```bash
+npm install
+npm --prefix server install
+cp server/.env.example server/.env   # then fill in MONGODB_URI and JWT_SECRET
+npm run dev:all                      # web on :5173, API on :5000
+```
+
+Checks: `npm run lint`, `npm test` (frontend), `npm --prefix server test` (API), `npm run build`.
 
 ## Repository Structure
 
 ```text
 .
-├── docs/
-│   ├── architecture/
-│   ├── requirements/
-│   └── weekly-progress/
-├── generate_report.py
-├── CHANGELOG.md
-├── LICENSE
-└── README.md
+├── src/                    React app (see docs/architecture/system-architecture.md)
+│   ├── app/                providers, routes, layout
+│   ├── shared/             API client, generic components, theme, hooks
+│   └── features/           auth, dashboard, topics, visualizer, quiz, progress, practice, search
+├── server/                 Express API
+│   └── src/                routes, models, services, content/quizzes, middleware
+├── docs/                   architecture, requirements, forms
+├── weekly_reports/         generated Form-3 PDFs
+└── generate_report.py      weekly report generator
 ```
+
+## Where to Add Things
+
+| I want to add… | Do this |
+|---|---|
+| A new topic | Append it to `src/features/topics/topics.js` (pick a permanent kebab-case `id`). |
+| A visualizer | Copy `src/features/visualizer/algorithms/binary-search/` to `algorithms/<topic-id>/`, keep step generation in a pure `*Steps.js` file with a test, and register it in `src/features/visualizer/registry.js`. |
+| A quiz | Copy `server/src/content/quizzes/binary-search.js` to `<topic-id>.js` (~15 questions, unique question ids) and list it in `content/quizzes/index.js`. `npm --prefix server test` validates every bank. |
+| Quiz questions | Append to the topic's bank file. Never reuse or renumber an existing question id. |
+| Progress / analytics | Server: `server/src/routes/analytics.js` (aggregates `QuizAttempt`). UI: `src/features/progress/`. |
+| LeetCode / GfG problems | Add `{ id, title, platform, url, difficulty }` under the topic id in `src/features/practice/practiceProblems.js`. |
+| A new API area | Model in `server/src/models/`, router in `server/src/routes/`, mount it in `server/src/app.js`, client in `src/features/<feature>/api.js`. |
 
 ## Weekly Progress Reports
 
@@ -99,7 +122,7 @@ pip install reportlab matplotlib
 
 ## Development Status
 
-**Current phase:** Project setup and requirements analysis
+**Current phase:** Platform foundation (auth, dashboard, topic pages, Binary Search visualizer, quiz engine, quiz-based progress)
 
 Completed or in progress:
 

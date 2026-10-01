@@ -5,23 +5,19 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/scanProgress.js && vite build",
+    "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "node --test src/lib/progressMerge.test.js",
+    "test": "node --test src/**/*.test.js",
     "server": "npm --prefix server run dev",
     "dev:all": "concurrently -n web,api -c blue,green \"npm run dev\" \"npm run server\""
   },
   "dependencies": {
-    "@langchain/google-genai": "^1.0.0",
     "@tailwindcss/vite": "^4.1.14",
-    "framer-motion": "^11.18.2",
     "lucide-react": "^0.544.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
-    "react-markdown": "^9.1.0",
     "react-router-dom": "^7.9.3",
-    "react-syntax-highlighter": "^15.6.6",
     "tailwindcss": "^4.1.14"
   },
   "devDependencies": {

@@ -2,29 +2,36 @@ export function normalizeSearchValue(value = "") {
   return String(value).trim().toLowerCase();
 }
 
-export function buildSearchIndex(categories = [], problems = []) {
-  const categoryItems = (categories || []).map((category) => ({
-    type: "category",
-    label: category.name,
-    category: category.page,
-    keywords: [category.name.toLowerCase()],
-    description: category.description || "",
+/**
+ * Build the searchable list from topics (src/features/topics/topics.js) and the problem
+ * catalog. `category` holds the topic name so both kinds of entry match on it.
+ */
+export function buildSearchIndex(topics = [], problems = []) {
+  const topicName = new Map(topics.map((topic) => [topic.id, topic.name]));
+
+  const topicItems = topics.map((topic) => ({
+    type: "topic",
+    label: topic.name,
+    topicId: topic.id,
+    category: topic.name,
+    keywords: [topic.name.toLowerCase(), topic.id],
+    description: topic.description || "",
   }));
 
-  const problemItems = (problems || [])
+  const problemItems = problems
+    .filter((problem) => topicName.has(problem.topicId))
     .map((problem) => ({
       type: "problem",
       label: problem.label,
-      category: problem.category,
-      subpage: problem.subpage,
+      topicId: problem.topicId,
+      category: topicName.get(problem.topicId),
       keywords: [...(problem.keywords || []), ...(problem.tags || []), ...(problem.platforms || [])],
       number: problem.number,
       platforms: problem.platforms || [],
       description: problem.description || "",
-    }))
-    .filter((problem) => problem.category && problem.subpage);
+    }));
 
-  return [...categoryItems, ...problemItems];
+  return [...topicItems, ...problemItems];
 }
 
 export function getSearchTokens(query = "") {
@@ -89,11 +96,11 @@ export function rankSearchResults(searchIndex = [], query = "") {
       score: scoreSearchItem(item, query),
     }))
     .sort((left, right) => {
-      const leftExactCategory = left.type === "category" && normalizeSearchValue(left.label) === normalizedQuery;
-      const rightExactCategory = right.type === "category" && normalizeSearchValue(right.label) === normalizedQuery;
+      const leftExactTopic = left.type === "topic" && normalizeSearchValue(left.label) === normalizedQuery;
+      const rightExactTopic = right.type === "topic" && normalizeSearchValue(right.label) === normalizedQuery;
 
-      if (leftExactCategory !== rightExactCategory) {
-        return Number(rightExactCategory) - Number(leftExactCategory);
+      if (leftExactTopic !== rightExactTopic) {
+        return Number(rightExactTopic) - Number(leftExactTopic);
       }
 
       if (right.score !== left.score) return right.score - left.score;

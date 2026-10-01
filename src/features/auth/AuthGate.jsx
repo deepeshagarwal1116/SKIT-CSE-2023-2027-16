@@ -1,6 +1,6 @@
 import React from "react";
 import { Loader2 } from "lucide-react";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "./AuthContext";
 import AuthPage from "./AuthPage";
 import ResetPassword from "./ResetPassword";
 

@@ -1,4 +1,4 @@
-import { api } from "./api";
+import { api } from "../../shared/api/client";
 import { mergeProgress } from "./progressMerge";
 
 // The app keeps user progress in localStorage. This module mirrors it to the server

@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { api, getToken, setToken, clearToken, setUnauthorizedHandler } from "../lib/api";
-import { pullAndMerge, setCloudUser, flushCloudPush, clearLocalUserData } from "../lib/cloudSync";
+import { api, getToken, setToken, clearToken, setUnauthorizedHandler } from "../../shared/api/client";
+import { pullAndMerge, setCloudUser, flushCloudPush, clearLocalUserData } from "../progress/cloudSync";
 
 const AuthContext = createContext(null);
 

@@ -1,34 +1,21 @@
-import { scheduleCloudPush } from '../lib/cloudSync';
+// Bookmarked (starred) topic ids. Stored in localStorage and mirrored to MongoDB by
+// cloudSync.js, so they follow the account across devices.
+import { STORAGE_KEYS, scheduleCloudPush } from "./cloudSync";
 
-// A key to store our starred problems array in localStorage
-const STARRED_KEY = 'algoVisualizerStarred';
-
-// Returns an array of starred problem IDs from localStorage
-export const getStarredProblems = () => {
-  const starred = localStorage.getItem(STARRED_KEY);
-  return starred ? JSON.parse(starred) : [];
-};
-
-// Adds a problem ID to the starred list
-export const addStarredProblem = (problemId) => {
-  const starred = getStarredProblems();
-  if (!starred.includes(problemId)) {
-    const newStarred = [...starred, problemId];
-    localStorage.setItem(STARRED_KEY, JSON.stringify(newStarred));
-    scheduleCloudPush();
+export const getBookmarks = () => {
+  try {
+    const list = JSON.parse(localStorage.getItem(STORAGE_KEYS.starred) || "[]");
+    return Array.isArray(list) ? list : [];
+  } catch {
+    return [];
   }
 };
 
-// Removes a problem ID from the starred list
-export const removeStarredProblem = (problemId) => {
-  const starred = getStarredProblems();
-  const newStarred = starred.filter((id) => id !== problemId);
-  localStorage.setItem(STARRED_KEY, JSON.stringify(newStarred));
+/** Add or remove `id`; returns the new list. */
+export const toggleBookmark = (id) => {
+  const current = getBookmarks();
+  const next = current.includes(id) ? current.filter((x) => x !== id) : [...current, id];
+  localStorage.setItem(STORAGE_KEYS.starred, JSON.stringify(next));
   scheduleCloudPush();
-};
-
-// Checks if a specific problem is starred
-export const isProblemStarred = (problemId) => {
-  const starred = getStarredProblems();
-  return starred.includes(problemId);
+  return next;
 };

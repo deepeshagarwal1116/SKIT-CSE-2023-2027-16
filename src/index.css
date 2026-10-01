@@ -22,3 +22,24 @@
 .text-gray-200 { color: var(--text-secondary); }
 .bg-gray-900\/95 { background-color: var(--bg-primary); }
 .border-gray-800 { border-color: var(--border-color); }
+
+/* Shared animations (previously inlined in HomePage) */
+.animated-gradient { background-size: 200% auto; animation: gradient-animation 4s ease-in-out infinite; }
+@keyframes gradient-animation { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+.animate-text-shimmer { background-size: 200% auto; animation: gradient-animation 3s ease-in-out infinite; }
+.animated-icon { animation: float-rotate 8s ease-in-out infinite; filter: drop-shadow(0 0 20px rgba(59, 130, 246, 0.6)); }
+@keyframes float-rotate { 0%, 100% { transform: translateY(0) rotate(0deg); } 33% { transform: translateY(-10px) rotate(120deg); } 66% { transform: translateY(-5px) rotate(240deg); } }
+.animate-pulse-slow { animation: pulse-slow 4s ease-in-out infinite; }
+@keyframes pulse-slow { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.6; } }
+.animate-color-shift { animation: color-shift 6s linear infinite; }
+@keyframes color-shift { 0% { color: #60a5fa; } 33% { color: #a78bfa; } 66% { color: #f472b6; } 100% { color: #60a5fa; } }
+.animate-float { animation: float 20s ease-in-out infinite; }
+.animate-float-delayed { animation: float 20s ease-in-out infinite; animation-delay: 10s; }
+@keyframes float { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(30px, -30px) scale(1.1); } }
+.animate-fade-in-up { animation: fade-in-up 0.4s ease-out both; }
+@keyframes fade-in-up { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .animated-gradient, .animate-text-shimmer, .animated-icon, .animate-pulse-slow, .animate-color-shift,
+  .animate-float, .animate-float-delayed, .animate-fade-in-up { animation: none; }
+}

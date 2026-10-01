@@ -3,15 +3,15 @@ import assert from "node:assert/strict";
 
 import { buildSearchIndex, rankSearchResults } from "./searchUtils.js";
 
-const categories = [
+const topics = [
   {
+    id: "binary-search",
     name: "Binary Search",
-    page: "BinarySearch",
     description: "Search in sorted data.",
   },
   {
+    id: "dynamic-programming",
     name: "Dynamic Programming",
-    page: "DynamicProgramming",
     description: "Optimize recursive states.",
   },
 ];
@@ -19,8 +19,7 @@ const categories = [
 const problems = [
   {
     label: "Search in Rotated Sorted Array",
-    category: "BinarySearch",
-    subpage: "SearchInRotatedSortedArray",
+    topicId: "binary-search",
     keywords: ["binary search", "rotated", "sorted array"],
     tags: ["pivot"],
     number: "33",
@@ -28,8 +27,7 @@ const problems = [
   },
   {
     label: "Unique Paths",
-    category: "DynamicProgramming",
-    subpage: "UniquePaths",
+    topicId: "dynamic-programming",
     keywords: ["dp", "grid"],
     tags: ["counting"],
     number: "62",
@@ -37,24 +35,30 @@ const problems = [
   },
 ];
 
-test("search index includes categories and problem entries", () => {
-  const index = buildSearchIndex(categories, problems);
+test("search index includes topics and problem entries", () => {
+  const index = buildSearchIndex(topics, problems);
   assert.equal(index.length, 4);
-  assert.equal(index[0].type, "category");
+  assert.equal(index[0].type, "topic");
+  assert.equal(index[2].category, "Binary Search");
   assert.equal(index[2].type, "problem");
 });
 
-test("exact category names rank above general matches", () => {
-  const results = rankSearchResults(buildSearchIndex(categories, problems), "binary search");
-  assert.equal(results[0].type, "category");
+test("exact topic names rank above general matches", () => {
+  const results = rankSearchResults(buildSearchIndex(topics, problems), "binary search");
+  assert.equal(results[0].type, "topic");
   assert.equal(results[0].label, "Binary Search");
 });
 
 test("multi-token queries still match the intended problem", () => {
-  const results = rankSearchResults(buildSearchIndex(categories, problems), "rotated sorted array");
+  const results = rankSearchResults(buildSearchIndex(topics, problems), "rotated sorted array");
   assert.equal(results[0].label, "Search in Rotated Sorted Array");
 });
 
 test("empty query returns no results", () => {
-  assert.deepEqual(rankSearchResults(buildSearchIndex(categories, problems), "   "), []);
+  assert.deepEqual(rankSearchResults(buildSearchIndex(topics, problems), "   "), []);
+});
+
+test("problems whose topic is unknown are left out", () => {
+  const index = buildSearchIndex(topics, [{ label: "Orphan", topicId: "nope" }]);
+  assert.equal(index.length, 2);
 });

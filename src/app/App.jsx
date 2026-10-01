@@ -1,24 +1,21 @@
 import React from "react";
-import HomePage from "./pages/HomePage";
-import { ThemeProvider } from "./context/ThemeContext";
-import { AlertContextProvider } from "./context/AlertContext";
-import { AuthProvider } from "./context/AuthContext";
-import AuthGate from "./pages/Auth/AuthGate";
-
-import AlertBox from "./components/AlertBox";
+import { BrowserRouter } from "react-router-dom";
+import { ThemeProvider } from "../shared/context/ThemeContext";
+import { AuthProvider } from "../features/auth/AuthContext";
+import AuthGate from "../features/auth/AuthGate";
+import AppRoutes from "./AppRoutes";
 
 export default function App() {
   return (
     <ThemeProvider>
-      <AlertContextProvider>
-        <AuthProvider>
+      <AuthProvider>
+        <BrowserRouter>
           {/* Shows login / sign up until the user is signed in, then the app */}
           <AuthGate>
-            <AlertBox />
-            <HomePage />
+            <AppRoutes />
           </AuthGate>
-        </AuthProvider>
-      </AlertContextProvider>
+        </BrowserRouter>
+      </AuthProvider>
     </ThemeProvider>
   );
 }
