@@ -1,8 +1,9 @@
-// Topic quiz for "bit-manipulation". One starter question for now; grow it to ~15.
+// Topic exam for "bit-manipulation": a fixed set of questions covering the whole topic.
+// Starter content for now; grow it to 30 questions (see binary-search.js).
 export default {
-  quizId: "bit-manipulation",
+  topicId: "bit-manipulation",
   title: "Bit Manipulation",
-  questionsPerAttempt: 5,
+  durationMinutes: 30,
   questions: [
     {
       id: "bit-01",

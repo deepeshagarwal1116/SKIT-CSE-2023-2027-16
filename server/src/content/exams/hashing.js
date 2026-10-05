@@ -1,8 +1,9 @@
-// Topic quiz for "hashing". One starter question for now; grow it to ~15.
+// Topic exam for "hashing": a fixed set of questions covering the whole topic.
+// Starter content for now; grow it to 30 questions (see binary-search.js).
 export default {
-  quizId: "hashing",
+  topicId: "hashing",
   title: "Hashing",
-  questionsPerAttempt: 5,
+  durationMinutes: 30,
   questions: [
     {
       id: "hash-01",

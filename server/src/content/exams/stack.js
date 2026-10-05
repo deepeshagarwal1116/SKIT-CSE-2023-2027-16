@@ -1,8 +1,9 @@
-// Topic quiz for "stack". One starter question for now; grow it to ~15.
+// Topic exam for "stack": a fixed set of questions covering the whole topic.
+// Starter content for now; grow it to 30 questions (see binary-search.js).
 export default {
-  quizId: "stack",
+  topicId: "stack",
   title: "Stack",
-  questionsPerAttempt: 5,
+  durationMinutes: 30,
   questions: [
     {
       id: "stack-01",

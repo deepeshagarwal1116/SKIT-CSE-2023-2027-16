@@ -1,8 +1,9 @@
-// Topic quiz for "linked-list". One starter question for now; grow it to ~15.
+// Topic exam for "linked-list": a fixed set of questions covering the whole topic.
+// Starter content for now; grow it to 30 questions (see binary-search.js).
 export default {
-  quizId: "linked-list",
+  topicId: "linked-list",
   title: "Linked List",
-  questionsPerAttempt: 5,
+  durationMinutes: 30,
   questions: [
     {
       id: "ll-01",

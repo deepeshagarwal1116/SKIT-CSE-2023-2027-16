@@ -1,0 +1,48 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+
+import { PRACTICE_TOPICS } from "../src/content/practice/index.js";
+import { CURRICULUM, ALL_ALGORITHMS } from "../../src/features/topics/curriculum.js";
+import { topicPractice, totalProblems } from "../src/services/practiceService.js";
+
+test("practice files are consistent with the curriculum and with each other", () => {
+  const topics = new Set(CURRICULUM.map((t) => t.id));
+  const algorithmTopic = new Map(ALL_ALGORITHMS.map((a) => [a.id, a.topicId]));
+  const seen = new Map();
+  const seenTopics = new Set();
+
+  for (const t of PRACTICE_TOPICS) {
+    assert.ok(topics.has(t.topicId), `${t.topicId}: unknown topic`);
+    assert.ok(!seenTopics.has(t.topicId), `${t.topicId}: duplicate file`);
+    seenTopics.add(t.topicId);
+
+    for (const [id, p] of Object.entries(t.problems)) {
+      assert.match(id, /^[a-z0-9-]+$/, `${id}: ids are kebab-case`);
+      assert.ok(p.title && p.platform && ["Easy", "Medium", "Hard"].includes(p.difficulty), `${id}: incomplete`);
+      assert.match(p.url, /^https:\/\//, `${id}: url must be https`);
+      if (seen.has(id)) assert.deepEqual(p, seen.get(id), `${id}: the same id must mean the same question in every file`);
+      seen.set(id, p);
+    }
+
+    const listed = [...t.important, ...t.sections.flatMap((s) => s.problems)];
+    for (const id of listed) assert.ok(t.problems[id], `${t.topicId}: ${id} is listed but not defined`);
+    for (const s of t.sections) {
+      assert.ok(Boolean(s.algorithmId) !== Boolean(s.title), `${t.topicId}: a section has either algorithmId or title`);
+      if (s.algorithmId) assert.equal(algorithmTopic.get(s.algorithmId), t.topicId, `${s.algorithmId}: not an algorithm of ${t.topicId}`);
+    }
+  }
+});
+
+test("topicPractice marks a solved question everywhere it appears", () => {
+  const bs = topicPractice("binary-search", new Set(["lc-704"]));
+  assert.equal(bs.important.find((p) => p.id === "lc-704").solved, true);
+  const classic = bs.sections.find((s) => s.algorithmId === "classic-binary-search");
+  assert.equal(classic.problems.find((p) => p.id === "lc-704").solved, true);
+  assert.equal(bs.solvedCount, 1);
+  assert.equal(bs.total, 9);
+});
+
+test("topics without questions return empty lists", () => {
+  assert.deepEqual(topicPractice("sorting"), { topicId: "sorting", important: [], sections: [], total: 0, solvedCount: 0 });
+  assert.ok(totalProblems() >= 13);
+});

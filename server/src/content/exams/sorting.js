@@ -1,8 +1,9 @@
-// Topic quiz for "sorting". One starter question for now; grow it to ~15.
+// Topic exam for "sorting": a fixed set of questions covering the whole topic.
+// Starter content for now; grow it to 30 questions (see binary-search.js).
 export default {
-  quizId: "sorting",
+  topicId: "sorting",
   title: "Sorting",
-  questionsPerAttempt: 5,
+  durationMinutes: 30,
   questions: [
     {
       id: "sort-01",

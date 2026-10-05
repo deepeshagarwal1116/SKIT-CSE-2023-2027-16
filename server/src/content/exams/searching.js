@@ -1,8 +1,9 @@
-// Topic quiz for "searching". One starter question for now; grow it to ~15.
+// Topic exam for "searching": a fixed set of questions covering the whole topic.
+// Starter content for now; grow it to 30 questions (see binary-search.js).
 export default {
-  quizId: "searching",
+  topicId: "searching",
   title: "Searching",
-  questionsPerAttempt: 5,
+  durationMinutes: 30,
   questions: [
     {
       id: "search-01",

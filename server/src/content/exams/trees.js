@@ -1,8 +1,9 @@
-// Topic quiz for "trees". One starter question for now; grow it to ~15.
+// Topic exam for "trees": a fixed set of questions covering the whole topic.
+// Starter content for now; grow it to 30 questions (see binary-search.js).
 export default {
-  quizId: "trees",
+  topicId: "trees",
   title: "Trees",
-  questionsPerAttempt: 5,
+  durationMinutes: 30,
   questions: [
     {
       id: "tree-01",

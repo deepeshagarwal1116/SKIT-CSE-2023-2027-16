@@ -1,8 +1,9 @@
-// Topic quiz for "queue". One starter question for now; grow it to ~15.
+// Topic exam for "queue": a fixed set of questions covering the whole topic.
+// Starter content for now; grow it to 30 questions (see binary-search.js).
 export default {
-  quizId: "queue",
+  topicId: "queue",
   title: "Queue",
-  questionsPerAttempt: 5,
+  durationMinutes: 30,
   questions: [
     {
       id: "queue-01",

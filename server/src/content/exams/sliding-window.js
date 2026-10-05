@@ -1,8 +1,9 @@
-// Topic quiz for "sliding-window". One starter question for now; grow it to ~15.
+// Topic exam for "sliding-window": a fixed set of questions covering the whole topic.
+// Starter content for now; grow it to 30 questions (see binary-search.js).
 export default {
-  quizId: "sliding-window",
+  topicId: "sliding-window",
   title: "Sliding Window",
-  questionsPerAttempt: 5,
+  durationMinutes: 30,
   questions: [
     {
       id: "sw-01",

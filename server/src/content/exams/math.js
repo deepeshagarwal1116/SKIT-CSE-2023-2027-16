@@ -1,8 +1,9 @@
-// Topic quiz for "math". One starter question for now; grow it to ~15.
+// Topic exam for "math": a fixed set of questions covering the whole topic.
+// Starter content for now; grow it to 30 questions (see binary-search.js).
 export default {
-  quizId: "math",
+  topicId: "math",
   title: "Mathematical & Miscellaneous",
-  questionsPerAttempt: 5,
+  durationMinutes: 30,
   questions: [
     {
       id: "math-01",
