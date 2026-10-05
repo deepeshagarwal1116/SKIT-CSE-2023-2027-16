@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { QuizAttempt } from "../models/QuizAttempt.js";
 import { ExamAttempt } from "../models/ExamAttempt.js";
+import { listQuizzes } from "../services/quizService.js";
 
 // Learning progress from quiz and exam results. The server returns raw per-quiz and per-exam
 // numbers; the frontend combines them with the curriculum to decide what is "mastered"
@@ -38,12 +39,14 @@ export function analyticsRouter(requireAuthMw) {
 
   router.get("/quizzes", async (req, res) => {
     const user = req.user._id;
+    // Only quizzes that still exist: topic quizzes from before the topic exams are ignored.
+    const quizMatch = { user, quizId: { $in: listQuizzes().map((q) => q.quizId) } };
     const finishedExams = { user, status: { $in: ["submitted", "expired"] } };
 
     const [quizRows, examRows, recentQuizzes, recentExams] = await Promise.all([
-      perItem(QuizAttempt, "quizId", { user }),
+      perItem(QuizAttempt, "quizId", quizMatch),
       perItem(ExamAttempt, "topicId", finishedExams),
-      QuizAttempt.find({ user }).sort({ createdAt: -1 }).limit(20).lean(),
+      QuizAttempt.find(quizMatch).sort({ createdAt: -1 }).limit(20).lean(),
       ExamAttempt.find(finishedExams).sort({ createdAt: -1 }).limit(20).lean(),
     ]);
 
