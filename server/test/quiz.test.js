@@ -35,17 +35,15 @@ test("every question bank is well formed", () => {
   }
 });
 
-test("every topic has a quiz", () => {
-  const quizIds = new Set(QUIZ_BANKS.map((b) => b.quizId));
-  for (const item of QUIZ_ITEMS.filter((i) => i.kind === "topic")) assert.ok(quizIds.has(item.id), `${item.id} has no quiz`);
+test("algorithm quiz banks belong to algorithms (topics use exams instead)", () => {
+  const algorithms = new Set(QUIZ_ITEMS.filter((i) => i.kind === "algorithm").map((i) => i.id));
+  for (const b of QUIZ_BANKS) assert.ok(algorithms.has(b.quizId), `${b.quizId} is not an algorithm`);
 });
 
 test("listQuizzes caps questionsPerAttempt at the bank size", () => {
   const binarySearch = listQuizzes().find((q) => q.quizId === "classic-binary-search");
   assert.equal(binarySearch.questionCount, 15);
   assert.equal(binarySearch.questionsPerAttempt, 5);
-  const hashing = listQuizzes().find((q) => q.quizId === "hashing");
-  assert.equal(hashing.questionsPerAttempt, 1);
 });
 
 test("selectQuestions picks distinct questions and prefers unseen ones", () => {

@@ -9,6 +9,8 @@ import { profileRouter } from "./routes/profile.js";
 import { progressRouter } from "./routes/progress.js";
 import { submissionRouter } from "./routes/submissions.js";
 import { quizRouter } from "./routes/quizzes.js";
+import { examRouter } from "./routes/exams.js";
+import { practiceRouter } from "./routes/practice.js";
 import { analyticsRouter } from "./routes/analytics.js";
 import { translateRouter } from "./routes/translate.js";
 import { requireAuth } from "./middleware/auth.js";
@@ -60,13 +62,17 @@ export function createApp(config, { mailer }) {
   app.use("/api/profile", profileRouter(config, auth));
   // Bookmarks and legacy quiz points synced from the browser (see src/features/progress/cloudSync.js)
   app.use("/api/progress", progressRouter(config, auth));
-  // Quizzes: question banks live in src/content/quizzes
+  // Algorithm quizzes (5 of ~15 questions): banks live in src/content/quizzes
   app.use("/api/quizzes", quizRouter(auth));
-  // Learning progress computed from quiz attempts
+  // Timed topic exams (30 questions): src/content/exams
+  app.use("/api/exams", examRouter(auth));
+  // Practice questions + "Solved" ticks; the learning streak comes from these
+  app.use("/api/practice", practiceRouter(auth));
+  // Quiz and exam results for mastery and history
   app.use("/api/analytics", analyticsRouter(auth));
   // English -> Indian language translation for narration, via the local /translator service
   app.use("/api/translate", translateRouter(config, auth));
-  // Practice submissions with streak and heatmap stats (no frontend yet)
+  // Generic submission log with streak and heatmap stats; practice ticks are stored here too
   app.use("/api/submissions", submissionRouter(auth));
 
   app.use(notFound);

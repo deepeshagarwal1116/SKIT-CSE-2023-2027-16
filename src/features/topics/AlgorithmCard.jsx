@@ -35,7 +35,7 @@ export default function AlgorithmCard({ topicId, algorithm, features, status, be
       <div className="mt-4 flex flex-wrap items-center gap-2">
         {chip(features.visualizer, Eye, "Visualize")}
         {chip(features.quiz, HelpCircle, "Quiz")}
-        {chip(features.practice > 0, Code2, `Practice${features.practice ? ` (${features.practice})` : ""}`)}
+        {chip(features.practice > 0, Code2, `Questions${features.practice ? ` (${features.practice})` : ""}`)}
         <span className={`ml-auto flex items-center gap-1 text-xs font-medium ${s.className}`}>
           {status === "mastered" && <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />}
           {s.label}

@@ -1,0 +1,10 @@
+// Registry of practice question lists, one file per topic (topic ids from
+// src/features/topics/curriculum.js). Topics without a file simply have no questions yet.
+// To add questions for a topic: copy binary-search.js to <topic-id>.js and add it below.
+import binarySearch from "./binary-search.js";
+import hashing from "./hashing.js";
+import stack from "./stack.js";
+import graphs from "./graphs.js";
+import dynamicProgramming from "./dynamic-programming.js";
+
+export const PRACTICE_TOPICS = [binarySearch, hashing, stack, graphs, dynamicProgramming];

@@ -1,18 +1,19 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { BarChart3, CheckCircle2, Flame, HelpCircle } from "lucide-react";
+import { BarChart3, CheckCircle2, ClipboardList, Flame } from "lucide-react";
 import { TOPICS } from "../../topics/topics";
 
 const CATEGORY_ORDER = ["Fundamentals", "Data Structures", "Techniques", "Advanced"];
 
-// Left column: who you are, quiz stats, and topic-wise mastery ("skills").
-export default function ProfileSidebar({ user, analytics, mastery }) {
+// Left column: who you are, practice and quiz stats, and topic-wise mastery ("skills").
+export default function ProfileSidebar({ user, analytics, practice, mastery }) {
   const name = user?.name || "Learner";
+  const streak = practice.activity.currentStreak;
   const stats = [
-    { icon: HelpCircle, label: "Quizzes taken", value: analytics.totals.attempts },
-    { icon: CheckCircle2, label: "Questions answered", value: analytics.totals.questionsAnswered },
-    { icon: BarChart3, label: "Accuracy", value: `${analytics.totals.accuracy}%` },
-    { icon: Flame, label: "Current streak", value: `${analytics.activity.currentStreak} day${analytics.activity.currentStreak === 1 ? "" : "s"}` },
+    { icon: CheckCircle2, label: "Questions solved", value: `${practice.totalSolved} / ${practice.totalProblems}` },
+    { icon: Flame, label: "Current streak", value: `${streak} day${streak === 1 ? "" : "s"}` },
+    { icon: ClipboardList, label: "Quizzes & exams taken", value: analytics.totals.attempts },
+    { icon: BarChart3, label: "Quiz accuracy", value: `${analytics.totals.accuracy}%` },
   ];
 
   return (
@@ -31,7 +32,7 @@ export default function ProfileSidebar({ user, analytics, mastery }) {
       </div>
 
       <section className="border-t border-gray-800 pt-5">
-        <h2 className="mb-3 font-semibold text-gray-200">Quiz Stats</h2>
+        <h2 className="mb-3 font-semibold text-gray-200">Stats</h2>
         <ul className="space-y-3">
           {stats.map(({ icon: Icon, label, value }) => (
             <li key={label} className="flex items-center justify-between text-sm">
@@ -59,7 +60,7 @@ export default function ProfileSidebar({ user, analytics, mastery }) {
                       key={t.id}
                       to={`/topics/${t.id}`}
                       className="skill-chip rounded-full bg-gray-800/70 px-3 py-1 text-xs text-gray-300 hover:bg-gray-700"
-                      title={`${m.mastered} of ${m.total} mastered (topic quiz + algorithm quizzes)`}
+                      title={`${m.mastered} of ${m.total} mastered (topic exam + algorithm quizzes)`}
                     >
                       {t.name} <span className="text-gray-500">{m.mastered}/{m.total}</span>
                     </Link>
