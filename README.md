@@ -101,10 +101,11 @@ Checks: `npm run lint`, `npm test` (frontend), `npm --prefix server test` (API),
 |---|---|
 | A new topic or algorithm | Add it to `src/features/topics/curriculum.js` (permanent kebab-case `id`, unique across topics and algorithms). Topic icon/colour: `TOPIC_LOOK` in `topics.js`. |
 | A visualizer | Copy `src/features/visualizer/algorithms/classic-binary-search/` to `algorithms/<algorithm-id>/`, keep step generation in a pure `*Steps.js` file with a test, and register it in `src/features/visualizer/registry.js`. |
-| A quiz | Every topic already has one (`server/src/content/quizzes/<topic-id>.js`). For an algorithm, copy `classic-binary-search.js` to `<algorithm-id>.js` and list it in `content/quizzes/index.js`. `npm --prefix server test` validates every bank against the curriculum. |
-| Quiz questions | Append to the topic's or algorithm's bank file (aim for ~15; 5 are shown per attempt). Never reuse or renumber an existing question id. |
-| Progress / analytics | Server: `server/src/routes/analytics.js` (aggregates `QuizAttempt`). Rules (mastery, badges): `src/features/progress/mastery.js`. UI: `src/features/progress/components/`. |
-| LeetCode / GfG problems | Add `{ id, title, platform, url, difficulty }` under the topic or algorithm id in `src/features/practice/practiceProblems.js`. |
+| Topic exam questions (Quiz tab of a topic) | `server/src/content/exams/<topic-id>.js`: a fixed set of 30 questions with `durationMinutes: 30`. Every topic already has a file; `binary-search.js` is the complete example. |
+| An algorithm quiz (5 of ~15) | Copy `server/src/content/quizzes/classic-binary-search.js` to `<algorithm-id>.js` and list it in `content/quizzes/index.js`. |
+| Quiz / exam rules | Never reuse or renumber a question id. `npm --prefix server test` validates every exam and quiz bank against the curriculum. |
+| Progress / analytics | Mastery and history: `server/src/routes/analytics.js` (quiz + exam attempts). Streak and calendar: `GET /api/practice/stats` (solved questions only). Rules (mastery, badges): `src/features/progress/mastery.js`. UI: `src/features/progress/components/`. |
+| Practice questions (LeetCode / GfG) | `server/src/content/practice/<topic-id>.js`: define each question once in `problems`, then list its id under `important` and/or an algorithm's section. A question can appear in several places; ticking it as solved ticks it everywhere. |
 | Narration for a visualizer | Write each step's sentences in a `SAY` table (English + Hinglish `text`/`speech`, see `classic-binary-search/binarySearchSteps.js`), call `useNarration(visualizer)`, `await narration.prepare(steps)` before `load`, and pass `NarrationControls` to `VisualizerLayout`. Other Indian languages are machine-translated from the English. |
 | A new API area | Model in `server/src/models/`, router in `server/src/routes/`, mount it in `server/src/app.js`, client in `src/features/<feature>/api.js`. |
 

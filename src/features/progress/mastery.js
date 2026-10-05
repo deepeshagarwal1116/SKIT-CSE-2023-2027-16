@@ -1,8 +1,9 @@
-// Pure helpers that turn quiz analytics into learning progress. No React, so they are
-// unit-tested in mastery.test.js.
+// Pure helpers that turn quiz/exam results and solved questions into learning progress.
+// No React, so they are unit-tested in mastery.test.js.
 //
-// A topic or algorithm counts as "mastered" once the learner's best score on its quiz reaches
-// MASTERY_SCORE. Opening a visualization never counts on its own.
+// A topic counts as "mastered" once the learner's best score on its exam reaches
+// MASTERY_SCORE; an algorithm, once its quiz does. Opening a visualization never counts on
+// its own. The daily streak is separate: it comes from solved practice questions only.
 
 export const MASTERY_SCORE = 80;
 export const DIFFICULTIES = ["Easy", "Medium", "Hard"];
@@ -14,9 +15,15 @@ export const DIFFICULTY_COLORS = {
   Hard: { stroke: "#f63737", text: "text-[#f63737]" },
 };
 
+/** Per-item best scores from analytics: algorithm quizzes plus topic exams (keyed by topic id). */
+export const masteryStats = (analytics) => [
+  ...(analytics?.quizzes ?? []),
+  ...(analytics?.exams ?? []).map(({ topicId, ...rest }) => ({ quizId: topicId, ...rest })),
+];
+
 /**
- * @param items  everything with a quiz (topics and algorithms): [{ id, topicId, difficulty }]
- * @param stats  analytics.quizzes: [{ quizId, bestScore, attempts, ... }]
+ * @param items  everything with a quiz or exam (topics and algorithms): [{ id, topicId, difficulty }]
+ * @param stats  masteryStats(analytics): [{ quizId, bestScore, attempts, ... }]
  */
 export function computeMastery(items, stats = []) {
   const statById = new Map(stats.map((s) => [s.quizId, s]));
@@ -50,19 +57,24 @@ export function computeMastery(items, stats = []) {
 }
 
 /** Milestone badges. `earned` decides how each one is shown. */
-export function computeBadges(mastery, analytics) {
-  const { totals, activity, quizzes } = analytics;
+export function computeBadges(mastery, analytics, practice) {
+  const { totals } = analytics;
+  const scores = masteryStats(analytics);
+  const activity = practice?.activity ?? { maxStreak: 0, activeDays: 0 };
+  const solved = practice?.totalSolved ?? 0;
   const topicsCompleted = Object.values(mastery.byTopic).filter((t) => t.total > 0 && t.mastered === t.total).length;
   const coversAllLevels = Object.values(mastery.byDifficulty).every((d) => d.mastered > 0);
 
   return [
-    { id: "first-quiz", title: "First Steps", description: "Complete your first quiz", earned: totals.attempts >= 1 },
-    { id: "perfect-score", title: "Perfectionist", description: "Score 100% on a quiz", earned: quizzes.some((q) => q.bestScore === 100) },
+    { id: "first-quiz", title: "First Steps", description: "Complete your first quiz or exam", earned: totals.attempts >= 1 },
+    { id: "first-solve", title: "Problem Solver", description: "Solve your first practice question", earned: solved >= 1 },
+    { id: "perfect-score", title: "Perfectionist", description: "Score 100% on a quiz or exam", earned: scores.some((q) => q.bestScore === 100) },
     { id: "mastered-5", title: "Rising Learner", description: "Master 5 topics or algorithms", earned: mastery.mastered >= 5 },
     { id: "all-levels", title: "Well Rounded", description: "Master something Easy, Medium and Hard", earned: coversAllLevels },
-    { id: "streak-7", title: "Week Warrior", description: "Take quizzes 7 days in a row", earned: activity.maxStreak >= 7 },
+    { id: "streak-7", title: "Week Warrior", description: "Solve questions 7 days in a row", earned: activity.maxStreak >= 7 },
+    { id: "solved-25", title: "Question Crusher", description: "Solve 25 practice questions", earned: solved >= 25 },
     { id: "topic-champion", title: "Topic Champion", description: "Master a topic and all of its algorithms", earned: topicsCompleted >= 1 },
-    { id: "active-30", title: "Consistent Learner", description: "Be active on 30 different days", earned: activity.activeDays >= 30 },
+    { id: "active-30", title: "Consistent Learner", description: "Solve questions on 30 different days", earned: activity.activeDays >= 30 },
     { id: "mastered-25", title: "Algorithm Adept", description: "Master 25 topics or algorithms", earned: mastery.mastered >= 25 },
   ];
 }

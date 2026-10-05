@@ -4,7 +4,8 @@ import { ArrowLeft, Code2, Eye, HelpCircle } from "lucide-react";
 import { accentOf, getAlgorithm, getTopic } from "./topics";
 import { getVisualizer } from "../visualizer/registry";
 import QuizPanel from "../quiz/QuizPanel";
-import PracticeList from "../practice/PracticeList";
+import PracticeQuestions from "../practice/PracticeQuestions";
+import { useTopicPractice } from "../practice/useTopicPractice";
 import StarButton from "../progress/StarButton";
 import { useBookmarks } from "../progress/useBookmarks";
 import { DIFFICULTY_COLORS } from "../progress/mastery";
@@ -13,21 +14,24 @@ import { EmptyState, Loading } from "../../shared/components/Status";
 const TABS = [
   { id: "visualize", label: "Visualize", icon: Eye },
   { id: "quiz", label: "Quiz", icon: HelpCircle },
-  { id: "practice", label: "Practice", icon: Code2 },
+  { id: "questions", label: "Questions", icon: Code2 },
 ];
 
-// One algorithm = learn (visualize) -> test (quiz) -> practice. Each tab is owned by its feature.
+// One algorithm = learn (visualize) -> test (quiz: 5 of ~15) -> practice questions.
 export default function AlgorithmPage() {
   const { topicId, algorithmId } = useParams();
   const [params, setParams] = useSearchParams();
   const { isBookmarked, toggle } = useBookmarks();
   const topic = getTopic(topicId);
   const algorithm = getAlgorithm(algorithmId);
+  // The algorithm's questions are one section of its topic's list, so ticks stay in sync.
+  const practice = useTopicPractice(topicId);
 
   if (!topic) return <Navigate to="/" replace />;
   if (!algorithm || algorithm.topicId !== topic.id) return <Navigate to={`/topics/${topic.id}`} replace />;
 
-  const tab = TABS.some((t) => t.id === params.get("tab")) ? params.get("tab") : "visualize";
+  const requested = params.get("tab") === "practice" ? "questions" : params.get("tab");
+  const tab = TABS.some((t) => t.id === requested) ? requested : "visualize";
   const accent = accentOf(topic);
   const Icon = topic.icon;
   const Visualizer = getVisualizer(algorithm.id);
@@ -83,11 +87,11 @@ export default function AlgorithmPage() {
             </Suspense>
           ) : (
             <EmptyState icon={Eye} title="Visualization coming soon">
-              The {algorithm.name} visualizer is not built yet. You can still take the quiz or practice problems.
+              The {algorithm.name} visualizer is not built yet. You can still take the quiz or solve its questions.
             </EmptyState>
           ))}
         {tab === "quiz" && <QuizPanel quizId={algorithm.id} name={algorithm.name} />}
-        {tab === "practice" && <PracticeList itemId={algorithm.id} name={algorithm.name} />}
+        {tab === "questions" && <PracticeQuestions practice={practice} name={algorithm.name} algorithmId={algorithm.id} />}
       </section>
     </div>
   );

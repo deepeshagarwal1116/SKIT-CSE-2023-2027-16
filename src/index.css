@@ -94,6 +94,15 @@
   opacity: 1;
 }
 
+/* Light mode: topic exam and practice questions */
+.light .exam-bar { background-color: rgba(255, 255, 255, 0.95); }
+.light .exam-timer { background-color: #e2e8f0; color: #1e293b; }
+.light .exam-timer.exam-timer-low { background-color: #ffe4e6; color: #be123c; }
+.light .exam-cell { background-color: #e2e8f0; color: #475569; }
+.light .exam-cell:hover { background-color: #cbd5e1; }
+.light .exam-cell.exam-cell-answered { background-color: #7c3aed; color: #ffffff; }
+.light .practice-row:hover { background-color: #f1f5f9; }
+
 /* Shared animations (previously inlined in HomePage) */
 .animated-gradient { background-size: 200% auto; animation: gradient-animation 4s ease-in-out infinite; }
 @keyframes gradient-animation { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
