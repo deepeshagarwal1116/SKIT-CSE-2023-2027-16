@@ -37,8 +37,10 @@ export default function TopicPage() {
   // Old links used ?tab=practice; treat them as the Questions tab.
   const requested = params.get("tab") === "practice" ? "questions" : params.get("tab");
   const tab = TABS.some((t) => t.id === requested) ? requested : "algorithms";
-  const questionCount = (algorithmId) =>
-    practice.data?.sections.find((s) => s.algorithmId === algorithmId)?.problems.length ?? 0;
+  const questionStats = (algorithmId) => {
+    const problems = practice.data?.sections.find((s) => s.algorithmId === algorithmId)?.problems ?? [];
+    return { total: problems.length, solved: problems.filter((p) => p.solved).length };
+  };
   const accent = accentOf(topic);
   const Icon = topic.icon;
   const quizIds = new Set((quizzes.data ?? []).map((q) => q.quizId));
@@ -112,7 +114,7 @@ export default function TopicPage() {
                   features={{
                     visualizer: hasVisualizer(algorithm.id),
                     quiz: quizIds.has(algorithm.id),
-                    practice: questionCount(algorithm.id),
+                    questions: questionStats(algorithm.id),
                   }}
                   status={mastery.statusOf(algorithm.id)}
                   bestScore={mastery.stat(algorithm.id)?.bestScore ?? null}

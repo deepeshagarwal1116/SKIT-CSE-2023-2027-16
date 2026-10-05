@@ -7,8 +7,8 @@ const DIFFICULTY_STYLE = {
   Hard: "text-rose-400 bg-rose-400/10 border-rose-400/30",
 };
 
-// One practice question: a "Solved" checkbox, the title (opens the problem in a new tab),
-// platform and difficulty.
+// One practice question: a "Solved" checkbox, the title, platform and difficulty, and a
+// "Solve" button that opens the problem on LeetCode / GfG in a new tab.
 export default function ProblemRow({ problem, onToggle }) {
   const { id, title, platform, url, difficulty, solved } = problem;
 
@@ -33,8 +33,14 @@ export default function ProblemRow({ problem, onToggle }) {
       <span className={`shrink-0 rounded-md border px-2 py-0.5 text-xs font-medium ${DIFFICULTY_STYLE[difficulty] ?? "border-gray-700 text-gray-400"}`}>
         {difficulty}
       </span>
-      <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${title} on ${platform}`} className="shrink-0 text-gray-500 hover:text-gray-300">
-        <ExternalLink className="h-4 w-4" />
+      <a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`Solve ${title} on ${platform} (opens in a new tab)`}
+        className="practice-solve inline-flex shrink-0 items-center gap-1 rounded-lg bg-violet-600 px-3 py-1.5 text-xs font-bold text-white transition hover:bg-violet-700"
+      >
+        Solve <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
       </a>
     </li>
   );
