@@ -9,9 +9,11 @@ export default {
   topicId: "dynamic-programming",
   problems: {
     "lc-70": { title: "Climbing Stairs", platform: "LeetCode", url: "https://leetcode.com/problems/climbing-stairs/", difficulty: "Easy" },
+    "lc-509": { title: "Fibonacci Number", platform: "LeetCode", url: "https://leetcode.com/problems/fibonacci-number/", difficulty: "Easy" },
+    "lc-746": { title: "Min Cost Climbing Stairs", platform: "LeetCode", url: "https://leetcode.com/problems/min-cost-climbing-stairs/", difficulty: "Easy" },
   },
   important: ["lc-70"],
   sections: [
-    { title: "More practice", problems: ["lc-70"] },
+    { algorithmId: "fibonacci-dp", problems: ["lc-509", "lc-70", "lc-746"] },
   ],
 };
