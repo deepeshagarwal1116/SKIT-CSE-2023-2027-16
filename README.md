@@ -97,6 +97,8 @@ Checks: `npm run lint`, `npm test` (frontend), `npm --prefix server test` (API),
 
 ## Where to Add Things
 
+**What's left to build:** run `npm run status` and open [docs/ALGORITHM_STATUS.md](docs/ALGORITHM_STATUS.md). It lists all 94 algorithms by topic with the drawing kit to use and whether the visualizer, quiz and practice questions exist yet.
+
 | I want to add… | Do this |
 |---|---|
 | A new topic or algorithm | Add it to `src/features/topics/curriculum.js` (permanent kebab-case `id`, unique across topics and algorithms). Topic icon/colour: `TOPIC_LOOK` in `topics.js`. |
