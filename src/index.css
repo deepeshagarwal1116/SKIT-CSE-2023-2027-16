@@ -103,6 +103,30 @@
 .light .exam-cell.exam-cell-answered { background-color: #7c3aed; color: #ffffff; }
 .light .practice-row:hover { background-color: #f1f5f9; }
 
+/* Light mode: visualizer kits (states are set with data-kit-state, see kits/theme.js) */
+.light .text-cyan-200 { color: #0e7490; }
+.light .text-amber-200 { color: #b45309; }
+.light .text-rose-200 { color: #be123c; }
+.light .text-emerald-200 { color: #047857; }
+.light .text-violet-200 { color: #6d28d9; }
+.light .text-violet-300 { color: #6d28d9; }
+.light .bg-gray-950\/40 { background-color: #f1f5f9; }
+.light .fill-gray-900 { fill: #ffffff; }
+.light .stroke-gray-500 { stroke: #94a3b8; }
+.light .stroke-gray-600 { stroke: #94a3b8; }
+.light .stroke-gray-700 { stroke: #cbd5e1; }
+.light .bg-gray-700 { background-color: #cbd5e1; }
+
+/* Light mode: visualizer page frame (canvas, code panel, controls, stats) */
+.light .bg-gray-900\/50,
+.light .bg-gray-900\/40 { background-color: #ffffff; }
+.light .bg-gray-900\/25,
+.light .bg-gray-900\/10,
+.light .bg-gray-950\/70 { background-color: #f8fafc; }
+.light .border-gray-700\/60 { border-color: #cbd5e1; }
+.light .text-cyan-300 { color: #0e7490; }
+.light .bg-cyan-500\/10 { background-color: #cffafe; }
+
 /* Shared animations (previously inlined in HomePage) */
 .animated-gradient { background-size: 200% auto; animation: gradient-animation 4s ease-in-out infinite; }
 @keyframes gradient-animation { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }

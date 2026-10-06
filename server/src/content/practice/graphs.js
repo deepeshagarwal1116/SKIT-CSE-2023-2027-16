@@ -9,9 +9,11 @@ export default {
   topicId: "graphs",
   problems: {
     "lc-200": { title: "Number of Islands", platform: "LeetCode", url: "https://leetcode.com/problems/number-of-islands/", difficulty: "Medium" },
+    "lc-994": { title: "Rotting Oranges", platform: "LeetCode", url: "https://leetcode.com/problems/rotting-oranges/", difficulty: "Medium" },
+    "lc-127": { title: "Word Ladder", platform: "LeetCode", url: "https://leetcode.com/problems/word-ladder/", difficulty: "Hard" },
   },
-  important: ["lc-200"],
+  important: ["lc-200", "lc-994"],
   sections: [
-    { title: "More practice", problems: ["lc-200"] },
+    { algorithmId: "bfs", problems: ["lc-200", "lc-994", "lc-127"] },
   ],
 };

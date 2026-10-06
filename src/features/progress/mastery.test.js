@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { computeBadges, computeMastery, masteryStats, MASTERY_SCORE, timeAgo } from "./mastery.js";
+import { computeBadges, computeMastery, masteryItems, masteryStats, MASTERY_SCORE, timeAgo } from "./mastery.js";
 import { CURRICULUM, ALL_ALGORITHMS, QUIZ_ITEMS } from "../topics/curriculum.js";
 
 const algorithms = [
@@ -52,4 +52,13 @@ test("curriculum ids are unique kebab-case and everything has a difficulty", () 
   assert.equal(new Set(ids).size, ids.length, "topic and algorithm ids must be unique");
   for (const id of ids) assert.match(id, /^[a-z0-9-]+$/);
   for (const item of QUIZ_ITEMS) assert.ok(["Easy", "Medium", "Hard"].includes(item.difficulty), item.id);
+});
+
+test("algorithms without a quiz do not count towards mastery", () => {
+  const items = [
+    { id: "t1", kind: "topic" },
+    { id: "a", kind: "algorithm" },
+    { id: "b", kind: "algorithm" },
+  ];
+  assert.deepEqual(masteryItems(items, ["a"]).map((i) => i.id), ["t1", "a"]);
 });

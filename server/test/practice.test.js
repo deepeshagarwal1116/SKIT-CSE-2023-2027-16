@@ -43,6 +43,6 @@ test("topicPractice marks a solved question everywhere it appears", () => {
 });
 
 test("topics without questions return empty lists", () => {
-  assert.deepEqual(topicPractice("sorting"), { topicId: "sorting", important: [], sections: [], total: 0, solvedCount: 0 });
+  assert.deepEqual(topicPractice("arrays"), { topicId: "arrays", important: [], sections: [], total: 0, solvedCount: 0 });
   assert.ok(totalProblems() >= 13);
 });

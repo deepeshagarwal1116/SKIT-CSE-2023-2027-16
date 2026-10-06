@@ -15,6 +15,15 @@ export const DIFFICULTY_COLORS = {
   Hard: { stroke: "#f63737", text: "text-[#f63737]" },
 };
 
+/**
+ * What counts towards mastery: every topic (each has an exam) and the algorithms that have
+ * a quiz. Algorithms still being built are left out so they do not inflate the totals.
+ */
+export const masteryItems = (items, quizIds) => {
+  const withQuiz = new Set(quizIds);
+  return items.filter((item) => item.kind === "topic" || withQuiz.has(item.id));
+};
+
 /** Per-item best scores from analytics: algorithm quizzes plus topic exams (keyed by topic id). */
 export const masteryStats = (analytics) => [
   ...(analytics?.quizzes ?? []),

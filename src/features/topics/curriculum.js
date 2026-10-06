@@ -23,7 +23,9 @@ export const CURRICULUM = [
   {
     id: "sorting", difficulty: "Easy", name: "Sorting", category: "Fundamentals",
     description: "Arrange data efficiently using algorithms like QuickSort, MergeSort, and BubbleSort.",
-    algorithms: [],
+    algorithms: [
+      algo("bubble-sort", "Bubble Sort", "Easy", "Repeatedly swap adjacent elements that are out of order."),
+    ],
   },
   {
     id: "arrays", difficulty: "Easy", name: "Arrays", category: "Data Structures",
@@ -55,7 +57,9 @@ export const CURRICULUM = [
   {
     id: "linked-list", difficulty: "Medium", name: "Linked List", category: "Data Structures",
     description: "Nodes, pointers, cycle detection, and list manipulation.",
-    algorithms: [],
+    algorithms: [
+      algo("reverse-linked-list", "Reverse a Linked List", "Easy", "Turn every next pointer around in one pass with three pointers."),
+    ],
   },
   {
     id: "recursion", difficulty: "Medium", name: "Recursion", category: "Techniques",
@@ -90,12 +94,16 @@ export const CURRICULUM = [
   {
     id: "trees", difficulty: "Medium", name: "Trees", category: "Data Structures",
     description: "Navigate rooted structures, traversals, and recursive reasoning.",
-    algorithms: [],
+    algorithms: [
+      algo("tree-traversals", "In-order, Pre-order & Post-order", "Easy", "Visit every node of a binary tree in the three depth-first orders."),
+    ],
   },
   {
     id: "graphs", difficulty: "Hard", name: "Graphs", category: "Advanced",
     description: "Represent connections, traversals, and shortest-path problems.",
-    algorithms: [],
+    algorithms: [
+      algo("bfs", "Breadth-First Search", "Medium", "Explore a graph level by level with a queue."),
+    ],
   },
   {
     id: "pathfinding", difficulty: "Hard", name: "Pathfinding", category: "Advanced",
@@ -115,7 +123,9 @@ export const CURRICULUM = [
   {
     id: "dynamic-programming", difficulty: "Hard", name: "Dynamic Programming", category: "Advanced",
     description: "Break down complex problems into overlapping subproblems and optimal states.",
-    algorithms: [],
+    algorithms: [
+      algo("fibonacci-dp", "Fibonacci with Tabulation", "Easy", "Build the answer bottom-up, reusing values already stored in a table."),
+    ],
   },
   {
     id: "design", difficulty: "Hard", name: "Data Structure Design", category: "Advanced",

@@ -57,7 +57,9 @@ src/
     ├── topics/              curriculum.js (topics → algorithms, plain data), topics.js (+ icons),
     │                        TopicPage (Algorithms/Topic Quiz/Practice), AlgorithmPage (Visualize/Quiz/Practice)
     ├── visualizer/          engine/ (useVisualizer), components/ (layout, controls, code panel, pointer),
-    │                        narration/ (speech + translation sync), algorithms/<algorithm-id>/,
+    │                        narration/ (speech + translation sync), kits/ (shared drawings:
+    │                        ArrayBoxes, Bars, LinkedListView, TreeView, GraphView, GridTable),
+    │                        algorithms/<algorithm-id>/ (one example per kit),
     │                        registry.js (algorithm → visualizer)
     ├── translation/         languages.js, api.js (client for /api/translate)
     ├── quiz/                api.js, QuizPanel (start → answer → graded results)

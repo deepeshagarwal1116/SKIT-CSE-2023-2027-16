@@ -100,7 +100,7 @@ Checks: `npm run lint`, `npm test` (frontend), `npm --prefix server test` (API),
 | I want to add… | Do this |
 |---|---|
 | A new topic or algorithm | Add it to `src/features/topics/curriculum.js` (permanent kebab-case `id`, unique across topics and algorithms). Topic icon/colour: `TOPIC_LOOK` in `topics.js`. |
-| A visualizer | Copy `src/features/visualizer/algorithms/classic-binary-search/` to `algorithms/<algorithm-id>/`, keep step generation in a pure `*Steps.js` file with a test, and register it in `src/features/visualizer/registry.js`. |
+| A visualizer | Follow [docs/visualizer-guide.md](docs/visualizer-guide.md): pick the drawing kit (array boxes, bars, linked list, tree, graph, table), copy its example folder in `src/features/visualizer/algorithms/`, write the steps and sentences, and add one `lazy(...)` line to `registry.js`. |
 | Topic exam questions (Quiz tab of a topic) | `server/src/content/exams/<topic-id>.js`: a fixed set of 30 questions with `durationMinutes: 30`. Every topic already has a file; `binary-search.js` is the complete example. |
 | An algorithm quiz (5 of ~15) | Copy `server/src/content/quizzes/classic-binary-search.js` to `<algorithm-id>.js` and list it in `content/quizzes/index.js`. |
 | Quiz / exam rules | Never reuse or renumber a question id. `npm --prefix server test` validates every exam and quiz bank against the curriculum. |
