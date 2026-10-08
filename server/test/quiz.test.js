@@ -44,6 +44,9 @@ test("listQuizzes caps questionsPerAttempt at the bank size", () => {
   const binarySearch = listQuizzes().find((q) => q.quizId === "classic-binary-search");
   assert.equal(binarySearch.questionCount, 15);
   assert.equal(binarySearch.questionsPerAttempt, 5);
+  const bubbleSort = listQuizzes().find((q) => q.quizId === "bubble-sort");
+  assert.equal(bubbleSort.questionCount, 15);
+  assert.equal(bubbleSort.questionsPerAttempt, 5);
 });
 
 test("selectQuestions picks distinct questions and prefers unseen ones", () => {
