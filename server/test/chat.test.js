@@ -79,6 +79,16 @@ test("falls back to another model on a temporary failure, then reports it", asyn
   assert.match(busy.calls[1].url, /backup-model/);
 });
 
+test("asks the main model not to think, and retries without it if refused", async () => {
+  const s = await start((n) => (n === 1 ? fail(400) : ok("fine")));
+  const r = await s.post({ message: "hi" });
+  s.close();
+  assert.equal(r.body.reply, "fine");
+  assert.equal(s.calls[0].body.generationConfig.thinkingConfig.thinkingBudget, 0);
+  assert.equal(s.calls[1].body.generationConfig.thinkingConfig, undefined);
+  assert.match(s.calls[1].url, /test-model/);
+});
+
 test("says so when the server has no key", async () => {
   const s = await start(() => ok("x"), { geminiApiKey: "" });
   const r = await s.post({ message: "hi" });

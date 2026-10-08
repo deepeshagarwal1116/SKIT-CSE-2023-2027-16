@@ -31,7 +31,7 @@ export function describeContext(ctx = {}) {
 }
 
 /** The request body for Gemini's generateContent. `history` is [{ role: "user"|"assistant", content }]. */
-export function buildRequest({ message, history = [], context }) {
+export function buildRequest({ message, history = [], context }, { thinking = true } = {}) {
   const contents = [...history, { role: "user", content: message }].map((turn) => ({
     role: turn.role === "assistant" ? "model" : "user",
     parts: [{ text: turn.content }],
@@ -39,7 +39,9 @@ export function buildRequest({ message, history = [], context }) {
   return {
     systemInstruction: { parts: [{ text: `${INSTRUCTIONS}\n\n<context>\n${describeContext(context)}\n</context>` }] },
     contents,
-    generationConfig: { temperature: 0.4, maxOutputTokens: 600 },
+    // Thinking mode makes a simple answer take about 10 s instead of 4 s, and tutoring does not need it.
+    // Some models (the lite fallback) reject the setting, so it is optional.
+    generationConfig: { temperature: 0.4, maxOutputTokens: 500, ...(thinking ? {} : { thinkingConfig: { thinkingBudget: 0 } }) },
   };
 }
 
@@ -63,23 +65,34 @@ export function readReply(body) {
  */
 export async function askTutor(config, input, { fetchImpl = fetch, wait = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
   if (!config.geminiApiKey) throw new HttpError(503, "The AI tutor is not set up on this server yet.");
-  const init = {
-    method: "POST",
-    headers: { "Content-Type": "application/json", "x-goog-api-key": config.geminiApiKey },
-    body: JSON.stringify(buildRequest(input)),
-  };
-  const models = [config.geminiModel, config.geminiFallbackModel || config.geminiModel, config.geminiModel];
+  const fallback = config.geminiFallbackModel || config.geminiModel;
+  // `fast` = ask the model not to "think" first (much quicker). If a model refuses that (400),
+  // the same model is tried again without it.
+  const attempts = [
+    { model: config.geminiModel, fast: true },
+    { model: fallback, fast: true },
+    { model: config.geminiModel, fast: true },
+  ];
 
   let res = null;
-  for (let attempt = 0; attempt < models.length; attempt++) {
-    const url = `${ENDPOINT}/${encodeURIComponent(models[attempt])}:generateContent`;
+  for (let i = 0; i < attempts.length; i++) {
+    const { model, fast } = attempts[i];
     try {
-      res = await fetchImpl(url, { ...init, signal: AbortSignal.timeout(20_000) });
+      res = await fetchImpl(`${ENDPOINT}/${encodeURIComponent(model)}:generateContent`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": config.geminiApiKey },
+        body: JSON.stringify(buildRequest(input, { thinking: !fast })),
+        signal: AbortSignal.timeout(10_000),
+      });
     } catch {
       res = null;
     }
+    if (res?.status === 400 && fast) {
+      attempts.splice(i + 1, 0, { model, fast: false });
+      continue;
+    }
     if (res && res.status !== 429 && res.status < 500) break;
-    if (attempt < models.length - 1) await wait(600);
+    if (i < attempts.length - 1) await wait(600);
   }
 
   if (!res) throw new HttpError(503, "Could not reach the AI service. Try again in a moment.");

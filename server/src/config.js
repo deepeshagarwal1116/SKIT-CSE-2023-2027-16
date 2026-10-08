@@ -32,10 +32,10 @@ export function loadConfig(env = process.env) {
     translatorUrl: (env.TRANSLATOR_URL || "http://127.0.0.1:8001").replace(/\/$/, ""),
     // AI tutor (Google Gemini free tier). Optional: without a key the chat button says it is not set up.
     geminiApiKey: env.GEMINI_API_KEY || "",
-    // "-latest" always points at the current free Flash model (named models get retired).
-    geminiModel: env.GEMINI_MODEL || "gemini-flash-latest",
-    // Tried when the main model is overloaded.
-    geminiFallbackModel: env.GEMINI_FALLBACK_MODEL || "gemini-3.5-flash-lite",
+    // Main model: measured fastest on the free tier (about 1.5 s). Google retires named models
+    // over time, so the fallback is the "-latest" alias, which always points at a current one.
+    geminiModel: env.GEMINI_MODEL || "gemini-3.5-flash",
+    geminiFallbackModel: env.GEMINI_FALLBACK_MODEL || "gemini-flash-latest",
     chatRateLimitPerMinute: Number(env.CHAT_RATE_LIMIT_PER_MINUTE) || 12,
     smtp: env.SMTP_HOST
       ? {
