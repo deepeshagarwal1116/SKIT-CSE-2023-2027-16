@@ -1,8 +1,4 @@
-// Registry of quiz question banks, keyed by quiz id. A quiz id is a topic id or an
-// algorithm id from src/features/topics/curriculum.js (the server tests check this).
-//
-// To add a quiz: create <id>.js next to this file (copy sorting.js, or
-// classic-binary-search.js for a full 15-question bank) and add it below.
+import classicBinarySearch from "./classic-binary-search.js";
 import sorting from "./sorting.js";
 import arrays from "./arrays.js";
 import binarySearch from "./binary-search.js";
@@ -24,34 +20,21 @@ import backtracking from "./backtracking.js";
 import dynamicProgramming from "./dynamic-programming.js";
 import design from "./design.js";
 import math from "./math.js";
-import classicBinarySearch from "./classic-binary-search.js";
+import singlyLinkedList from "./singly-linked-list.js";
+import reverseLinkedList from "./reverse-linked-list.js";
+import mergeTwoSortedLists from "./merge-two-sorted-lists.js";
+import floydCycleDetection from "./floyd-cycle-detection.js";
+import doublyLinkedList from "./doubly-linked-list.js";
 
-// Topic quizzes, in curriculum order
 const TOPIC_QUIZZES = [
-  sorting,
-  arrays,
-  binarySearch,
-  strings,
-  searching,
-  hashing,
-  linkedList,
-  recursion,
-  bitManipulation,
-  stack,
-  queue,
-  slidingWindow,
-  heaps,
-  trees,
-  graphs,
-  pathfinding,
-  greedy,
-  backtracking,
-  dynamicProgramming,
-  design,
-  math,
+  sorting, arrays, binarySearch, strings, searching, hashing, linkedList, recursion,
+  bitManipulation, stack, queue, slidingWindow, heaps, trees, graphs, pathfinding,
+  greedy, backtracking, dynamicProgramming, design, math,
 ];
 
-// Algorithm quizzes
-const ALGORITHM_QUIZZES = [classicBinarySearch];
+const ALGORITHM_QUIZZES = [
+  classicBinarySearch, singlyLinkedList, reverseLinkedList, mergeTwoSortedLists,
+  floydCycleDetection, doublyLinkedList,
+];
 
 export const QUIZ_BANKS = [...TOPIC_QUIZZES, ...ALGORITHM_QUIZZES];
