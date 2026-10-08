@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { computeBadges, computeMastery, MASTERY_SCORE, timeAgo } from "./mastery.js";
+import { computeBadges, computeMastery, masteryItems, masteryStats, MASTERY_SCORE, timeAgo } from "./mastery.js";
 import { CURRICULUM, ALL_ALGORITHMS, QUIZ_ITEMS } from "../topics/curriculum.js";
 
 const algorithms = [
@@ -24,13 +24,20 @@ test("mastery counts only quiz scores at or above the threshold", () => {
 
 test("badges reflect the analytics", () => {
   const m = computeMastery(algorithms, [{ quizId: "a", bestScore: 100, attempts: 1 }]);
-  const badges = computeBadges(m, {
-    totals: { attempts: 1 },
-    activity: { maxStreak: 1, activeDays: 1 },
-    quizzes: [{ quizId: "a", bestScore: 100 }],
-  });
+  const badges = computeBadges(
+    m,
+    { totals: { attempts: 1 }, quizzes: [{ quizId: "a", bestScore: 100 }], exams: [] },
+    { totalSolved: 3, activity: { maxStreak: 7, activeDays: 2 } }
+  );
   const earned = badges.filter((b) => b.earned).map((b) => b.id);
-  assert.deepEqual(earned, ["first-quiz", "perfect-score"]);
+  assert.deepEqual(earned, ["first-quiz", "first-solve", "perfect-score", "streak-7"]);
+});
+
+test("exam scores count towards their topic's mastery", () => {
+  const stats = masteryStats({ quizzes: [{ quizId: "a", bestScore: 50 }], exams: [{ topicId: "t2", bestScore: 90 }] });
+  const m = computeMastery([...algorithms, { id: "t2", topicId: "t2", difficulty: "Easy" }], stats);
+  assert.equal(m.statusOf("t2"), "mastered");
+  assert.equal(m.statusOf("a"), "attempted");
 });
 
 test("timeAgo picks the largest unit", () => {
@@ -45,4 +52,13 @@ test("curriculum ids are unique kebab-case and everything has a difficulty", () 
   assert.equal(new Set(ids).size, ids.length, "topic and algorithm ids must be unique");
   for (const id of ids) assert.match(id, /^[a-z0-9-]+$/);
   for (const item of QUIZ_ITEMS) assert.ok(["Easy", "Medium", "Hard"].includes(item.difficulty), item.id);
+});
+
+test("algorithms without a quiz do not count towards mastery", () => {
+  const items = [
+    { id: "t1", kind: "topic" },
+    { id: "a", kind: "algorithm" },
+    { id: "b", kind: "algorithm" },
+  ];
+  assert.deepEqual(masteryItems(items, ["a"]).map((i) => i.id), ["t1", "a"]);
 });

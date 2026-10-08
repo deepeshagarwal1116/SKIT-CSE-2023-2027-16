@@ -3,8 +3,9 @@ import { Link } from "react-router-dom";
 import { ChevronRight, TrendingUp } from "lucide-react";
 
 // Compact summary for the dashboard. The full view is ProgressPage.
-export default function ProgressSnapshot({ analytics, mastery }) {
-  const streak = analytics?.activity.currentStreak ?? 0;
+export default function ProgressSnapshot({ analytics, practice, mastery }) {
+  const streak = practice?.activity.currentStreak ?? 0;
+  const solved = practice?.totalSolved ?? 0;
 
   return (
     <Link
@@ -18,9 +19,9 @@ export default function ProgressSnapshot({ analytics, mastery }) {
         <div>
           <h2 className="font-bold text-gray-200">Learning progress</h2>
           <p className="text-sm text-gray-400">
-            {analytics?.totals.attempts
-              ? `${mastery.mastered}/${mastery.total} mastered · ${analytics.totals.attempts} quizzes · ${streak}-day streak`
-              : "Take a quiz to start tracking what you have learned."}
+            {analytics?.totals.attempts || solved
+              ? `${solved} question${solved === 1 ? "" : "s"} solved · ${streak}-day streak · ${mastery.mastered}/${mastery.total} mastered`
+              : "Solve questions and take quizzes to start tracking what you have learned."}
           </p>
         </div>
       </div>

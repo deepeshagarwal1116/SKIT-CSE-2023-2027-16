@@ -5,10 +5,10 @@ import { api } from "../../shared/api/client";
 
 const enc = encodeURIComponent;
 
-/** [{ quizId, title, questionCount, questionsPerAttempt, durationMinutes? }] */
+/** [{ quizId, title, questionCount, questionsPerAttempt }] */
 export const listQuizzes = () => api("/api/quizzes").then((r) => r.quizzes);
 
-/** A fresh set of questions: { quizId, title, durationMinutes?, questions: [{ id, prompt, options }] } */
+/** A fresh set of questions: { quizId, title, questions: [{ id, prompt, options }] } */
 export const startQuiz = (quizId) => api(`/api/quizzes/${enc(quizId)}`);
 
 /** answers: [{ questionId, selectedIndex }]. Resolves with { attempt, results }. */

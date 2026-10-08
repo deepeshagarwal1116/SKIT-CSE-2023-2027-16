@@ -9,6 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "node --test src/**/*.test.js",
+    "status": "node scripts/algorithm-status.js",
     "server": "npm --prefix server run dev",
     "dev:all": "concurrently -n web,api -c blue,green \"npm run dev\" \"npm run server\""
   },

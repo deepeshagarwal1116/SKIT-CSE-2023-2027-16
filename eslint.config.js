@@ -28,7 +28,7 @@ export default defineConfig([
   },
   {
     // The Express server runs in Node, not the browser.
-    files: ['server/**/*.js'],
+    files: ['server/**/*.js', 'scripts/**/*.js'],
     languageOptions: { globals: globals.node },
   },
 ])

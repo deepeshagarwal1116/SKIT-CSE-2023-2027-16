@@ -13,7 +13,7 @@ import { useProgress } from "../progress/useProgress";
 export default function DashboardPage() {
   const { user } = useAuth();
   const { bookmarks, isBookmarked, toggle } = useBookmarks();
-  const { analytics, mastery } = useProgress();
+  const { analytics, practice, mastery } = useProgress();
 
   // Bookmarks can be topics or algorithms; ids are unique across both.
   const starred = bookmarks
@@ -54,7 +54,7 @@ export default function DashboardPage() {
         </div>
       </header>
 
-      <ProgressSnapshot analytics={analytics} mastery={mastery} />
+      <ProgressSnapshot analytics={analytics} practice={practice} mastery={mastery} />
 
       {starred.length > 0 && (
         <section>

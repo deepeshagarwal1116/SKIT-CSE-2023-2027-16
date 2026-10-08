@@ -1,6 +1,6 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import { CheckCircle2, HelpCircle, Loader2, RotateCw, XCircle } from "lucide-react";
-import { getQuizAttempts, listQuizzes, startQuiz, submitQuizAttempt } from "./api";
+import { getQuizAttempts, startQuiz, submitQuizAttempt } from "./api";
 import { useApi } from "../../shared/hooks/useApi";
 import { EmptyState, ErrorMessage, Loading } from "../../shared/components/Status";
 
@@ -8,28 +8,19 @@ import { EmptyState, ErrorMessage, Loading } from "../../shared/components/Statu
 // the server and feeds the Progress page.
 export default function QuizPanel({ quizId, name }) {
   const history = useApi(() => getQuizAttempts(quizId), [quizId]);
-  const quizList = useApi(listQuizzes, []);
-  const metadata = quizList.data?.find((item) => item.quizId === quizId);
   const [quiz, setQuiz] = useState(null); // { questions }
   const [answers, setAnswers] = useState({}); // questionId -> option index
   const [result, setResult] = useState(null); // { attempt, results }
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(null);
-  const [timeLeft, setTimeLeft] = useState(null);
-  const deadline = useRef(null);
-  const submitted = useRef(false);
 
   const begin = async () => {
     setBusy(true);
     setError(null);
     try {
-      const nextQuiz = await startQuiz(quizId);
-      setQuiz(nextQuiz);
+      setQuiz(await startQuiz(quizId));
       setAnswers({});
       setResult(null);
-      submitted.current = false;
-      deadline.current = nextQuiz.durationMinutes ? Date.now() + nextQuiz.durationMinutes * 60_000 : null;
-      setTimeLeft(nextQuiz.durationMinutes ? nextQuiz.durationMinutes * 60 : null);
     } catch (e) {
       setError(e);
     } finally {
@@ -38,9 +29,7 @@ export default function QuizPanel({ quizId, name }) {
   };
 
   const submit = async (e) => {
-    e?.preventDefault();
-    if (!quiz || submitted.current) return;
-    submitted.current = true;
+    e.preventDefault();
     setBusy(true);
     setError(null);
     try {
@@ -48,28 +37,11 @@ export default function QuizPanel({ quizId, name }) {
       setResult(await submitQuizAttempt(quizId, payload));
       history.reload();
     } catch (e) {
-      submitted.current = false;
       setError(e);
     } finally {
       setBusy(false);
     }
   };
-
-  const submitRef = useRef(submit);
-  submitRef.current = submit;
-
-  useEffect(() => {
-    if (!quiz?.durationMinutes || result || !deadline.current) return undefined;
-    const timer = window.setInterval(() => {
-      const remaining = Math.max(0, Math.ceil((deadline.current - Date.now()) / 1000));
-      setTimeLeft(remaining);
-      if (remaining === 0) {
-        window.clearInterval(timer);
-        submitRef.current();
-      }
-    }, 250);
-    return () => window.clearInterval(timer);
-  }, [quiz, result]);
 
   if (history.loading && !quiz) return <Loading />;
   if (history.error?.status === 404) {
@@ -88,11 +60,9 @@ export default function QuizPanel({ quizId, name }) {
     return (
       <div className="mx-auto max-w-2xl rounded-3xl border border-gray-800 bg-gray-900/60 p-8 text-center">
         <HelpCircle className="mx-auto h-10 w-10 text-violet-400" aria-hidden="true" />
-        <h3 className="mt-3 text-xl font-bold text-gray-200">{name} {metadata?.durationMinutes ? "timed exam" : "quiz"}</h3>
+        <h3 className="mt-3 text-xl font-bold text-gray-200">{name} quiz</h3>
         <p className="mt-2 text-sm text-gray-400">
-          {metadata?.durationMinutes
-            ? `${metadata.questionCount} questions · ${metadata.durationMinutes} minutes. The exam submits automatically when time runs out.`
-            : "Each attempt picks a new set of questions from the question bank. Your score is saved to your progress."}
+          Each attempt picks a new set of questions from the question bank. Your score is saved to your progress.
         </p>
         {attempts.length > 0 && (
           <p className="mt-4 text-sm text-gray-300">
@@ -111,7 +81,7 @@ export default function QuizPanel({ quizId, name }) {
           className="mt-6 inline-flex items-center gap-2 rounded-xl bg-violet-600 px-6 py-3 font-bold text-white transition hover:bg-violet-700 disabled:opacity-60 cursor-pointer"
         >
           {busy && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-          {metadata?.durationMinutes ? "Start exam" : "Start quiz"}
+          Start quiz
         </button>
       </div>
     );
@@ -122,11 +92,6 @@ export default function QuizPanel({ quizId, name }) {
 
   return (
     <form onSubmit={submit} className="mx-auto max-w-2xl space-y-6">
-      {quiz.durationMinutes && !result && (
-        <div role="timer" aria-live="polite" className={`sticky top-2 z-20 rounded-xl border px-4 py-3 text-center font-mono font-bold ${timeLeft !== null && timeLeft <= 60 ? "border-rose-500 bg-rose-950 text-rose-200" : "border-violet-500/40 bg-gray-900 text-violet-200"}`}>
-          Time remaining: {String(Math.floor((timeLeft ?? quiz.durationMinutes * 60) / 60)).padStart(2, "0")}:{String((timeLeft ?? quiz.durationMinutes * 60) % 60).padStart(2, "0")}
-        </div>
-      )}
       {result && (
         <div className="rounded-3xl border border-violet-500/30 bg-violet-500/10 p-6 text-center">
           <p className="text-sm uppercase tracking-wider text-violet-300">Your score</p>

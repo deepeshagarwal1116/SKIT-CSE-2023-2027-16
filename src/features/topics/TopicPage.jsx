@@ -1,12 +1,12 @@
 import React from "react";
 import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
-import { ArrowLeft, Code2, HelpCircle, ListTree } from "lucide-react";
+import { ArrowLeft, ClipboardList, Code2, ListTree } from "lucide-react";
 import { accentOf, getTopic } from "./topics";
 import AlgorithmCard from "./AlgorithmCard";
 import { hasVisualizer } from "../visualizer/registry";
-import { getPracticeProblems } from "../practice/practiceProblems";
-import PracticeList from "../practice/PracticeList";
-import QuizPanel from "../quiz/QuizPanel";
+import PracticeQuestions from "../practice/PracticeQuestions";
+import { useTopicPractice } from "../practice/useTopicPractice";
+import ExamPanel from "../exam/ExamPanel";
 import { listQuizzes } from "../quiz/api";
 import StarButton from "../progress/StarButton";
 import { DIFFICULTY_COLORS } from "../progress/mastery";
@@ -17,22 +17,30 @@ import { EmptyState } from "../../shared/components/Status";
 
 const TABS = [
   { id: "algorithms", label: "Algorithms", icon: ListTree },
-  { id: "quiz", label: "Topic Quiz", icon: HelpCircle },
-  { id: "practice", label: "Practice", icon: Code2 },
+  { id: "quiz", label: "Quiz", icon: ClipboardList },
+  { id: "questions", label: "Questions", icon: Code2 },
 ];
 
-// A topic (e.g. Sorting): its algorithms, plus a quiz and practice problems for the topic itself.
+// A topic (e.g. Binary Search): its algorithms, a timed exam covering the whole topic, and
+// practice questions (Important list + each algorithm's questions) with "Solved" ticks.
 export default function TopicPage() {
   const { topicId } = useParams();
   const [params, setParams] = useSearchParams();
   const { isBookmarked, toggle } = useBookmarks();
   const { mastery } = useProgress();
   const quizzes = useApi(listQuizzes, []);
+  const practice = useTopicPractice(topicId);
   const topic = getTopic(topicId);
 
   if (!topic) return <Navigate to="/" replace />;
 
-  const tab = TABS.some((t) => t.id === params.get("tab")) ? params.get("tab") : "algorithms";
+  // Old links used ?tab=practice; treat them as the Questions tab.
+  const requested = params.get("tab") === "practice" ? "questions" : params.get("tab");
+  const tab = TABS.some((t) => t.id === requested) ? requested : "algorithms";
+  const questionStats = (algorithmId) => {
+    const problems = practice.data?.sections.find((s) => s.algorithmId === algorithmId)?.problems ?? [];
+    return { total: problems.length, solved: problems.filter((p) => p.solved).length };
+  };
   const accent = accentOf(topic);
   const Icon = topic.icon;
   const quizIds = new Set((quizzes.data ?? []).map((q) => q.quizId));
@@ -74,6 +82,11 @@ export default function TopicPage() {
           >
             <TabIcon className="h-4 w-4" aria-hidden="true" /> {label}
             {id === "algorithms" && <span className="text-xs text-gray-500">({topic.algorithms.length})</span>}
+            {id === "questions" && practice.data && (
+              <span className="text-xs text-gray-500">
+                ({practice.data.solvedCount}/{practice.data.total})
+              </span>
+            )}
           </button>
         ))}
       </div>
@@ -88,7 +101,7 @@ export default function TopicPage() {
                 onClick={() => setParams({ tab: "quiz" })}
                 className="mt-4 inline-flex items-center gap-2 rounded-lg bg-violet-600 px-4 py-2 font-semibold text-white transition hover:bg-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400"
               >
-                Try the topic quiz
+                Take the topic exam
               </button>
             </EmptyState>
           ) : (
@@ -101,7 +114,7 @@ export default function TopicPage() {
                   features={{
                     visualizer: hasVisualizer(algorithm.id),
                     quiz: quizIds.has(algorithm.id),
-                    practice: getPracticeProblems(algorithm.id).length,
+                    questions: questionStats(algorithm.id),
                   }}
                   status={mastery.statusOf(algorithm.id)}
                   bestScore={mastery.stat(algorithm.id)?.bestScore ?? null}
@@ -111,8 +124,8 @@ export default function TopicPage() {
               ))}
             </div>
           ))}
-        {tab === "quiz" && <QuizPanel quizId={topic.id} name={topic.name} />}
-        {tab === "practice" && <PracticeList itemId={topic.id} name={topic.name} />}
+        {tab === "quiz" && <ExamPanel topicId={topic.id} name={topic.name} />}
+        {tab === "questions" && <PracticeQuestions practice={practice} name={topic.name} />}
       </section>
     </div>
   );

@@ -1,6 +1,7 @@
 import React, { useMemo } from "react";
 
-// Past-year quiz activity, drawn month by month like the LeetCode submission calendar.
+// Past-year solved practice questions, drawn month by month like the LeetCode submission
+// calendar. Quizzes and exams do not count here.
 
 const LEVELS = ["bg-gray-800/70", "bg-green-900", "bg-green-700", "bg-green-500", "bg-green-400"];
 const level = (count) => (count === 0 ? 0 : count === 1 ? 1 : count === 2 ? 2 : count <= 4 ? 3 : 4);
@@ -25,7 +26,7 @@ export default function ActivityHeatmap({ activity }) {
     <div className="rounded-3xl border border-gray-800 bg-gray-900/60 p-6">
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
         <p className="text-gray-300">
-          <span className="text-xl font-bold text-gray-200">{activity.attemptsInYear}</span> quizzes in the past one year
+          <span className="text-xl font-bold text-gray-200">{activity.solvedInYear}</span> questions solved in the past one year
         </p>
         <p className="text-sm text-gray-500">
           Total active days: <span className="text-gray-300">{activity.activeDays}</span>
@@ -44,7 +45,7 @@ export default function ActivityHeatmap({ activity }) {
                   {days.map((d, i) => (
                     <div
                       key={d.date}
-                      title={`${d.count} quiz${d.count === 1 ? "" : "zes"} on ${d.date}`}
+                      title={`${d.count} question${d.count === 1 ? "" : "s"} solved on ${d.date}`}
                       className={`h-[10px] w-[10px] rounded-[2px] ${LEVELS[level(d.count)]}`}
                       style={{ gridRow: weekday(d.date) + 1, gridColumn: Math.floor((first + i) / 7) + 1 }}
                     />

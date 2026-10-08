@@ -8,7 +8,20 @@ Browser (React SPA, react-router)
    │  fetch /api/*  (JWT in Authorization header)
    ▼
 Express API  ──►  MongoDB Atlas (users, quiz attempts, progress, submissions)
+   │  /api/translate (optional)
+   ▼
+translator/ (Python, IndicTrans2, 127.0.0.1:8001)  English → Indian languages
 ```
+
+### Narration
+
+Visualizer explanations can be read aloud (browser Web Speech API) in English or, through
+the translator service, in Indian languages. Each step carries `narration`: a plain English
+sentence written to be spoken, and `authored.hinglish` = { text (Roman, shown), speech
+(Devanagari, read by a Hindi voice) } written by hand. `useNarration` translates the run's
+English sentences in one batch for machine-translated languages,
+speaks each step as it appears and holds autoplay until the sentence has finished, so voice
+and animation stay in sync. Without the translator the app narrates in English.
 
 ## User flow
 
@@ -44,7 +57,11 @@ src/
     ├── topics/              curriculum.js (topics → algorithms, plain data), topics.js (+ icons),
     │                        TopicPage (Algorithms/Topic Quiz/Practice), AlgorithmPage (Visualize/Quiz/Practice)
     ├── visualizer/          engine/ (useVisualizer), components/ (layout, controls, code panel, pointer),
-    │                        algorithms/<algorithm-id>/, registry.js (algorithm → visualizer)
+    │                        narration/ (speech + translation sync), kits/ (shared drawings:
+    │                        ArrayBoxes, Bars, LinkedListView, TreeView, GraphView, GridTable),
+    │                        algorithms/<algorithm-id>/ (one example per kit),
+    │                        registry.js (algorithm → visualizer)
+    ├── translation/         languages.js, api.js (client for /api/translate)
     ├── quiz/                api.js, QuizPanel (start → answer → graded results)
     ├── progress/            ProgressPage (profile, mastery ring, badges, heatmap, recent quizzes),
     │                        mastery.js (pure rules), bookmarks (stars), cloudSync
@@ -56,18 +73,27 @@ src/
 
 `src/features/topics/curriculum.js` lists every topic and the algorithms inside it. Ids are
 unique across both (e.g. topic `binary-search`, algorithm `classic-binary-search`).
-Both topics and algorithms can have a quiz and practice problems, so a **quiz id** is a topic
-id or an algorithm id: it keys server quiz banks (`server/src/content/quizzes/`), practice
-problems (`practice/practiceProblems.js`) and the `quizId` stored on quiz attempts.
+Topic ids key the topic exams (`server/src/content/exams/`) and practice files
+(`server/src/content/practice/`); algorithm ids key quiz banks (`server/src/content/quizzes/`)
+and practice sections. Quiz attempts store `quizId`, exam attempts store `topicId`.
 Visualizers (`visualizer/registry.js`) are per algorithm. Bookmarks may hold either kind of id. Never rename
 an id after release. The server tests fail if a quiz bank names an unknown algorithm.
 
+### Topic page
+
+**Algorithms | Quiz | Questions.** Quiz is a timed topic exam (30 questions, 30 minutes,
+question and option order shuffled per attempt, resumable after a refresh, auto-submitted
+at 0:00, unlimited retakes, every attempt reviewable). Questions shows the topic's
+Important list plus each algorithm's questions, each with a "Solved" checkbox. An algorithm
+page has its own Visualize / Quiz (5 of ~15) / Questions.
+
 ### Progress rules
 
-A topic or algorithm is **mastered** when the learner's best score on its quiz is at least 80%
-(`MASTERY_SCORE` in `progress/mastery.js`). The Progress page shows mastered/total split by
-Easy/Medium/Hard, badges, a past-year quiz calendar with active days and streaks, and recent
-quizzes. Opening a visualizer does not count as progress.
+* **Mastered:** a topic when its best exam score is at least 80%, an algorithm when its best
+  quiz score is (`MASTERY_SCORE` in `progress/mastery.js`).
+* **Streak, calendar, active days:** solved practice questions only. Quizzes and exams never
+  count towards the streak; they appear in the Quiz & Exam History instead.
+* Opening a visualizer does not count as progress.
 
 ## Backend: `server/src/`
 
@@ -76,10 +102,12 @@ server/src/
 ├── index.js / app.js        start-up, middleware, route mounting
 ├── config.js / db.js        env validation, Mongo connection
 ├── middleware/              requireAuth (JWT), requireRole, error handler
-├── models/                  User, UserProgress, QuizAttempt, Submission
+├── models/                  User, UserProgress, QuizAttempt, ExamAttempt, Submission
 ├── routes/                  one router per area (see table)
-├── services/quizService.js  pure quiz logic: pick questions, grade answers (unit-tested)
-├── content/quizzes/         question banks, one file per topic
+├── services/                pure logic, unit-tested: quizService, examService, practiceService
+├── content/quizzes/         algorithm quiz banks (~15 questions, 5 per attempt)
+├── content/exams/           topic exams (30 questions, timed), one file per topic
+├── content/practice/        practice questions per topic: Important list + sections
 └── utils/                   HttpError + zod parse helper, mailer, activity (dates/streaks)
 ```
 
@@ -91,9 +119,14 @@ server/src/
 | `GET /api/quizzes` | quizzes that exist | Quiz |
 | `GET /api/quizzes/:quizId` | start: a rotated set of questions, answers hidden | Quiz |
 | `POST /api/quizzes/:quizId/attempts` | grade + store an attempt | Quiz |
-| `GET /api/quizzes/:quizId/attempts` | recent attempts for a topic/algorithm quiz | Quiz |
-| `GET /api/analytics/quizzes` | totals, per-quiz best scores, past-year calendar + streaks, recent attempts | Progress/Analytics |
-| `GET/POST /api/submissions`, `GET /stats` | practice submissions, streak, heatmap (no UI yet) | Practice |
+| `GET /api/quizzes/:quizId/attempts` | recent attempts for an algorithm quiz | Quiz |
+| `GET /api/exams/:topicId`, `POST /:topicId/start` | exam info + history; start or resume a timed attempt (shuffled, answers hidden) | Quiz |
+| `POST /api/exams/attempts/:id/submit`, `GET /api/exams/attempts/:id` | grade before the deadline (+60 s grace); review a finished attempt | Quiz |
+| `GET /api/practice/:topicId`, `PUT /api/practice/problems/:id` | a topic's questions with solved flags; tick / untick | Practice |
+| `GET /api/practice`, `GET /api/practice/stats` | totals; solved count, calendar and streak | Practice / Progress |
+| `GET /api/translate/status`, `POST /api/translate` | English → Indian language text via the translator service (cached) | Visualization |
+| `GET /api/analytics/quizzes` | quiz + exam totals, best scores (mastery), recent history | Progress/Analytics |
+| `GET/POST /api/submissions`, `GET /stats` | generic submission log (practice ticks are stored here) | Practice |
 | `GET /api/health` | liveness + DB status | — |
 
 ### Quiz design

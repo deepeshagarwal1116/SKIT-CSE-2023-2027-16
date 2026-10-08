@@ -28,6 +28,8 @@ export function loadConfig(env = process.env) {
     trustProxy: env.TRUST_PROXY !== undefined ? Number(env.TRUST_PROXY) : isProd ? 1 : 0,
     bcryptRounds: Number(env.BCRYPT_ROUNDS) || 12,
     authRateLimitMax: Number(env.AUTH_RATE_LIMIT_MAX) || 20,
+    // Local IndicTrans2 service (see /translator). Optional: without it, narration stays in English.
+    translatorUrl: (env.TRANSLATOR_URL || "http://127.0.0.1:8001").replace(/\/$/, ""),
     smtp: env.SMTP_HOST
       ? {
           host: env.SMTP_HOST,

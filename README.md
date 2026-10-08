@@ -75,6 +75,8 @@ cp server/.env.example server/.env   # then fill in MONGODB_URI and JWT_SECRET
 npm run dev:all                      # web on :5173, API on :5000
 ```
 
+Optional, for narration in Indian languages: see [translator/README.md](translator/README.md).
+
 Checks: `npm run lint`, `npm test` (frontend), `npm --prefix server test` (API), `npm run build`.
 
 ## Repository Structure
@@ -87,6 +89,7 @@ Checks: `npm run lint`, `npm test` (frontend), `npm --prefix server test` (API),
 │   └── features/           auth, dashboard, topics, visualizer, quiz, progress, practice, search
 ├── server/                 Express API
 │   └── src/                routes, models, services, content/quizzes, middleware
+├── translator/             optional Python service: IndicTrans2 translation for narration
 ├── docs/                   architecture, requirements, forms
 ├── weekly_reports/         generated Form-3 PDFs
 └── generate_report.py      weekly report generator
@@ -94,14 +97,18 @@ Checks: `npm run lint`, `npm test` (frontend), `npm --prefix server test` (API),
 
 ## Where to Add Things
 
+**What's left to build:** run `npm run status` and open [docs/ALGORITHM_STATUS.md](docs/ALGORITHM_STATUS.md). It lists all 94 algorithms by topic with the drawing kit to use and whether the visualizer, quiz and practice questions exist yet.
+
 | I want to add… | Do this |
 |---|---|
 | A new topic or algorithm | Add it to `src/features/topics/curriculum.js` (permanent kebab-case `id`, unique across topics and algorithms). Topic icon/colour: `TOPIC_LOOK` in `topics.js`. |
-| A visualizer | Copy `src/features/visualizer/algorithms/classic-binary-search/` to `algorithms/<algorithm-id>/`, keep step generation in a pure `*Steps.js` file with a test, and register it in `src/features/visualizer/registry.js`. |
-| A quiz | Every topic already has one (`server/src/content/quizzes/<topic-id>.js`). For an algorithm, copy `classic-binary-search.js` to `<algorithm-id>.js` and list it in `content/quizzes/index.js`. `npm --prefix server test` validates every bank against the curriculum. |
-| Quiz questions | Append to the topic's or algorithm's bank file (aim for ~15; 5 are shown per attempt). Never reuse or renumber an existing question id. |
-| Progress / analytics | Server: `server/src/routes/analytics.js` (aggregates `QuizAttempt`). Rules (mastery, badges): `src/features/progress/mastery.js`. UI: `src/features/progress/components/`. |
-| LeetCode / GfG problems | Add `{ id, title, platform, url, difficulty }` under the topic or algorithm id in `src/features/practice/practiceProblems.js`. |
+| A visualizer | Follow [docs/visualizer-guide.md](docs/visualizer-guide.md): pick the drawing kit (array boxes, bars, linked list, tree, graph, table), copy its example folder in `src/features/visualizer/algorithms/`, write the steps and sentences, and add one `lazy(...)` line to `registry.js`. |
+| Topic exam questions (Quiz tab of a topic) | `server/src/content/exams/<topic-id>.js`: a fixed set of 30 questions with `durationMinutes: 30`. Every topic already has a file; `binary-search.js` is the complete example. |
+| An algorithm quiz (5 of ~15) | Copy `server/src/content/quizzes/classic-binary-search.js` to `<algorithm-id>.js` and list it in `content/quizzes/index.js`. |
+| Quiz / exam rules | Never reuse or renumber a question id. `npm --prefix server test` validates every exam and quiz bank against the curriculum. |
+| Progress / analytics | Mastery and history: `server/src/routes/analytics.js` (quiz + exam attempts). Streak and calendar: `GET /api/practice/stats` (solved questions only). Rules (mastery, badges): `src/features/progress/mastery.js`. UI: `src/features/progress/components/`. |
+| Practice questions (LeetCode / GfG) | `server/src/content/practice/<topic-id>.js`: define each question once in `problems`, then list its id under `important` and/or an algorithm's section. A question can appear in several places; ticking it as solved ticks it everywhere. |
+| Narration for a visualizer | Write each step's sentences in a `SAY` table (English + Hinglish `text`/`speech`, see `classic-binary-search/binarySearchSteps.js`), call `useNarration(visualizer)`, `await narration.prepare(steps)` before `load`, and pass `NarrationControls` to `VisualizerLayout`. Other Indian languages are machine-translated from the English. |
 | A new API area | Model in `server/src/models/`, router in `server/src/routes/`, mount it in `server/src/app.js`, client in `src/features/<feature>/api.js`. |
 
 ## Weekly Progress Reports

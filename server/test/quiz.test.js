@@ -35,25 +35,29 @@ test("every question bank is well formed", () => {
   }
 });
 
-test("every topic has a quiz", () => {
-  const quizIds = new Set(QUIZ_BANKS.map((b) => b.quizId));
-  for (const item of QUIZ_ITEMS.filter((i) => i.kind === "topic")) assert.ok(quizIds.has(item.id), `${item.id} has no quiz`);
+test("algorithm quiz banks belong to algorithms (topics use exams instead)", () => {
+  const algorithms = new Set(QUIZ_ITEMS.filter((i) => i.kind === "algorithm").map((i) => i.id));
+  for (const b of QUIZ_BANKS) assert.ok(algorithms.has(b.quizId), `${b.quizId} is not an algorithm`);
 });
 
 test("listQuizzes caps questionsPerAttempt at the bank size", () => {
   const binarySearch = listQuizzes().find((q) => q.quizId === "classic-binary-search");
   assert.equal(binarySearch.questionCount, 15);
   assert.equal(binarySearch.questionsPerAttempt, 5);
-  assert.equal(binarySearch.durationMinutes, undefined);
-  const hashing = listQuizzes().find((q) => q.quizId === "hashing");
-  assert.equal(hashing.questionsPerAttempt, 1);
+  const bubbleSort = listQuizzes().find((q) => q.quizId === "bubble-sort");
+  assert.equal(bubbleSort.questionCount, 15);
+  assert.equal(bubbleSort.questionsPerAttempt, 5);
 });
 
-test("Linked List topic quiz is a 30-question, 30-minute assessment", () => {
-  const linkedList = listQuizzes().find((q) => q.quizId === "linked-list");
-  assert.equal(linkedList.questionCount, 30);
-  assert.equal(linkedList.questionsPerAttempt, 30);
-  assert.equal(linkedList.durationMinutes, 30);
+test("Linked List algorithm quizzes are available without changing Binary Search", () => {
+  for (const quizId of ["singly-linked-list", "reverse-linked-list", "merge-two-sorted-lists", "floyd-cycle-detection", "doubly-linked-list"]) {
+    const quiz = listQuizzes().find((item) => item.quizId === quizId);
+    assert.equal(quiz.questionCount, 15);
+    assert.equal(quiz.questionsPerAttempt, 5);
+  }
+  const binarySearch = listQuizzes().find((item) => item.quizId === "classic-binary-search");
+  assert.equal(binarySearch.questionCount, 15);
+  assert.equal(binarySearch.questionsPerAttempt, 5);
 });
 
 test("selectQuestions picks distinct questions and prefers unseen ones", () => {

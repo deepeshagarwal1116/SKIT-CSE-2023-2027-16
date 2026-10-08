@@ -8,4 +8,8 @@ server/dist/
 !.env.example
 
 *.log
+
+__pycache__/
+*.pyc
+.venv/
 npm-debug.log*
