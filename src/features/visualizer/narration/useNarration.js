@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { ENGLISH, LANGUAGES, getLanguage } from "../../translation/languages";
 import { getTranslationStatus, translateTexts } from "../../translation/api";
-import { loadVoices, pickVoice, speak, speechSupported, stopSpeaking } from "./speech";
+import { loadVoices, pickVoice, speak, speechRateForSpeed, speechSupported, stopSpeaking } from "./speech";
 
 const PREFS_KEY = "algoVisualizerNarration";
 
@@ -31,6 +32,7 @@ export const speechText = (step) => step?.speech ?? spokenText(step);
  * carry `authored[languageCode]` = { text, speech } for hand-written languages (Hinglish).
  */
 export function useNarration(visualizer) {
+  const { pathname } = useLocation();
   const [prefs, setPrefs] = useState(readPrefs);
   const [voices, setVoices] = useState([]);
   const [service, setService] = useState({ available: false, checked: false });
@@ -46,8 +48,20 @@ export function useNarration(visualizer) {
   useEffect(() => {
     loadVoices().then(setVoices);
     getTranslationStatus().then((s) => setService({ available: s.available, checked: true }));
-    return stopSpeaking;
   }, []);
+
+  useLayoutEffect(() => {
+    const stopWhenHidden = () => {
+      if (document.visibilityState === "hidden") stopSpeaking();
+    };
+    document.addEventListener("visibilitychange", stopWhenHidden);
+    window.addEventListener("pagehide", stopSpeaking);
+    return () => {
+      document.removeEventListener("visibilitychange", stopWhenHidden);
+      window.removeEventListener("pagehide", stopSpeaking);
+      stopSpeaking();
+    };
+  }, [pathname]);
 
   useEffect(() => {
     try {
@@ -89,7 +103,7 @@ export function useNarration(visualizer) {
     [language]
   );
 
-  const { history, isLoaded, currentStep, setHold, replaceHistory } = visualizer;
+  const { history, isLoaded, currentStep, speed, setHold, replaceHistory } = visualizer;
   const currentStepData = history[currentStep];
 
   // Re-translate what is on screen when the language changes.
@@ -104,6 +118,7 @@ export function useNarration(visualizer) {
   // Speak each step as it appears. useLayoutEffect sets the hold before autoplay can move on.
   const text = speechText(currentStepData);
   const canSpeak = enabled && supported && isLoaded && Boolean(text) && (voice || language === ENGLISH);
+  const playbackRate = speechRateForSpeed(speed);
   useLayoutEffect(() => {
     if (!canSpeak) {
       setHold(false);
@@ -111,13 +126,16 @@ export function useNarration(visualizer) {
     }
     let active = true;
     setHold(true);
-    speak(text, voice).then(() => {
+    speak(text, voice, {
+      rate: playbackRate,
+      englishNumbers: language === "hinglish",
+    }).then(() => {
       if (active) setHold(false);
     });
     return () => {
       active = false;
     };
-  }, [canSpeak, text, currentStep, voice, setHold]);
+  }, [canSpeak, text, currentStep, voice, playbackRate, language, setHold]);
 
   useEffect(() => {
     if (!enabled || !isLoaded) stopSpeaking();

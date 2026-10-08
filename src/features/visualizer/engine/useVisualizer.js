@@ -1,6 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-
-const MAX_SPEED = 1500;
+import { playbackSpeedMultiplier, NORMAL_STEP_DURATION } from "../speed";
 
 /**
  * Reusable hook for managing algorithm visualization states.
@@ -63,7 +62,7 @@ export function useVisualizer({ defaultSpeed = 1200 } = {}) {
     }
     const id = setTimeout(() => {
       setCurrentStep((curr) => Math.min(curr + 1, history.length - 1));
-    }, MAX_SPEED - speed);
+    }, NORMAL_STEP_DURATION / playbackSpeedMultiplier(speed));
     return () => clearTimeout(id);
   }, [isPlaying, hold, speed, history.length, currentStep]);
 

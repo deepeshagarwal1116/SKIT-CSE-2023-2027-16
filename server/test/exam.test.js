@@ -38,6 +38,12 @@ test("the Binary Search exam is complete: 30 questions, 30 minutes", () => {
   assert.equal(bs.durationMinutes, 30);
 });
 
+test("the Sorting exam is complete: 30 questions, 30 minutes", () => {
+  const sorting = EXAMS.find((e) => e.topicId === "sorting");
+  assert.equal(sorting.questions.length, 30);
+  assert.equal(sorting.durationMinutes, 30);
+});
+
 test("a paper contains every question once, each with every option once", () => {
   const paper = buildPaper(exam);
   assert.deepEqual(paper.map((p) => p.questionId).sort(), ["e1", "e2"]);

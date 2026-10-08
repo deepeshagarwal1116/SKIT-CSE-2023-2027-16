@@ -1,4 +1,5 @@
 // Thin wrapper over the browser's Web Speech API (speechSynthesis).
+import { playbackSpeedMultiplier } from "../speed.js";
 
 export const speechSupported = () => typeof window !== "undefined" && "speechSynthesis" in window;
 
@@ -27,22 +28,79 @@ export function pickVoice(voices, tag) {
 
 let current = null;
 
-/** Speak `text`; resolves when finished or interrupted. Any earlier speech is cancelled. */
-export function speak(text, voice, { rate = 1 } = {}) {
+export const speechRateForSpeed = (speed) => {
+  return playbackSpeedMultiplier(speed) * 0.9;
+};
+
+const SMALL_NUMBERS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
+const TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+const SCALES = ["", "thousand", "million", "billion", "trillion", "quadrillion"];
+
+function underThousand(value) {
+  const parts = [];
+  if (value >= 100) {
+    parts.push(SMALL_NUMBERS[Math.floor(value / 100)], "hundred");
+    value %= 100;
+  }
+  if (value >= 20) {
+    parts.push(TENS[Math.floor(value / 10)]);
+    value %= 10;
+  }
+  if (value > 0) parts.push(SMALL_NUMBERS[value]);
+  return parts;
+}
+
+function integerInEnglish(digits) {
+  const value = BigInt(digits);
+  if (value === 0n) return "zero";
+
+  const parts = [];
+  let remaining = value;
+  let scale = 0;
+  while (remaining > 0n && scale < SCALES.length) {
+    const group = Number(remaining % 1000n);
+    if (group) parts.unshift(...underThousand(group), ...(SCALES[scale] ? [SCALES[scale]] : []));
+    remaining /= 1000n;
+    scale++;
+  }
+  if (remaining > 0n) return [...digits].map((digit) => SMALL_NUMBERS[Number(digit)]).join(" ");
+  return parts.join(" ");
+}
+
+function numberInEnglish(value) {
+  const negative = value.startsWith("-");
+  const unsigned = negative ? value.slice(1) : value;
+  const [integer, fraction] = unsigned.replaceAll(",", "").split(".");
+  const words = [integerInEnglish(integer)];
+  if (fraction) words.push("point", ...[...fraction].map((digit) => SMALL_NUMBERS[Number(digit)]));
+  return `${negative ? "minus " : ""}${words.join(" ")}`;
+}
+
+/** Use English number words inside Hinglish speech without switching utterances or voices. */
+export function hinglishSpeechText(text) {
+  return text
+    .replace(/-?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?/g, numberInEnglish)
+    .replace(/[,،，]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/** Speak one continuous utterance; optionally spell Hinglish numbers in English. */
+export function speak(text, voice, { rate = 1, englishNumbers = false } = {}) {
   stopSpeaking();
   return new Promise((resolve) => {
-    const u = new SpeechSynthesisUtterance(text);
+    const utterance = new SpeechSynthesisUtterance(englishNumbers ? hinglishSpeechText(text) : text);
     if (voice) {
-      u.voice = voice;
-      u.lang = voice.lang;
+      utterance.voice = voice;
+      utterance.lang = voice.lang;
     }
-    u.rate = rate;
-    u.onend = u.onerror = () => {
-      if (current === u) current = null;
+    utterance.rate = rate;
+    utterance.onend = utterance.onerror = () => {
+      if (current === utterance) current = null;
       resolve();
     };
-    current = u;
-    window.speechSynthesis.speak(u);
+    current = utterance;
+    window.speechSynthesis.speak(utterance);
   });
 }
 

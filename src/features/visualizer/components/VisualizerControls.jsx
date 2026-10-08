@@ -1,5 +1,6 @@
 import React from "react";
 import { ArrowLeft, ArrowRight, Play, Pause, RotateCw } from "lucide-react";
+import { playbackSpeedMultiplier } from "../speed";
 
 /**
  * Reusable controls bar for visualizers.
@@ -61,8 +62,13 @@ export default function VisualizerControls({
           step={50}
           value={speed}
           onChange={(e) => setSpeed(parseInt(e.target.value, 10))}
+          aria-label="Playback speed"
+          aria-valuetext={`${playbackSpeedMultiplier(speed).toFixed(1)} times`}
           className="w-24 accent-cyan-400 cursor-pointer h-1.5 bg-gray-800 rounded-lg appearance-none"
         />
+        <span className="min-w-10 text-right text-xs tabular-nums text-gray-300" aria-hidden="true">
+          {playbackSpeedMultiplier(speed).toFixed(1)}×
+        </span>
       </div>
 
       {/* Reset Button */}
