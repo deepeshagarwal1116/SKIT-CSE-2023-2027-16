@@ -20,12 +20,12 @@ const TOP = 30;
  * Nodes keep their positions; only the arrows change, so a reversal is easy to follow.
  * Arrows to the right are drawn above the centre line and arrows to the left below it.
  */
-export default function LinkedListView({ values, next, stateOf = () => "default", pointers = [], edgeStateOf = () => "default" }) {
+export default function LinkedListView({ values, next, previous, stateOf = () => "default", pointers = [], edgeStateOf = () => "default" }) {
   const n = values.length;
   const x = (slot) => (slot + 1) * GAP + 20; // slot -1 is the left null box, n the right one
   const width = x(n) + GAP / 2 + 10;
   const cy = TOP + H / 2;
-  const usedSlots = new Set([...next, ...pointers.map((p) => p.index)]);
+  const usedSlots = new Set([...next, ...(previous ?? []), ...pointers.map((p) => p.index)]);
 
   const halfWidth = (slot) => (slot === -1 || slot === n ? 20 : W / 2);
   const arrow = (from, to, key, state) => {
@@ -61,6 +61,7 @@ export default function LinkedListView({ values, next, stateOf = () => "default"
 
       {nullBox(-1)}
       {nullBox(n)}
+      {previous?.map((to, i) => to >= 0 && arrow(i, to, `p-${i}`, edgeStateOf(i)))}
       {next.map((to, i) => arrow(i, to, `e-${i}`, edgeStateOf(i)))}
 
       {values.map((value, i) => {

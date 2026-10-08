@@ -44,6 +44,12 @@ test("the Sorting exam is complete: 30 questions, 30 minutes", () => {
   assert.equal(sorting.durationMinutes, 30);
 });
 
+test("the Linked List exam is complete: 30 questions, 30 minutes", () => {
+  const linkedList = EXAMS.find((e) => e.topicId === "linked-list");
+  assert.equal(linkedList.questions.length, 30);
+  assert.equal(linkedList.durationMinutes, 30);
+});
+
 test("a paper contains every question once, each with every option once", () => {
   const paper = buildPaper(exam);
   assert.deepEqual(paper.map((p) => p.questionId).sort(), ["e1", "e2"]);

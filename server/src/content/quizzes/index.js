@@ -5,5 +5,18 @@
 // To add a quiz: copy classic-binary-search.js to <algorithm-id>.js (~15 questions) and add it below.
 import classicBinarySearch from "./classic-binary-search.js";
 import bubbleSort from "./bubble-sort.js";
+import singlyLinkedList from "./singly-linked-list.js";
+import reverseLinkedList from "./reverse-linked-list.js";
+import mergeTwoSortedLists from "./merge-two-sorted-lists.js";
+import floydCycleDetection from "./floyd-cycle-detection.js";
+import doublyLinkedList from "./doubly-linked-list.js";
 
-export const QUIZ_BANKS = [classicBinarySearch, bubbleSort];
+export const QUIZ_BANKS = [
+	classicBinarySearch,
+	bubbleSort,
+	singlyLinkedList,
+	reverseLinkedList,
+	mergeTwoSortedLists,
+	floydCycleDetection,
+	doublyLinkedList,
+];

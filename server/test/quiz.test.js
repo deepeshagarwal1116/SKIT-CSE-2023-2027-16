@@ -49,6 +49,17 @@ test("listQuizzes caps questionsPerAttempt at the bank size", () => {
   assert.equal(bubbleSort.questionsPerAttempt, 5);
 });
 
+test("Linked List algorithm quizzes are available without changing Binary Search", () => {
+  for (const quizId of ["singly-linked-list", "reverse-linked-list", "merge-two-sorted-lists", "floyd-cycle-detection", "doubly-linked-list"]) {
+    const quiz = listQuizzes().find((item) => item.quizId === quizId);
+    assert.equal(quiz.questionCount, 15);
+    assert.equal(quiz.questionsPerAttempt, 5);
+  }
+  const binarySearch = listQuizzes().find((item) => item.quizId === "classic-binary-search");
+  assert.equal(binarySearch.questionCount, 15);
+  assert.equal(binarySearch.questionsPerAttempt, 5);
+});
+
 test("selectQuestions picks distinct questions and prefers unseen ones", () => {
   const seen = new Map([["q1", 3], ["q2", 1]]);
   const picked = selectQuestions(bank.questions, 2, seen).map((q) => q.id).sort();

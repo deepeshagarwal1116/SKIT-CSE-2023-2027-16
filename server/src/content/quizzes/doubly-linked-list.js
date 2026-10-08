@@ -1,0 +1,20 @@
+export default {
+  quizId: "doubly-linked-list", title: "Doubly Linked List", questionsPerAttempt: 5,
+  questions: [
+    { id: "lld-01", prompt: "What references does a doubly linked node typically store?", options: ["next and prev", "left and right children", "index only", "head and tail only"], answer: 0, explanation: "Doubly linked nodes store links to both neighboring nodes." },
+    { id: "lld-02", prompt: "What is the prev value of the head in a standard non-circular list?", options: ["null", "The tail", "The head itself", "One"], answer: 0, explanation: "There is no node before the head, so head.prev is null." },
+    { id: "lld-03", prompt: "What is the next value of the tail in a standard non-circular list?", options: ["null", "The head", "The previous node", "Zero"], answer: 0, explanation: "There is no node after the tail, so tail.next is null." },
+    { id: "lld-04", prompt: "What traversal capability does a doubly linked list add?", options: ["Backward traversal", "Constant-time search by value", "Automatic sorting", "Random access"], answer: 0, explanation: "The prev links allow movement from a node toward its predecessor." },
+    { id: "lld-05", prompt: "What is the extra space per node compared with a singly linked list?", options: ["One additional link", "One additional array", "A recursion stack", "No additional storage"], answer: 0, explanation: "A doubly linked node stores a prev link in addition to next." },
+    { id: "lld-06", prompt: "When inserting x between a and b, what should x.next point to?", options: ["b", "a", "null always", "The head"], answer: 0, explanation: "The new node's forward link points to its successor b." },
+    { id: "lld-07", prompt: "When inserting x between a and b, what should x.prev point to?", options: ["a", "b", "The tail", "null always"], answer: 0, explanation: "The new node's backward link points to its predecessor a." },
+    { id: "lld-08", prompt: "After inserting x between a and b, what should b.prev become?", options: ["x", "a", "b", "null"], answer: 0, explanation: "The successor's previous link must refer to the inserted node." },
+    { id: "lld-09", prompt: "What is the time to remove a known node when its links are available?", options: ["O(1)", "O(log n)", "O(n)", "O(n²)"], answer: 0, explanation: "Its neighboring nodes can be linked directly around it in constant time." },
+    { id: "lld-10", prompt: "What is the time to search for an arbitrary value?", options: ["O(1)", "O(log n)", "O(n)", "O(n²)"], answer: 2, explanation: "Searching still requires visiting nodes one by one." },
+    { id: "lld-11", prompt: "Which pointer update is essential when deleting a middle node x?", options: ["x.prev.next = x.next and x.next.prev = x.prev", "head.next = tail only", "Reverse the entire list", "Set every prev to null"], answer: 0, explanation: "Both neighboring links must bypass x to keep the list connected in each direction." },
+    { id: "lld-12", prompt: "What is the auxiliary space of iterative forward traversal?", options: ["O(1)", "O(log n)", "O(n)", "O(n²)"], answer: 0, explanation: "A constant number of pointer variables is sufficient." },
+    { id: "lld-13", prompt: "How can a doubly linked list be traversed backward from its tail?", options: ["Follow prev until null", "Follow next until null", "Use binary search", "Follow random indices"], answer: 0, explanation: "Each prev link takes the traversal to the preceding node." },
+    { id: "lld-14", prompt: "What is a common cost of doubly linked lists?", options: ["More memory per node and more link updates", "They cannot be traversed", "They require sorted values", "They use O(n²) search"], answer: 0, explanation: "The extra prev reference consumes memory and must be maintained on mutations." },
+    { id: "lld-15", prompt: "For an empty doubly linked list, what are head and tail?", options: ["Both null", "Both point to zero", "Head points to tail node", "Tail points to head node"], answer: 0, explanation: "An empty list has no first or last node." },
+  ],
+};
