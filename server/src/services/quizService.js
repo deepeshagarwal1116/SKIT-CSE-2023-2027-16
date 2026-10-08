@@ -11,6 +11,7 @@ export const listQuizzes = () =>
     title: bank.title,
     questionCount: bank.questions.length,
     questionsPerAttempt: Math.min(bank.questionsPerAttempt, bank.questions.length),
+    ...(bank.durationMinutes ? { durationMinutes: bank.durationMinutes } : {}),
   }));
 
 export function getBank(quizId) {

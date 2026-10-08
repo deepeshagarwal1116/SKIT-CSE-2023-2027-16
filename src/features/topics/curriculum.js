@@ -55,7 +55,13 @@ export const CURRICULUM = [
   {
     id: "linked-list", difficulty: "Medium", name: "Linked List", category: "Data Structures",
     description: "Nodes, pointers, cycle detection, and list manipulation.",
-    algorithms: [],
+    algorithms: [
+      algo("singly-linked-list", "Singly Linked List Operations", "Easy", "Traverse nodes by following next pointers."),
+      algo("reverse-linked-list", "Reverse a Linked List", "Easy", "Reverse every next pointer in one pass using three pointers."),
+      algo("merge-two-sorted-lists", "Merge Two Sorted Lists", "Easy", "Combine two sorted lists by repeatedly choosing the smaller head."),
+      algo("floyd-cycle-detection", "Cycle Detection (Floyd)", "Medium", "Detect a cycle with slow and fast pointers in constant space."),
+      algo("doubly-linked-list", "Doubly Linked List", "Medium", "Maintain next and previous links for forward and backward traversal."),
+    ],
   },
   {
     id: "recursion", difficulty: "Medium", name: "Recursion", category: "Techniques",

@@ -53,6 +53,7 @@ export function quizRouter(requireAuthMw) {
     res.json({
       quizId: bank.quizId,
       title: bank.title,
+      ...(bank.durationMinutes ? { durationMinutes: bank.durationMinutes } : {}),
       questions: questions.map(toPublicQuestion),
     });
   });

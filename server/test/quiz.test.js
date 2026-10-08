@@ -44,8 +44,16 @@ test("listQuizzes caps questionsPerAttempt at the bank size", () => {
   const binarySearch = listQuizzes().find((q) => q.quizId === "classic-binary-search");
   assert.equal(binarySearch.questionCount, 15);
   assert.equal(binarySearch.questionsPerAttempt, 5);
+  assert.equal(binarySearch.durationMinutes, undefined);
   const hashing = listQuizzes().find((q) => q.quizId === "hashing");
   assert.equal(hashing.questionsPerAttempt, 1);
+});
+
+test("Linked List topic quiz is a 30-question, 30-minute assessment", () => {
+  const linkedList = listQuizzes().find((q) => q.quizId === "linked-list");
+  assert.equal(linkedList.questionCount, 30);
+  assert.equal(linkedList.questionsPerAttempt, 30);
+  assert.equal(linkedList.durationMinutes, 30);
 });
 
 test("selectQuestions picks distinct questions and prefers unseen ones", () => {

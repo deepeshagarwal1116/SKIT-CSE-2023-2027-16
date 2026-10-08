@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { CODES, doublyListSteps, floydCycleSteps, mergeListSteps, singlyListSteps } from "./linkedListDemoSteps.js";
+import { CODES, doublyListSteps, floydCycleSteps, mergeListSteps, reverseListSteps, singlyListSteps } from "./linkedListDemoSteps.js";
 
 const valuesFrom = (values, next, head = 0) => {
   const result = [];
@@ -12,6 +12,13 @@ test("singly linked traversal visits every node and has narration", () => {
   const steps = singlyListSteps([3, 5, 8]);
   assert.deepEqual(steps.filter((step) => step.line === 3).map((step) => step.curr), [0, 1, 2]);
   assert.ok(steps.every((step) => step.narration && CODES["singly-linked-list"][step.line]));
+});
+
+test("reverse-list visualization ends with the original values in reverse order", () => {
+  const values = [1, 2, 3, 4];
+  const final = reverseListSteps(values).at(-1);
+  assert.deepEqual(valuesFrom(values, final.next, final.head), [4, 3, 2, 1]);
+  assert.equal(final.line, 8);
 });
 
 test("sorted-list merge links every node in sorted order", () => {

@@ -8,6 +8,16 @@ export const CODES = {
     4: "  curr = curr->next;",
     5: "}",
   },
+  "reverse-linked-list": {
+    1: "Node* prev = nullptr; Node* curr = head;",
+    2: "while (curr != nullptr) {",
+    3: "  Node* next = curr->next;",
+    4: "  curr->next = prev;",
+    5: "  prev = curr;",
+    6: "  curr = next;",
+    7: "}",
+    8: "return prev;",
+  },
   "merge-two-sorted-lists": {
     1: "Node dummy; Node* tail = &dummy;",
     2: "while (a != nullptr && b != nullptr) {",
@@ -51,6 +61,33 @@ export function singlyListSteps(values) {
     steps.push({ ...say(`Visit node ${values[i]}.`), line: 3, next: next.slice(), curr: i, visited: values.slice(0, i).map((_, j) => j) });
     steps.push({ ...say(i + 1 < values.length ? `Follow next to node ${values[i + 1]}.` : "The next pointer is null; traversal is complete."), line: i + 1 < values.length ? 4 : 5, next: next.slice(), curr: i + 1 < values.length ? i + 1 : values.length, visited: values.map((_, j) => j) });
   }
+  return steps;
+}
+
+export function reverseListSteps(values) {
+  const n = values.length;
+  const next = chain(n);
+  const steps = [];
+  let prev = -1;
+  let curr = 0;
+  let nextPtr;
+  const push = (line, message, extra = {}) => steps.push({
+    ...say(message), line, next: next.slice(), prev, curr, nextPtr, ...extra,
+  });
+
+  push(1, "Start with prev at null and curr at the head.");
+  while (curr !== n) {
+    nextPtr = next[curr];
+    push(3, `Save the next node after ${values[curr]} before changing its link.`);
+    next[curr] = prev;
+    push(4, `Reverse the link from node ${values[curr]} to its previous node.`);
+    prev = curr;
+    push(5, `Move prev to node ${values[prev]}.`);
+    curr = nextPtr;
+    push(6, curr === n ? "Move curr to null; every node has been processed." : `Move curr to node ${values[curr]}.`);
+  }
+  nextPtr = undefined;
+  push(8, "Return prev as the new head of the reversed list.", { head: prev });
   return steps;
 }
 
