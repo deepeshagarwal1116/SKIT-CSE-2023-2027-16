@@ -74,9 +74,11 @@ export async function askTutor(config, input, { fetchImpl = fetch, wait = (ms) =
     { model: config.geminiModel, fast: true },
   ];
 
+  const rejected = new Set();
   let res = null;
   for (let i = 0; i < attempts.length; i++) {
     const { model, fast } = attempts[i];
+    if (rejected.has(model)) continue; // this model name was refused outright: do not ask again
     try {
       res = await fetchImpl(`${ENDPOINT}/${encodeURIComponent(model)}:generateContent`, {
         method: "POST",
@@ -91,7 +93,9 @@ export async function askTutor(config, input, { fetchImpl = fetch, wait = (ms) =
       attempts.splice(i + 1, 0, { model, fast: false });
       continue;
     }
-    if (res && res.status !== 429 && res.status < 500) break;
+    if (res && (res.status === 404 || res.status === 400)) rejected.add(model);
+    // Busy (429), Google trouble (5xx) or a model name Google does not accept (404, 400): try the next model.
+    if (res && ![429, 404, 400].includes(res.status) && res.status < 500) break;
     if (i < attempts.length - 1) await wait(600);
   }
 
