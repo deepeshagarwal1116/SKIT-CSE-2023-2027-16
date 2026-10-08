@@ -6,6 +6,7 @@ import { getVisualizer } from "../visualizer/registry";
 import QuizPanel from "../quiz/QuizPanel";
 import PracticeQuestions from "../practice/PracticeQuestions";
 import { useTopicPractice } from "../practice/useTopicPractice";
+import ChatWidget from "../chat/ChatWidget";
 import StarButton from "../progress/StarButton";
 import { useBookmarks } from "../progress/useBookmarks";
 import { DIFFICULTY_COLORS } from "../progress/mastery";
@@ -93,6 +94,8 @@ export default function AlgorithmPage() {
         {tab === "quiz" && <QuizPanel quizId={algorithm.id} name={algorithm.name} />}
         {tab === "questions" && <PracticeQuestions practice={practice} name={algorithm.name} algorithmId={algorithm.id} />}
       </section>
+
+      <ChatWidget algorithmTitle={algorithm.name} topicTitle={topic.name} />
     </div>
   );
 }

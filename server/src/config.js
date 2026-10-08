@@ -30,6 +30,13 @@ export function loadConfig(env = process.env) {
     authRateLimitMax: Number(env.AUTH_RATE_LIMIT_MAX) || 20,
     // Local IndicTrans2 service (see /translator). Optional: without it, narration stays in English.
     translatorUrl: (env.TRANSLATOR_URL || "http://127.0.0.1:8001").replace(/\/$/, ""),
+    // AI tutor (Google Gemini free tier). Optional: without a key the chat button says it is not set up.
+    geminiApiKey: env.GEMINI_API_KEY || "",
+    // "-latest" always points at the current free Flash model (named models get retired).
+    geminiModel: env.GEMINI_MODEL || "gemini-flash-latest",
+    // Tried when the main model is overloaded.
+    geminiFallbackModel: env.GEMINI_FALLBACK_MODEL || "gemini-3.5-flash-lite",
+    chatRateLimitPerMinute: Number(env.CHAT_RATE_LIMIT_PER_MINUTE) || 12,
     smtp: env.SMTP_HOST
       ? {
           host: env.SMTP_HOST,
