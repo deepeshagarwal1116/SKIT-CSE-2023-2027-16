@@ -109,6 +109,7 @@ Checks: `npm run lint`, `npm test` (frontend), `npm --prefix server test` (API),
 | Progress / analytics | Mastery and history: `server/src/routes/analytics.js` (quiz + exam attempts). Streak and calendar: `GET /api/practice/stats` (solved questions only). Rules (mastery, badges): `src/features/progress/mastery.js`. UI: `src/features/progress/components/`. |
 | Practice questions (LeetCode / GfG) | `server/src/content/practice/<topic-id>.js`: define each question once in `problems`, then list its id under `important` and/or an algorithm's section. A question can appear in several places; ticking it as solved ticks it everywhere. |
 | Narration for a visualizer | Write each step's sentences in a `SAY` table (English + Hinglish `text`/`speech`, see `classic-binary-search/binarySearchSteps.js`), call `useNarration(visualizer)`, `await narration.prepare(steps)` before `load`, and pass `NarrationControls` to `VisualizerLayout`. Other Indian languages are machine-translated from the English. |
+| The AI tutor chat | Server: `server/src/routes/chat.js` and `services/chatService.js` (prompt rules live in `INSTRUCTIONS`). Needs a free Gemini key in `server/.env` (`GEMINI_API_KEY`, from aistudio.google.com/apikey). UI: `src/features/chat/ChatWidget.jsx`; the visualizer step it sees is published by `VisualizerLayout`. |
 | A new API area | Model in `server/src/models/`, router in `server/src/routes/`, mount it in `server/src/app.js`, client in `src/features/<feature>/api.js`. |
 
 ## Weekly Progress Reports

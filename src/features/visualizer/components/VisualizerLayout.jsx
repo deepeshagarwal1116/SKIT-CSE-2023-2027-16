@@ -1,7 +1,8 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Activity } from "lucide-react";
 import CodeViewer from "./CodeViewer";
 import VisualizerControls from "./VisualizerControls";
+import { publishScreenContext } from "../../chat/screenContext";
 
 /**
  * Reusable blueprint layout for all algorithms.
@@ -38,6 +39,19 @@ export default function VisualizerLayout({
     setSpeed,
     togglePlay
   } = visualizerState;
+
+  // Tell the AI tutor which step the student is looking at.
+  const codeLine = codeContent?.[activeLine];
+  useEffect(() => {
+    if (!isLoaded) return undefined;
+    return publishScreenContext({
+      currentStep,
+      totalSteps: history.length,
+      explanation: message,
+      detail: typeof explanationDetail === "string" ? explanationDetail : undefined,
+      codeLine: typeof codeLine === "string" ? codeLine.trim() : undefined,
+    });
+  }, [isLoaded, currentStep, history.length, message, explanationDetail, codeLine]);
 
   return (
     <div className="px-4 py-8 max-w-7xl mx-auto relative z-10">
