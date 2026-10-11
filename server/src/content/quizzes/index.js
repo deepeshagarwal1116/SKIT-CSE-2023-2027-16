@@ -10,13 +10,14 @@ import reverseLinkedList from "./reverse-linked-list.js";
 import mergeTwoSortedLists from "./merge-two-sorted-lists.js";
 import floydCycleDetection from "./floyd-cycle-detection.js";
 import doublyLinkedList from "./doubly-linked-list.js";
-
+import gcdEuclid from "./gcd-euclid.js";
 export const QUIZ_BANKS = [
-	classicBinarySearch,
-	bubbleSort,
-	singlyLinkedList,
-	reverseLinkedList,
-	mergeTwoSortedLists,
-	floydCycleDetection,
-	doublyLinkedList,
+  classicBinarySearch,
+  bubbleSort,
+  singlyLinkedList,
+  reverseLinkedList,
+  mergeTwoSortedLists,
+  floydCycleDetection,
+  doublyLinkedList,
+  gcdEuclid,
 ];
