@@ -11,6 +11,8 @@ import mergeTwoSortedLists from "./merge-two-sorted-lists.js";
 import floydCycleDetection from "./floyd-cycle-detection.js";
 import doublyLinkedList from "./doubly-linked-list.js";
 import gcdEuclid from "./gcd-euclid.js";
+import sieveOfEratosthenes from "./sieve-of-eratosthenes.js";
+import fastExponentiation from "./fast-exponentiation.js";
 export const QUIZ_BANKS = [
   classicBinarySearch,
   bubbleSort,
@@ -20,4 +22,6 @@ export const QUIZ_BANKS = [
   floydCycleDetection,
   doublyLinkedList,
   gcdEuclid,
+  sieveOfEratosthenes,
+  fastExponentiation,
 ];
