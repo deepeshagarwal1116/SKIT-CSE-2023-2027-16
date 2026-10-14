@@ -13,6 +13,9 @@ import doublyLinkedList from "./doubly-linked-list.js";
 import gcdEuclid from "./gcd-euclid.js";
 import sieveOfEratosthenes from "./sieve-of-eratosthenes.js";
 import fastExponentiation from "./fast-exponentiation.js";
+import modularArithmetic from "./modular-arithmetic.js";
+import trie from "./trie.js";
+import lruCache from "./lru-cache.js";
 export const QUIZ_BANKS = [
   classicBinarySearch,
   bubbleSort,
@@ -24,4 +27,7 @@ export const QUIZ_BANKS = [
   gcdEuclid,
   sieveOfEratosthenes,
   fastExponentiation,
+  modularArithmetic,
+  trie,
+  lruCache,
 ];
