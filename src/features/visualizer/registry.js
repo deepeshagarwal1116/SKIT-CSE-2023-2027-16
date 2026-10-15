@@ -15,6 +15,7 @@ const VISUALIZERS = {
  "fast-exponentiation": lazy(() => import("./algorithms/fast-exponentiation/FastExponentiationVisualizer")), // GridTable
   "modular-arithmetic": lazy(() => import("./algorithms/modular-arithmetic/ModularArithmeticVisualizer")), // GridTable
   "bubble-sort": lazy(() => import("./algorithms/bubble-sort/BubbleSortVisualizer")), // Bars
+  "selection-sort": lazy(() => import("./algorithms/selection-sort/SelectionSortVisualizer")), // Bars
   "reverse-linked-list": lazy(() => import("./algorithms/reverse-linked-list/ReverseListVisualizer")), // LinkedListView
   "singly-linked-list": lazy(() => import("./algorithms/linked-list-demo/SinglyListVisualizer")), // LinkedListView
   "merge-two-sorted-lists": lazy(() => import("./algorithms/linked-list-demo/MergeListsVisualizer")), // LinkedListView

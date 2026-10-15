@@ -12,10 +12,14 @@ export default {
     "lc-75": { title: "Sort Colors", platform: "LeetCode", url: "https://leetcode.com/problems/sort-colors/", difficulty: "Medium" },
     "gfg-bubble-sort": { title: "Bubble Sort", platform: "GeeksforGeeks", url: "https://www.geeksforgeeks.org/problems/bubble-sort/1", difficulty: "Easy" },
     "gfg-count-inversions": { title: "Count Inversions", platform: "GeeksforGeeks", url: "https://www.geeksforgeeks.org/problems/inversion-of-array-1587115620/1", difficulty: "Hard" },
+    "lc-215": { title: "Kth Largest Element in an Array", platform: "LeetCode", url: "https://leetcode.com/problems/kth-largest-element-in-an-array/", difficulty: "Medium" },
+    "gfg-selection-sort": { title: "Selection Sort", platform: "GeeksforGeeks", url: "https://www.geeksforgeeks.org/problems/selection-sort/1", difficulty: "Easy" },
+    "gfg-kth-smallest": { title: "Kth Smallest Element", platform: "GeeksforGeeks", url: "https://www.geeksforgeeks.org/problems/kth-smallest-element5635/1", difficulty: "Medium" },
   },
   important: ["lc-912", "lc-75"],
   sections: [
     { algorithmId: "bubble-sort", problems: ["gfg-bubble-sort", "lc-912", "gfg-count-inversions"] },
+    { algorithmId: "selection-sort", problems: ["gfg-selection-sort", "lc-912", "lc-215", "gfg-kth-smallest"] },
     { title: "More practice", problems: ["lc-75"] },
   ],
 };

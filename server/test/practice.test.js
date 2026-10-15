@@ -45,6 +45,18 @@ test("Bubble Sort practice uses LeetCode and GeeksforGeeks in difficulty order",
   assert.ok(problems.every((problem) => /^https:\/\//.test(problem.url)));
 });
 
+test("Selection Sort practice includes sorting and order-statistic challenges", () => {
+  const sorting = PRACTICE_TOPICS.find((topic) => topic.topicId === "sorting");
+  const selectionSort = sorting.sections.find((section) => section.algorithmId === "selection-sort");
+  const problems = selectionSort.problems.map((id) => sorting.problems[id]);
+
+  assert.deepEqual(problems.map((problem) => problem.difficulty), ["Easy", "Medium", "Medium", "Medium"]);
+  assert.ok(problems.some((problem) => problem.platform === "LeetCode"));
+  assert.ok(problems.some((problem) => problem.platform === "GeeksforGeeks"));
+  assert.ok(problems.some((problem) => problem.title === "Selection Sort"));
+  assert.ok(problems.some((problem) => problem.title.includes("Kth")));
+});
+
 test("topicPractice marks a solved question everywhere it appears", () => {
   const bs = topicPractice("binary-search", new Set(["lc-704"]));
   assert.equal(bs.important.find((p) => p.id === "lc-704").solved, true);
