@@ -2,6 +2,8 @@ import React, { useState } from "react";
 import VisualizerLayout from "../../components/VisualizerLayout";
 import { useVisualizer } from "../../engine/useVisualizer";
 import LinkedListView from "../../kits/LinkedListView";
+import { spokenText, useNarration } from "../../narration/useNarration";
+import NarrationControls from "../../narration/NarrationControls";
 import { CODES, doublyListSteps, floydCycleSteps, mergeListSteps, reverseListSteps, singlyListSteps } from "./linkedListDemoSteps";
 
 const parseNumbers = (text, minCount = 2) => {
@@ -28,6 +30,7 @@ const TITLES = {
 
 export default function LinkedListTopicVisualizer({ algorithmId }) {
   const visualizer = useVisualizer({ defaultSpeed: 900 });
+  const narration = useNarration(visualizer);
   const [input, setInput] = useState("1, 2, 3, 4, 5");
   const [secondInput, setSecondInput] = useState("2, 4, 6");
   const [hasCycle, setHasCycle] = useState("true");
@@ -37,7 +40,7 @@ export default function LinkedListTopicVisualizer({ algorithmId }) {
   const [runKey, setRunKey] = useState(0);
   const [title, description] = TITLES[algorithmId];
 
-  const run = () => {
+  const run = async () => {
     setError("");
     try {
       const first = parseNumbers(input, algorithmId === "floyd-cycle-detection" || algorithmId === "reverse-linked-list" ? 1 : 2);
@@ -59,7 +62,7 @@ export default function LinkedListTopicVisualizer({ algorithmId }) {
         setValues(first);
         setModeData(null);
       }
-      visualizer.load(steps);
+      visualizer.load(await narration.prepare(steps));
       setRunKey((key) => key + 1);
     } catch (e) {
       setError(e.message);
@@ -106,7 +109,9 @@ export default function LinkedListTopicVisualizer({ algorithmId }) {
       }
       codeContent={CODES[algorithmId]}
       activeLine={step.line}
-      message={step.narration ?? step.message}
+      message={spokenText(step)}
+      explanationActions={<NarrationControls narration={narration} />}
+      explanationNotice={narration.notice}
       visualizerState={visualizer}
       placeholderText="Enter list values, then press Run."
       statsSection={

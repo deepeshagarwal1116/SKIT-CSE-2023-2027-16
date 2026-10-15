@@ -15,6 +15,7 @@ const VISUALIZERS = {
   "floyd-cycle-detection": lazy(() => import("./algorithms/linked-list-demo/FloydCycleVisualizer")), // LinkedListView
   "doubly-linked-list": lazy(() => import("./algorithms/linked-list-demo/DoublyListVisualizer")), // LinkedListView
   "tree-traversals": lazy(() => import("./algorithms/tree-traversals/TraversalVisualizer")), // TreeView
+  "factorial-fibonacci": lazy(() => import("./algorithms/factorial-fibonacci/RecursionVisualizer")), // TreeView
   bfs: lazy(() => import("./algorithms/bfs/BfsVisualizer")), // GraphView
   "fibonacci-dp": lazy(() => import("./algorithms/fibonacci-dp/FibonacciVisualizer")), // GridTable
 };

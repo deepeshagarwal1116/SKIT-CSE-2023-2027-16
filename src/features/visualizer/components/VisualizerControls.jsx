@@ -31,7 +31,10 @@ export default function VisualizerControls({
           <ArrowLeft size={16} />
         </button>
         <button
+          type="button"
           onClick={togglePlay}
+          aria-label={isPlaying ? "Pause visualization" : "Play visualization"}
+          aria-pressed={isPlaying}
           className="p-2.5 rounded-xl bg-gray-950 hover:bg-cyan-600 transition text-white hover:text-white cursor-pointer"
           title="Play / Pause (Spacebar)"
         >

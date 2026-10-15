@@ -1,0 +1,22 @@
+export default {
+  quizId: "factorial-fibonacci",
+  title: "Factorial & Fibonacci Recursion",
+  questionsPerAttempt: 5,
+  questions: [
+    { id: "ff-01", prompt: "What is the base case for factorial recursion?", options: ["factorial(0) = 1", "factorial(0) = 0", "factorial(1) = 0", "factorial(n) = n"], answer: 0, explanation: "By definition, 0! is 1; this also makes factorial recursion terminate." },
+    { id: "ff-02", prompt: "What is the recursive definition of factorial for n > 1?", options: ["n + factorial(n - 1)", "n × factorial(n - 1)", "factorial(n) + 1", "n × factorial(n - 2)"], answer: 1, explanation: "Each call multiplies n by the factorial of the preceding integer." },
+    { id: "ff-03", prompt: "What does the recursive call factorial(4) return?", options: ["4", "10", "24", "120"], answer: 2, explanation: "4! = 4 × 3 × 2 × 1 = 24." },
+    { id: "ff-04", prompt: "What is the time complexity of the usual recursive factorial algorithm?", options: ["O(1)", "O(log n)", "O(n)", "O(n²)"], answer: 2, explanation: "It makes one call for each integer down to the base case." },
+    { id: "ff-05", prompt: "What is the maximum recursion-stack space used by factorial(n)?", options: ["O(1)", "O(log n)", "O(n)", "O(n²)"], answer: 2, explanation: "The calls remain on the stack until the base case is reached, giving linear depth." },
+    { id: "ff-06", prompt: "Which is a valid pair of Fibonacci base cases?", options: ["fib(0) = 0 and fib(1) = 1", "fib(0) = 1 and fib(1) = 1", "fib(0) = 0 and fib(1) = 0", "fib(0) = -1 and fib(1) = 1"], answer: 0, explanation: "The standard sequence starts with 0 and 1." },
+    { id: "ff-07", prompt: "For n > 1, how is Fibonacci(n) calculated recursively?", options: ["fib(n - 1) - fib(n - 2)", "fib(n - 1) + fib(n - 2)", "n × fib(n - 1)", "fib(n / 2) + 1"], answer: 1, explanation: "Each Fibonacci number is the sum of the two preceding numbers." },
+    { id: "ff-08", prompt: "What is fib(5) with the standard base cases?", options: ["3", "5", "8", "13"], answer: 1, explanation: "The sequence is 0, 1, 1, 2, 3, 5." },
+    { id: "ff-09", prompt: "What is the time complexity of the direct recursive Fibonacci algorithm?", options: ["O(1)", "O(log n)", "O(n)", "O(2ⁿ)"], answer: 3, explanation: "The call tree branches repeatedly and has exponential size." },
+    { id: "ff-10", prompt: "Why does direct recursive Fibonacci repeat work?", options: ["It sorts the inputs", "Different calls recompute the same Fibonacci values", "It has no base case", "It stores every result in a table"], answer: 1, explanation: "For example, fib(n - 2) is reached through multiple branches." },
+    { id: "ff-11", prompt: "What happens when a recursive function reaches its base case?", options: ["It calls itself forever", "It returns without another recursive call", "It deletes the call stack", "It restarts from the original input"], answer: 1, explanation: "The base case stops further recursive calls and starts the return phase." },
+    { id: "ff-12", prompt: "In which order do recursive calls normally finish?", options: ["First called, first returned", "Last called, first returned", "All calls return simultaneously", "The order is random"], answer: 1, explanation: "Calls unwind in last-in, first-out order on the call stack." },
+    { id: "ff-13", prompt: "How many function calls does factorial(5) make when n <= 1 is the base case?", options: ["3", "4", "5", "8"], answer: 2, explanation: "The calls are factorial(5), factorial(4), factorial(3), factorial(2), and factorial(1)." },
+    { id: "ff-14", prompt: "What is the value of factorial(1) when the base case is n <= 1 returning 1?", options: ["0", "1", "Undefined", "The function never returns"], answer: 1, explanation: "The base case returns 1 for both 0 and 1." },
+    { id: "ff-15", prompt: "Which technique avoids recomputing Fibonacci subproblems while retaining a recursive formulation?", options: ["Memoization", "Linear search", "Bubble sort", "Pointer arithmetic"], answer: 0, explanation: "Memoization stores solved subproblem results and reuses them." },
+  ],
+};

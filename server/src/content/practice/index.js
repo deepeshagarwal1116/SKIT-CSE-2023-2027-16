@@ -9,5 +9,6 @@ import hashing from "./hashing.js";
 import stack from "./stack.js";
 import graphs from "./graphs.js";
 import dynamicProgramming from "./dynamic-programming.js";
+import recursion from "./recursion.js";
 
-export const PRACTICE_TOPICS = [binarySearch, sorting, linkedList, trees, hashing, stack, graphs, dynamicProgramming];
+export const PRACTICE_TOPICS = [binarySearch, sorting, linkedList, trees, hashing, stack, graphs, dynamicProgramming, recursion];

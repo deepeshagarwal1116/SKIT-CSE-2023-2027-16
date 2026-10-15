@@ -10,6 +10,7 @@ import reverseLinkedList from "./reverse-linked-list.js";
 import mergeTwoSortedLists from "./merge-two-sorted-lists.js";
 import floydCycleDetection from "./floyd-cycle-detection.js";
 import doublyLinkedList from "./doubly-linked-list.js";
+import factorialFibonacci from "./factorial-fibonacci.js";
 
 export const QUIZ_BANKS = [
 	classicBinarySearch,
@@ -19,4 +20,5 @@ export const QUIZ_BANKS = [
 	mergeTwoSortedLists,
 	floydCycleDetection,
 	doublyLinkedList,
+	factorialFibonacci,
 ];

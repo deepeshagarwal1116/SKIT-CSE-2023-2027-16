@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { playbackSpeedMultiplier, NORMAL_STEP_DURATION } from "../speed";
 
 /**
@@ -15,6 +15,13 @@ export function useVisualizer({ defaultSpeed = 1200 } = {}) {
   const [speed, setSpeed] = useState(defaultSpeed);
   const [isLoaded, setIsLoaded] = useState(false);
   const [hold, setHold] = useState(false);
+  const playbackTimer = useRef(null);
+
+  const stopPlayback = useCallback(() => {
+    clearTimeout(playbackTimer.current);
+    playbackTimer.current = null;
+    setIsPlaying(false);
+  }, []);
 
   const stepForward = useCallback(() => {
     setCurrentStep((curr) => {
@@ -33,10 +40,13 @@ export function useVisualizer({ defaultSpeed = 1200 } = {}) {
   }, []);
 
   const reset = useCallback(() => {
+    clearTimeout(playbackTimer.current);
+    playbackTimer.current = null;
     setIsLoaded(false);
     setHistory([]);
     setCurrentStep(-1);
     setIsPlaying(false);
+    setHold(false);
   }, []);
 
   /** Swap the steps (e.g. after translating them) without moving the current position. */
@@ -46,10 +56,13 @@ export function useVisualizer({ defaultSpeed = 1200 } = {}) {
 
   const load = useCallback((newHistory) => {
     if (!newHistory || newHistory.length === 0) return;
+    clearTimeout(playbackTimer.current);
+    playbackTimer.current = null;
     setHistory(newHistory);
     setCurrentStep(0);
     setIsLoaded(true);
     setIsPlaying(false);
+    setHold(false);
   }, []);
 
   // Autoplay: advance one step at a time. While `hold` is set (for example while the
@@ -60,10 +73,14 @@ export function useVisualizer({ defaultSpeed = 1200 } = {}) {
       setIsPlaying(false);
       return;
     }
-    const id = setTimeout(() => {
+    playbackTimer.current = setTimeout(() => {
+      playbackTimer.current = null;
       setCurrentStep((curr) => Math.min(curr + 1, history.length - 1));
     }, NORMAL_STEP_DURATION / playbackSpeedMultiplier(speed));
-    return () => clearTimeout(id);
+    return () => {
+      clearTimeout(playbackTimer.current);
+      playbackTimer.current = null;
+    };
   }, [isPlaying, hold, speed, history.length, currentStep]);
 
   // Keyboard shortcut listeners (Space = play/pause, ArrowRight = next, ArrowLeft = back)
@@ -96,6 +113,7 @@ export function useVisualizer({ defaultSpeed = 1200 } = {}) {
     stepForward,
     stepBackward,
     togglePlay,
+    stopPlayback,
     reset,
     load,
     replaceHistory,
