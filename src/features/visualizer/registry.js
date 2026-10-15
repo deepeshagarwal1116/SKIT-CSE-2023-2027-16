@@ -17,6 +17,7 @@ const VISUALIZERS = {
   "bubble-sort": lazy(() => import("./algorithms/bubble-sort/BubbleSortVisualizer")), // Bars
   "selection-sort": lazy(() => import("./algorithms/selection-sort/SelectionSortVisualizer")), // Bars
   "insertion-sort": lazy(() => import("./algorithms/insertion-sort/InsertionSortVisualizer")), // Bars
+  "merge-sort": lazy(() => import("./algorithms/merge-sort/MergeSortVisualizer")), // Bars
   "reverse-linked-list": lazy(() => import("./algorithms/reverse-linked-list/ReverseListVisualizer")), // LinkedListView
   "singly-linked-list": lazy(() => import("./algorithms/linked-list-demo/SinglyListVisualizer")), // LinkedListView
   "merge-two-sorted-lists": lazy(() => import("./algorithms/linked-list-demo/MergeListsVisualizer")), // LinkedListView

@@ -67,6 +67,18 @@ test("Insertion Sort practice links to array and linked-list versions", () => {
   assert.ok(problems.every((problem) => /^https:\/\//.test(problem.url)));
 });
 
+test("Merge Sort practice includes a direct exercise and a merge-based challenge", () => {
+  const sorting = PRACTICE_TOPICS.find((topic) => topic.topicId === "sorting");
+  const mergeSort = sorting.sections.find((section) => section.algorithmId === "merge-sort");
+  const problems = mergeSort.problems.map((id) => sorting.problems[id]);
+
+  assert.deepEqual(problems.map((problem) => problem.difficulty), ["Easy", "Medium", "Hard"]);
+  assert.ok(problems.some((problem) => problem.title === "Merge Sort"));
+  assert.ok(problems.some((problem) => problem.title === "Sort an Array"));
+  assert.ok(problems.some((problem) => problem.title === "Count Inversions"));
+  assert.ok(problems.every((problem) => ["LeetCode", "GeeksforGeeks"].includes(problem.platform)));
+});
+
 test("topicPractice marks a solved question everywhere it appears", () => {
   const bs = topicPractice("binary-search", new Set(["lc-704"]));
   assert.equal(bs.important.find((p) => p.id === "lc-704").solved, true);

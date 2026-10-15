@@ -7,6 +7,7 @@ import classicBinarySearch from "./classic-binary-search.js";
 import bubbleSort from "./bubble-sort.js";
 import selectionSort from "./selection-sort.js";
 import insertionSort from "./insertion-sort.js";
+import mergeSort from "./merge-sort.js";
 import singlyLinkedList from "./singly-linked-list.js";
 import reverseLinkedList from "./reverse-linked-list.js";
 import mergeTwoSortedLists from "./merge-two-sorted-lists.js";
@@ -25,6 +26,7 @@ export const QUIZ_BANKS = [
   bubbleSort,
   selectionSort,
   insertionSort,
+  mergeSort,
   singlyLinkedList,
   reverseLinkedList,
   mergeTwoSortedLists,

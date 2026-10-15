@@ -17,12 +17,14 @@ export default {
     "gfg-kth-smallest": { title: "Kth Smallest Element", platform: "GeeksforGeeks", url: "https://www.geeksforgeeks.org/problems/kth-smallest-element5635/1", difficulty: "Medium" },
     "gfg-insertion-sort": { title: "Insertion Sort", platform: "GeeksforGeeks", url: "https://www.geeksforgeeks.org/problems/insertion-sort/1", difficulty: "Easy" },
     "lc-147": { title: "Insertion Sort List", platform: "LeetCode", url: "https://leetcode.com/problems/insertion-sort-list/", difficulty: "Medium" },
+    "gfg-merge-sort": { title: "Merge Sort", platform: "GeeksforGeeks", url: "https://www.geeksforgeeks.org/problems/merge-sort/1", difficulty: "Easy" },
   },
   important: ["lc-912", "lc-75"],
   sections: [
     { algorithmId: "bubble-sort", problems: ["gfg-bubble-sort", "lc-912", "gfg-count-inversions"] },
     { algorithmId: "selection-sort", problems: ["gfg-selection-sort", "lc-912", "lc-215", "gfg-kth-smallest"] },
     { algorithmId: "insertion-sort", problems: ["gfg-insertion-sort", "lc-147"] },
+    { algorithmId: "merge-sort", problems: ["gfg-merge-sort", "lc-912", "gfg-count-inversions"] },
     { title: "More practice", problems: ["lc-75"] },
   ],
 };
