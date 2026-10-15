@@ -13,6 +13,7 @@ import { examRouter } from "./routes/exams.js";
 import { practiceRouter } from "./routes/practice.js";
 import { analyticsRouter } from "./routes/analytics.js";
 import { translateRouter } from "./routes/translate.js";
+import { chatRouter } from "./routes/chat.js";
 import { requireAuth } from "./middleware/auth.js";
 import { errorHandler, notFound } from "./middleware/errors.js";
 
@@ -72,6 +73,8 @@ export function createApp(config, { mailer }) {
   app.use("/api/analytics", analyticsRouter(auth));
   // English -> Indian language translation for narration, via the local /translator service
   app.use("/api/translate", translateRouter(config, auth));
+  // AI tutor chat (Google Gemini free tier)
+  app.use("/api/chat", chatRouter(config, auth));
   // Generic submission log with streak and heatmap stats; practice ticks are stored here too
   app.use("/api/submissions", submissionRouter(auth));
 

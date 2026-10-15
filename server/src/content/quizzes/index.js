@@ -5,20 +5,43 @@
 // To add a quiz: copy classic-binary-search.js to <algorithm-id>.js (~15 questions) and add it below.
 import classicBinarySearch from "./classic-binary-search.js";
 import bubbleSort from "./bubble-sort.js";
+import selectionSort from "./selection-sort.js";
+import insertionSort from "./insertion-sort.js";
+import mergeSort from "./merge-sort.js";
+import quickSort from "./quick-sort.js";
 import singlyLinkedList from "./singly-linked-list.js";
 import reverseLinkedList from "./reverse-linked-list.js";
 import mergeTwoSortedLists from "./merge-two-sorted-lists.js";
 import floydCycleDetection from "./floyd-cycle-detection.js";
 import doublyLinkedList from "./doubly-linked-list.js";
 import factorialFibonacci from "./factorial-fibonacci.js";
-
+import gcdEuclid from "./gcd-euclid.js";
+import sieveOfEratosthenes from "./sieve-of-eratosthenes.js";
+import fastExponentiation from "./fast-exponentiation.js";
+import modularArithmetic from "./modular-arithmetic.js";
+import trie from "./trie.js";
+import lruCache from "./lru-cache.js";
+import treeTraversals from "./tree-traversals.js";
+import levelOrderTraversal from "./level-order-traversal.js";
 export const QUIZ_BANKS = [
-	classicBinarySearch,
-	bubbleSort,
-	singlyLinkedList,
-	reverseLinkedList,
-	mergeTwoSortedLists,
-	floydCycleDetection,
-	doublyLinkedList,
-	factorialFibonacci,
+  classicBinarySearch,
+  bubbleSort,
+  selectionSort,
+  insertionSort,
+  mergeSort,
+  quickSort,
+  singlyLinkedList,
+  reverseLinkedList,
+  mergeTwoSortedLists,
+  floydCycleDetection,
+  doublyLinkedList,
+  gcdEuclid,
+  sieveOfEratosthenes,
+  fastExponentiation,
+  modularArithmetic,
+  trie,
+  lruCache,
+  treeTraversals,
+  levelOrderTraversal,
+  factorialFibonacci,
 ];
