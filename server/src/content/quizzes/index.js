@@ -16,6 +16,8 @@ import fastExponentiation from "./fast-exponentiation.js";
 import modularArithmetic from "./modular-arithmetic.js";
 import trie from "./trie.js";
 import lruCache from "./lru-cache.js";
+import treeTraversals from "./tree-traversals.js";
+import levelOrderTraversal from "./level-order-traversal.js";
 export const QUIZ_BANKS = [
   classicBinarySearch,
   bubbleSort,
@@ -30,4 +32,6 @@ export const QUIZ_BANKS = [
   modularArithmetic,
   trie,
   lruCache,
+  treeTraversals,
+  levelOrderTraversal,
 ];

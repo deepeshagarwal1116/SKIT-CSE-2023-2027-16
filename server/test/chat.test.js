@@ -79,6 +79,14 @@ test("falls back to another model on a temporary failure, then reports it", asyn
   assert.match(busy.calls[1].url, /backup-model/);
 });
 
+test("uses the fallback model when the main model name does not exist", async () => {
+  const s = await start((n) => (n === 1 ? fail(404) : ok("from backup")));
+  const r = await s.post({ message: "hi" });
+  s.close();
+  assert.equal(r.body.reply, "from backup");
+  assert.match(s.calls[1].url, /backup-model/);
+});
+
 test("asks the main model not to think, and retries without it if refused", async () => {
   const s = await start((n) => (n === 1 ? fail(400) : ok("fine")));
   const r = await s.post({ message: "hi" });

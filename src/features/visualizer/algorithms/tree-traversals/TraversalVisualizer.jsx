@@ -3,11 +3,14 @@ import VisualizerLayout from "../../components/VisualizerLayout";
 import { useVisualizer } from "../../engine/useVisualizer";
 import { spokenText, useNarration } from "../../narration/useNarration";
 import NarrationControls from "../../narration/NarrationControls";
-import { ErrorText, Field, RunButton, SelectField, Stat, TreeView, parseNumbers } from "../../kits";
+import { CallStack, ErrorText, Field, RunButton, SelectField, Stat, TreeView, parseNumbers } from "../../kits";
 import { CELL } from "../../kits/theme";
 import { MODES, codeFor, traversalSteps } from "./traversalSteps";
 
-// Example of the TreeView kit: a binary search tree built from the input, then traversed.
+// Example of the TreeView and CallStack kits: a binary search tree built from the input, then
+// traversed, with the recursion's call stack drawn next to it.
+const PART_NAME = { left: "left", visit: "node", right: "right" };
+
 export default function TraversalVisualizer() {
   const visualizer = useVisualizer({ defaultSpeed: 1000 });
   const narration = useNarration(visualizer);
@@ -41,6 +44,14 @@ export default function TraversalVisualizer() {
     return "default";
   };
 
+  const frames = (step.stack ?? []).map((frame) => ({
+    label: `traverse(${tree.nodes[frame.id]?.value})`,
+    parts: MODES[tree.mode].order.map((part) => ({
+      name: PART_NAME[part],
+      state: frame.done.includes(part) ? "done" : frame.at === part ? "active" : "dim",
+    })),
+  }));
+
   return (
     <VisualizerLayout
       title="Tree Traversals"
@@ -65,19 +76,22 @@ export default function TraversalVisualizer() {
       statsSection={
         <>
           <Stat label="current" value={step.current !== null && step.current !== undefined ? tree.nodes[step.current]?.value : "–"} />
-          <Stat label="call depth" value={step.path?.length ?? 0} />
+          <Stat label="stack depth" value={step.stack?.length ?? 0} />
           <Stat label="visited" value={step.output?.length ?? 0} />
         </>
       }
     >
       <div className="flex w-full flex-col items-center gap-4">
-        <TreeView
-          nodes={tree.nodes}
-          root={tree.root}
-          stateOf={stateOf}
-          edgeStateOf={(parent, child) => (onPath.has(String(parent)) && onPath.has(String(child)) ? "active" : "default")}
-          badgeOf={(id) => step.order?.[id] ?? null}
-        />
+        <div className="flex w-full flex-wrap items-start justify-center gap-6">
+          <TreeView
+            nodes={tree.nodes}
+            root={tree.root}
+            stateOf={stateOf}
+            edgeStateOf={(parent, child) => (onPath.has(String(parent)) && onPath.has(String(child)) ? "active" : "default")}
+            badgeOf={(id) => step.order?.[id] ?? null}
+          />
+          <CallStack frames={frames} />
+        </div>
         <div className="flex flex-wrap items-center justify-center gap-2" aria-label="Output">
           <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">Output</span>
           {(step.output ?? []).map((value, i) => (
