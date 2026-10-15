@@ -10,13 +10,24 @@ import reverseLinkedList from "./reverse-linked-list.js";
 import mergeTwoSortedLists from "./merge-two-sorted-lists.js";
 import floydCycleDetection from "./floyd-cycle-detection.js";
 import doublyLinkedList from "./doubly-linked-list.js";
-
+import gcdEuclid from "./gcd-euclid.js";
+import sieveOfEratosthenes from "./sieve-of-eratosthenes.js";
+import fastExponentiation from "./fast-exponentiation.js";
+import modularArithmetic from "./modular-arithmetic.js";
+import trie from "./trie.js";
+import lruCache from "./lru-cache.js";
 export const QUIZ_BANKS = [
-	classicBinarySearch,
-	bubbleSort,
-	singlyLinkedList,
-	reverseLinkedList,
-	mergeTwoSortedLists,
-	floydCycleDetection,
-	doublyLinkedList,
+  classicBinarySearch,
+  bubbleSort,
+  singlyLinkedList,
+  reverseLinkedList,
+  mergeTwoSortedLists,
+  floydCycleDetection,
+  doublyLinkedList,
+  gcdEuclid,
+  sieveOfEratosthenes,
+  fastExponentiation,
+  modularArithmetic,
+  trie,
+  lruCache,
 ];

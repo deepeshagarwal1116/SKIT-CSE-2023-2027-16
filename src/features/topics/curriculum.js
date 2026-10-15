@@ -89,7 +89,7 @@ export const CURRICULUM = [
     id: "linked-list", difficulty: "Medium", name: "Linked List", category: "Data Structures",
     description: "Nodes, pointers, cycle detection, and list manipulation.",
     algorithms: [
-      algo("singly-linked-list", "Singly Linked List Operations", "Easy", "Insert, delete and traverse nodes connected by next pointers."),
+      algo("singly-linked-list", "Singly Linked List Operations", "Easy", "Traverse, insert at the head, tail, or a position, and delete by position or value."),
       algo("reverse-linked-list", "Reverse a Linked List", "Easy", "Turn every next pointer around in one pass with three pointers."),
       algo("merge-two-sorted-lists", "Merge Two Sorted Lists", "Easy", "Splice two sorted lists into one sorted list."),
       algo("floyd-cycle-detection", "Cycle Detection (Floyd)", "Medium", "Detect a loop with slow and fast pointers."),
@@ -226,7 +226,7 @@ export const CURRICULUM = [
     description: "Build and reason about custom structures like LRU caches, heaps, and maps.",
     algorithms: [
       algo("min-stack", "Min Stack", "Easy", "Support getMin in O(1) alongside push and pop."),
-      algo("trie", "Trie (Prefix Tree)", "Medium", "Store strings character by character for fast prefix queries."),
+      algo("trie", "Trie (Prefix Tree)", "Medium", "Insert, search, prefix-match, and delete words while preserving shared prefixes."),
       algo("lru-cache", "LRU Cache", "Medium", "Combine a hash map and a doubly linked list for O(1) operations."),
       algo("lfu-cache", "LFU Cache", "Hard", "Evict the least frequently used key in O(1)."),
     ],
@@ -238,7 +238,7 @@ export const CURRICULUM = [
       algo("gcd-euclid", "GCD (Euclidean Algorithm)", "Easy", "Find the greatest common divisor by repeated remainders."),
       algo("sieve-of-eratosthenes", "Sieve of Eratosthenes", "Easy", "Find all primes up to n by crossing out multiples."),
       algo("fast-exponentiation", "Fast Exponentiation", "Medium", "Compute powers in O(log n) by squaring."),
-      algo("modular-arithmetic", "Modular Arithmetic", "Medium", "Add, multiply and invert numbers under a modulus."),
+      algo("modular-arithmetic", "Modular Arithmetic", "Medium", "Add, subtract, multiply, and exponentiate numbers under a positive modulus."),
     ],
   },
 ];
