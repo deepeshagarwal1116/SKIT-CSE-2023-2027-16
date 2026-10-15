@@ -21,6 +21,7 @@ const VISUALIZERS = {
   "floyd-cycle-detection": lazy(() => import("./algorithms/linked-list-demo/FloydCycleVisualizer")), // LinkedListView
   "doubly-linked-list": lazy(() => import("./algorithms/linked-list-demo/DoublyListVisualizer")), // LinkedListView
   "tree-traversals": lazy(() => import("./algorithms/tree-traversals/TraversalVisualizer")), // TreeView
+  "level-order-traversal": lazy(() => import("./algorithms/level-order-traversal/LevelOrderVisualizer")), // TreeView + queue
   bfs: lazy(() => import("./algorithms/bfs/BfsVisualizer")), // GraphView
   "fibonacci-dp": lazy(() => import("./algorithms/fibonacci-dp/FibonacciVisualizer")), // GridTable
   "gcd-euclid": lazy(() => import("./algorithms/gcd-euclid/GcdVisualizer")), // GridTable B
