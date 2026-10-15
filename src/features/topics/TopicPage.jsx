@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, Navigate, useParams, useSearchParams } from "react-router-dom";
-import { ArrowLeft, ClipboardList, Code2, ListTree } from "lucide-react";
+import { ArrowLeft, BookOpen, ClipboardList, Code2, ListTree } from "lucide-react";
 import { accentOf, getTopic } from "./topics";
 import AlgorithmCard from "./AlgorithmCard";
 import { hasVisualizer } from "../visualizer/registry";
@@ -14,8 +14,9 @@ import { useBookmarks } from "../progress/useBookmarks";
 import { useProgress } from "../progress/useProgress";
 import { useApi } from "../../shared/hooks/useApi";
 import { EmptyState } from "../../shared/components/Status";
+import RecursionRevision from "./RecursionRevision";
 
-const TABS = [
+const BASE_TABS = [
   { id: "algorithms", label: "Algorithms", icon: ListTree },
   { id: "quiz", label: "Quiz", icon: ClipboardList },
   { id: "questions", label: "Questions", icon: Code2 },
@@ -34,9 +35,12 @@ export default function TopicPage() {
 
   if (!topic) return <Navigate to="/" replace />;
 
+  const tabs = topic.id === "recursion"
+    ? [...BASE_TABS, { id: "revision", label: "Revision", icon: BookOpen }]
+    : BASE_TABS;
   // Old links used ?tab=practice; treat them as the Questions tab.
   const requested = params.get("tab") === "practice" ? "questions" : params.get("tab");
-  const tab = TABS.some((t) => t.id === requested) ? requested : "algorithms";
+  const tab = tabs.some((t) => t.id === requested) ? requested : "algorithms";
   const questionStats = (algorithmId) => {
     const problems = practice.data?.sections.find((s) => s.algorithmId === algorithmId)?.problems ?? [];
     return { total: problems.length, solved: problems.filter((p) => p.solved).length };
@@ -70,7 +74,7 @@ export default function TopicPage() {
       </header>
 
       <div role="tablist" aria-label={`${topic.name} sections`} className="mt-6 flex gap-4 overflow-x-auto border-b border-gray-800">
-        {TABS.map(({ id, label, icon: TabIcon }) => (
+        {tabs.map(({ id, label, icon: TabIcon }) => (
           <button
             key={id}
             role="tab"
@@ -126,6 +130,7 @@ export default function TopicPage() {
           ))}
         {tab === "quiz" && <ExamPanel topicId={topic.id} name={topic.name} />}
         {tab === "questions" && <PracticeQuestions practice={practice} name={topic.name} />}
+        {tab === "revision" && topic.id === "recursion" && <RecursionRevision />}
       </section>
     </div>
   );
