@@ -15,11 +15,14 @@ export default {
     "lc-215": { title: "Kth Largest Element in an Array", platform: "LeetCode", url: "https://leetcode.com/problems/kth-largest-element-in-an-array/", difficulty: "Medium" },
     "gfg-selection-sort": { title: "Selection Sort", platform: "GeeksforGeeks", url: "https://www.geeksforgeeks.org/problems/selection-sort/1", difficulty: "Easy" },
     "gfg-kth-smallest": { title: "Kth Smallest Element", platform: "GeeksforGeeks", url: "https://www.geeksforgeeks.org/problems/kth-smallest-element5635/1", difficulty: "Medium" },
+    "gfg-insertion-sort": { title: "Insertion Sort", platform: "GeeksforGeeks", url: "https://www.geeksforgeeks.org/problems/insertion-sort/1", difficulty: "Easy" },
+    "lc-147": { title: "Insertion Sort List", platform: "LeetCode", url: "https://leetcode.com/problems/insertion-sort-list/", difficulty: "Medium" },
   },
   important: ["lc-912", "lc-75"],
   sections: [
     { algorithmId: "bubble-sort", problems: ["gfg-bubble-sort", "lc-912", "gfg-count-inversions"] },
     { algorithmId: "selection-sort", problems: ["gfg-selection-sort", "lc-912", "lc-215", "gfg-kth-smallest"] },
+    { algorithmId: "insertion-sort", problems: ["gfg-insertion-sort", "lc-147"] },
     { title: "More practice", problems: ["lc-75"] },
   ],
 };

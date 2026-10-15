@@ -57,6 +57,16 @@ test("Selection Sort practice includes sorting and order-statistic challenges", 
   assert.ok(problems.some((problem) => problem.title.includes("Kth")));
 });
 
+test("Insertion Sort practice links to array and linked-list versions", () => {
+  const sorting = PRACTICE_TOPICS.find((topic) => topic.topicId === "sorting");
+  const insertionSort = sorting.sections.find((section) => section.algorithmId === "insertion-sort");
+  const problems = insertionSort.problems.map((id) => sorting.problems[id]);
+
+  assert.deepEqual(problems.map((problem) => problem.difficulty), ["Easy", "Medium"]);
+  assert.deepEqual(problems.map((problem) => problem.platform), ["GeeksforGeeks", "LeetCode"]);
+  assert.ok(problems.every((problem) => /^https:\/\//.test(problem.url)));
+});
+
 test("topicPractice marks a solved question everywhere it appears", () => {
   const bs = topicPractice("binary-search", new Set(["lc-704"]));
   assert.equal(bs.important.find((p) => p.id === "lc-704").solved, true);
