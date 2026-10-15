@@ -56,6 +56,9 @@ test("listQuizzes caps questionsPerAttempt at the bank size", () => {
   const mergeSort = listQuizzes().find((q) => q.quizId === "merge-sort");
   assert.equal(mergeSort.questionCount, 15);
   assert.equal(mergeSort.questionsPerAttempt, 5);
+  const quickSort = listQuizzes().find((q) => q.quizId === "quick-sort");
+  assert.equal(quickSort.questionCount, 15);
+  assert.equal(quickSort.questionsPerAttempt, 5);
 });
 
 test("Linked List algorithm quizzes are available without changing Binary Search", () => {

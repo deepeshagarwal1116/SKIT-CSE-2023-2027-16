@@ -79,6 +79,18 @@ test("Merge Sort practice includes a direct exercise and a merge-based challenge
   assert.ok(problems.every((problem) => ["LeetCode", "GeeksforGeeks"].includes(problem.platform)));
 });
 
+test("Quick Sort practice includes a direct exercise and sorting applications", () => {
+  const sorting = PRACTICE_TOPICS.find((topic) => topic.topicId === "sorting");
+  const quickSort = sorting.sections.find((section) => section.algorithmId === "quick-sort");
+  const problems = quickSort.problems.map((id) => sorting.problems[id]);
+
+  assert.deepEqual(problems.map((problem) => problem.difficulty), ["Easy", "Medium", "Medium"]);
+  assert.ok(problems.some((problem) => problem.title === "Quick Sort"));
+  assert.ok(problems.some((problem) => problem.title === "Sort an Array"));
+  assert.ok(problems.some((problem) => problem.title === "Kth Largest Element in an Array"));
+  assert.ok(problems.every((problem) => ["LeetCode", "GeeksforGeeks"].includes(problem.platform)));
+});
+
 test("topicPractice marks a solved question everywhere it appears", () => {
   const bs = topicPractice("binary-search", new Set(["lc-704"]));
   assert.equal(bs.important.find((p) => p.id === "lc-704").solved, true);

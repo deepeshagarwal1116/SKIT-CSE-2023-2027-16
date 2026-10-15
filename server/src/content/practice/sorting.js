@@ -18,6 +18,7 @@ export default {
     "gfg-insertion-sort": { title: "Insertion Sort", platform: "GeeksforGeeks", url: "https://www.geeksforgeeks.org/problems/insertion-sort/1", difficulty: "Easy" },
     "lc-147": { title: "Insertion Sort List", platform: "LeetCode", url: "https://leetcode.com/problems/insertion-sort-list/", difficulty: "Medium" },
     "gfg-merge-sort": { title: "Merge Sort", platform: "GeeksforGeeks", url: "https://www.geeksforgeeks.org/problems/merge-sort/1", difficulty: "Easy" },
+    "gfg-quick-sort": { title: "Quick Sort", platform: "GeeksforGeeks", url: "https://www.geeksforgeeks.org/problems/quick-sort/1", difficulty: "Easy" },
   },
   important: ["lc-912", "lc-75"],
   sections: [
@@ -25,6 +26,7 @@ export default {
     { algorithmId: "selection-sort", problems: ["gfg-selection-sort", "lc-912", "lc-215", "gfg-kth-smallest"] },
     { algorithmId: "insertion-sort", problems: ["gfg-insertion-sort", "lc-147"] },
     { algorithmId: "merge-sort", problems: ["gfg-merge-sort", "lc-912", "gfg-count-inversions"] },
+    { algorithmId: "quick-sort", problems: ["gfg-quick-sort", "lc-912", "lc-215"] },
     { title: "More practice", problems: ["lc-75"] },
   ],
 };
