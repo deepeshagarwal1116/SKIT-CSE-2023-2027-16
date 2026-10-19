@@ -21,6 +21,8 @@ import fastExponentiation from "./fast-exponentiation.js";
 import modularArithmetic from "./modular-arithmetic.js";
 import trie from "./trie.js";
 import lruCache from "./lru-cache.js";
+import lfuCache from "./lfu-cache.js";
+import dijkstra from "./dijkstra.js";
 import treeTraversals from "./tree-traversals.js";
 import levelOrderTraversal from "./level-order-traversal.js";
 export const QUIZ_BANKS = [
@@ -41,6 +43,8 @@ export const QUIZ_BANKS = [
   modularArithmetic,
   trie,
   lruCache,
+  lfuCache,
+  dijkstra,
   treeTraversals,
   levelOrderTraversal,
   factorialFibonacci,

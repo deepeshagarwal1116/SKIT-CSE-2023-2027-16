@@ -10,6 +10,7 @@ const VISUALIZERS = {
   "classic-binary-search": lazy(() => import("./algorithms/classic-binary-search/BinarySearchVisualizer")), // ArrayBoxes
    "min-stack": lazy(() => import("./algorithms/min-stack/MinStackVisualizer")), // ArrayBoxes B
    "lru-cache": lazy(() => import("./algorithms/lru-cache/LruCacheVisualizer")), // GridTable + LinkedListView
+   "lfu-cache": lazy(() => import("./algorithms/lfu-cache/LfuCacheVisualizer")), // GridTable + frequency buckets
    "trie": lazy(() => import("./algorithms/trie/TrieVisualizer")), // GraphView
   "sieve-of-eratosthenes": lazy(() => import("./algorithms/sieve-of-eratosthenes/SieveVisualizer")), // ArrayBoxes
  "fast-exponentiation": lazy(() => import("./algorithms/fast-exponentiation/FastExponentiationVisualizer")), // GridTable
@@ -28,6 +29,7 @@ const VISUALIZERS = {
   "factorial-fibonacci": lazy(() => import("./algorithms/factorial-fibonacci/RecursionVisualizer")), // TreeView
   "level-order-traversal": lazy(() => import("./algorithms/level-order-traversal/LevelOrderVisualizer")), // TreeView + queue
   bfs: lazy(() => import("./algorithms/bfs/BfsVisualizer")), // GraphView
+  dijkstra: lazy(() => import("./algorithms/dijkstra/DijkstraVisualizer")), // GraphView + min-priority queue
   "fibonacci-dp": lazy(() => import("./algorithms/fibonacci-dp/FibonacciVisualizer")), // GridTable
   "gcd-euclid": lazy(() => import("./algorithms/gcd-euclid/GcdVisualizer")), // GridTable B
 };
