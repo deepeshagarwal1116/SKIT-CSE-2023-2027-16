@@ -8,6 +8,7 @@ import { lazy } from "react";
 const VISUALIZERS = {
   // Examples, one per kit
   "classic-binary-search": lazy(() => import("./algorithms/classic-binary-search/BinarySearchVisualizer")), // ArrayBoxes
+  "palindrome-check": lazy(() => import("./algorithms/palindrome-check/PalindromeCheckVisualizer")), // ArrayBoxes
    "min-stack": lazy(() => import("./algorithms/min-stack/MinStackVisualizer")), // ArrayBoxes B
    "lru-cache": lazy(() => import("./algorithms/lru-cache/LruCacheVisualizer")), // GridTable + LinkedListView
    "lfu-cache": lazy(() => import("./algorithms/lfu-cache/LfuCacheVisualizer")), // GridTable + frequency buckets
