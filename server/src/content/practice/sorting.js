@@ -20,6 +20,7 @@ export default {
     "gfg-merge-sort": { title: "Merge Sort", platform: "GeeksforGeeks", url: "https://www.geeksforgeeks.org/problems/merge-sort/1", difficulty: "Easy" },
     "gfg-quick-sort": { title: "Quick Sort", platform: "GeeksforGeeks", url: "https://www.geeksforgeeks.org/problems/quick-sort/1", difficulty: "Easy" },
     "gfg-heap-sort": { title: "Heap Sort", platform: "GeeksforGeeks", url: "https://www.geeksforgeeks.org/problems/heap-sort/1", difficulty: "Easy" },
+    "gfg-counting-sort": { title: "Counting Sort", platform: "GeeksforGeeks", url: "https://www.geeksforgeeks.org/problems/counting-sort/1", difficulty: "Easy" },
   },
   important: ["lc-912", "lc-75"],
   sections: [
@@ -29,6 +30,7 @@ export default {
     { algorithmId: "merge-sort", problems: ["gfg-merge-sort", "lc-912", "gfg-count-inversions"] },
     { algorithmId: "quick-sort", problems: ["gfg-quick-sort", "lc-912", "lc-215"] },
     { algorithmId: "heap-sort", problems: ["gfg-heap-sort", "lc-215", "lc-912"] },
+    { algorithmId: "counting-sort", problems: ["gfg-counting-sort", "lc-75", "lc-912"] },
     { title: "More practice", problems: ["lc-75"] },
   ],
 };
