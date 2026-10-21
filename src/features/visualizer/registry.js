@@ -23,6 +23,7 @@ const VISUALIZERS = {
   "quick-sort": lazy(() => import("./algorithms/quick-sort/QuickSortVisualizer")), // Bars
   "heap-sort": lazy(() => import("./algorithms/heap-sort/HeapSortVisualizer")), // Bars
   "counting-sort": lazy(() => import("./algorithms/counting-sort/CountingSortVisualizer")), // Bars + GridTable
+  "radix-sort": lazy(() => import("./algorithms/radix-sort/RadixSortVisualizer")), // Bars + GridTable
   "reverse-linked-list": lazy(() => import("./algorithms/reverse-linked-list/ReverseListVisualizer")), // LinkedListView
   "singly-linked-list": lazy(() => import("./algorithms/linked-list-demo/SinglyListVisualizer")), // LinkedListView
   "merge-two-sorted-lists": lazy(() => import("./algorithms/linked-list-demo/MergeListsVisualizer")), // LinkedListView

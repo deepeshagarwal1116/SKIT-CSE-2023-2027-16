@@ -47,6 +47,7 @@ const TOPIC_KIT = {
 const KIT = {
   "heap-sort": "TreeView + Bars",
   "counting-sort": "Bars + GridTable",
+  "radix-sort": "Bars + GridTable",
   "separate-chaining": "GridTable + LinkedListView",
   "factorial-fibonacci": "TreeView",
   "tower-of-hanoi": "Bars (extend: three pegs)",

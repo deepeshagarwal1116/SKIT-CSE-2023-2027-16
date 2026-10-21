@@ -27,6 +27,9 @@ and output arrays). Its visual demo accepts up to 10 integers from −9 to 9 to 
 range small enough to display; the stable placement pass scans the input right to left.
 Its autoplay starts at the shared normal speed of 1.0× (1000 ms per step); the speed slider
 shows a multiplier, not a duration in seconds.
+Radix Sort combines `GridTable` (digit frequencies and cumulative positions) with `Bars`
+(input and output arrays) to show stable least-significant-digit passes. Its visual demo accepts
+up to 10 non-negative integers from 0 to 999.
 
 ## 2. Copy the example folder
 

@@ -113,6 +113,17 @@ test("Counting Sort practice includes a direct exercise and key-based sorting ap
   assert.ok(problems.every((problem) => /^https:\/\//.test(problem.url)));
 });
 
+test("Radix Sort practice includes the direct algorithm and sorting applications", () => {
+  const sorting = PRACTICE_TOPICS.find((topic) => topic.topicId === "sorting");
+  const radixSort = sorting.sections.find((section) => section.algorithmId === "radix-sort");
+  const problems = radixSort.problems.map((id) => sorting.problems[id]);
+
+  assert.deepEqual(problems.map((problem) => problem.difficulty), ["Easy", "Medium", "Medium"]);
+  assert.deepEqual(problems.map((problem) => problem.title), ["Radix Sort", "Maximum Gap", "Sort an Array"]);
+  assert.deepEqual(problems.map((problem) => problem.platform), ["GeeksforGeeks", "LeetCode", "LeetCode"]);
+  assert.ok(problems.every((problem) => /^https:\/\//.test(problem.url)));
+});
+
 test("topicPractice marks a solved question everywhere it appears", () => {
   const bs = topicPractice("binary-search", new Set(["lc-704"]));
   assert.equal(bs.important.find((p) => p.id === "lc-704").solved, true);
