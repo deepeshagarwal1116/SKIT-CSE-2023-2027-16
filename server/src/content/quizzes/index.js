@@ -25,6 +25,8 @@ import lfuCache from "./lfu-cache.js";
 import dijkstra from "./dijkstra.js";
 import treeTraversals from "./tree-traversals.js";
 import levelOrderTraversal from "./level-order-traversal.js";
+import bstOperations from "./bst-operations.js";
+import lowestCommonAncestor from "./lowest-common-ancestor.js";
 export const QUIZ_BANKS = [
   classicBinarySearch,
   bubbleSort,
@@ -48,4 +50,6 @@ export const QUIZ_BANKS = [
   treeTraversals,
   levelOrderTraversal,
   factorialFibonacci,
+  bstOperations,
+  lowestCommonAncestor,
 ];
