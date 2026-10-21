@@ -27,6 +27,7 @@ import treeTraversals from "./tree-traversals.js";
 import levelOrderTraversal from "./level-order-traversal.js";
 import bstOperations from "./bst-operations.js";
 import lowestCommonAncestor from "./lowest-common-ancestor.js";
+import palindromeCheck from "./palindrome-check.js";
 export const QUIZ_BANKS = [
   classicBinarySearch,
   bubbleSort,
@@ -52,4 +53,5 @@ export const QUIZ_BANKS = [
   factorialFibonacci,
   bstOperations,
   lowestCommonAncestor,
+  palindromeCheck,
 ];

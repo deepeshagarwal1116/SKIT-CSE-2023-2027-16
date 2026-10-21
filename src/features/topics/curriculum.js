@@ -59,7 +59,7 @@ export const CURRICULUM = [
     id: "strings", difficulty: "Easy", name: "Strings", category: "Data Structures",
     description: "Text manipulation, pattern matching, and character operations.",
     algorithms: [
-      algo("palindrome-check", "Palindrome Check", "Easy", "Compare characters from both ends towards the middle."),
+      algo("palindrome-check", "Palindrome Check", "Easy", "Compare exact, case-sensitive characters from both ends towards the middle."),
       algo("anagram-check", "Anagram Check", "Easy", "Compare character frequencies of two strings."),
       algo("rabin-karp", "Rabin-Karp", "Medium", "Match patterns using a rolling hash."),
       algo("kmp-pattern-matching", "KMP Pattern Matching", "Hard", "Match patterns in linear time using the prefix function."),
