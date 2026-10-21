@@ -59,6 +59,15 @@ test("listQuizzes caps questionsPerAttempt at the bank size", () => {
   const quickSort = listQuizzes().find((q) => q.quizId === "quick-sort");
   assert.equal(quickSort.questionCount, 15);
   assert.equal(quickSort.questionsPerAttempt, 5);
+  const heapSort = listQuizzes().find((q) => q.quizId === "heap-sort");
+  assert.equal(heapSort.questionCount, 15);
+  assert.equal(heapSort.questionsPerAttempt, 5);
+  const countingSort = listQuizzes().find((q) => q.quizId === "counting-sort");
+  assert.equal(countingSort.questionCount, 15);
+  assert.equal(countingSort.questionsPerAttempt, 5);
+  const radixSort = listQuizzes().find((q) => q.quizId === "radix-sort");
+  assert.equal(radixSort.questionCount, 15);
+  assert.equal(radixSort.questionsPerAttempt, 5);
 });
 
 test("Linked List algorithm quizzes are available without changing Binary Search", () => {

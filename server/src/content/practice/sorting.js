@@ -19,6 +19,10 @@ export default {
     "lc-147": { title: "Insertion Sort List", platform: "LeetCode", url: "https://leetcode.com/problems/insertion-sort-list/", difficulty: "Medium" },
     "gfg-merge-sort": { title: "Merge Sort", platform: "GeeksforGeeks", url: "https://www.geeksforgeeks.org/problems/merge-sort/1", difficulty: "Easy" },
     "gfg-quick-sort": { title: "Quick Sort", platform: "GeeksforGeeks", url: "https://www.geeksforgeeks.org/problems/quick-sort/1", difficulty: "Easy" },
+    "gfg-heap-sort": { title: "Heap Sort", platform: "GeeksforGeeks", url: "https://www.geeksforgeeks.org/problems/heap-sort/1", difficulty: "Easy" },
+    "gfg-counting-sort": { title: "Counting Sort", platform: "GeeksforGeeks", url: "https://www.geeksforgeeks.org/problems/counting-sort/1", difficulty: "Easy" },
+    "gfg-radix-sort": { title: "Radix Sort", platform: "GeeksforGeeks", url: "https://www.geeksforgeeks.org/problems/radix-sort/1", difficulty: "Easy" },
+    "lc-164": { title: "Maximum Gap", platform: "LeetCode", url: "https://leetcode.com/problems/maximum-gap/", difficulty: "Medium" },
   },
   important: ["lc-912", "lc-75"],
   sections: [
@@ -27,6 +31,9 @@ export default {
     { algorithmId: "insertion-sort", problems: ["gfg-insertion-sort", "lc-147"] },
     { algorithmId: "merge-sort", problems: ["gfg-merge-sort", "lc-912", "gfg-count-inversions"] },
     { algorithmId: "quick-sort", problems: ["gfg-quick-sort", "lc-912", "lc-215"] },
+    { algorithmId: "heap-sort", problems: ["gfg-heap-sort", "lc-215", "lc-912"] },
+    { algorithmId: "counting-sort", problems: ["gfg-counting-sort", "lc-75", "lc-912"] },
+    { algorithmId: "radix-sort", problems: ["gfg-radix-sort", "lc-164", "lc-912"] },
     { title: "More practice", problems: ["lc-75"] },
   ],
 };

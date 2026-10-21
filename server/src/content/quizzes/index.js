@@ -9,6 +9,9 @@ import selectionSort from "./selection-sort.js";
 import insertionSort from "./insertion-sort.js";
 import mergeSort from "./merge-sort.js";
 import quickSort from "./quick-sort.js";
+import heapSort from "./heap-sort.js";
+import countingSort from "./counting-sort.js";
+import radixSort from "./radix-sort.js";
 import singlyLinkedList from "./singly-linked-list.js";
 import reverseLinkedList from "./reverse-linked-list.js";
 import mergeTwoSortedLists from "./merge-two-sorted-lists.js";
@@ -35,6 +38,9 @@ export const QUIZ_BANKS = [
   insertionSort,
   mergeSort,
   quickSort,
+  heapSort,
+  countingSort,
+  radixSort,
   singlyLinkedList,
   reverseLinkedList,
   mergeTwoSortedLists,

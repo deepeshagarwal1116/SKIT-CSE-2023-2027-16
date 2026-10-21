@@ -32,6 +32,7 @@ export const CURRICULUM = [
       algo("quick-sort", "Quick Sort", "Medium", "Partition around a pivot and sort each side recursively."),
       algo("heap-sort", "Heap Sort", "Medium", "Build a max-heap and repeatedly extract the largest element."),
       algo("counting-sort", "Counting Sort", "Medium", "Count occurrences of each key to sort integers in linear time."),
+      algo("radix-sort", "Radix Sort", "Medium", "Sort non-negative integers stably one decimal digit at a time."),
     ],
   },
   {
