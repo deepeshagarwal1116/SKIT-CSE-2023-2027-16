@@ -19,6 +19,9 @@ voice, translation and drawing are shared.
 | `GridTable` | table of cells | dynamic programming, matrices, grids | `algorithms/fibonacci-dp/` |
 
 All kits live in `src/features/visualizer/kits/` and are documented at the top of each file.
+Heap Sort combines `TreeView` (the active heap, with array indices) and `Bars` (the full array
+and its sorted suffix) so both representations stay synchronized during each step. Its
+ascending mode uses a max-heap; descending mode uses a min-heap.
 
 ## 2. Copy the example folder
 
