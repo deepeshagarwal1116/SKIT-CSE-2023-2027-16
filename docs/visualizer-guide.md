@@ -19,6 +19,17 @@ voice, translation and drawing are shared.
 | `GridTable` | table of cells | dynamic programming, matrices, grids | `algorithms/fibonacci-dp/` |
 
 All kits live in `src/features/visualizer/kits/` and are documented at the top of each file.
+Heap Sort combines `TreeView` (the active heap, with array indices) and `Bars` (the full array
+and its sorted suffix) so both representations stay synchronized during each step. Its
+ascending mode uses a max-heap; descending mode uses a min-heap.
+Counting Sort combines `GridTable` (frequency and cumulative-position rows) with `Bars` (input
+and output arrays). Its visual demo accepts up to 10 integers from −9 to 9 to keep the key
+range small enough to display; the stable placement pass scans the input right to left.
+Its autoplay starts at the shared normal speed of 1.0× (1000 ms per step); the speed slider
+shows a multiplier, not a duration in seconds.
+Radix Sort combines `GridTable` (digit frequencies and cumulative positions) with `Bars`
+(input and output arrays) to show stable least-significant-digit passes. Its visual demo accepts
+up to 10 non-negative integers from 0 to 999.
 
 ## 2. Copy the example folder
 

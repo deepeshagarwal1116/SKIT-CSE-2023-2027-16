@@ -59,6 +59,15 @@ test("listQuizzes caps questionsPerAttempt at the bank size", () => {
   const quickSort = listQuizzes().find((q) => q.quizId === "quick-sort");
   assert.equal(quickSort.questionCount, 15);
   assert.equal(quickSort.questionsPerAttempt, 5);
+  const heapSort = listQuizzes().find((q) => q.quizId === "heap-sort");
+  assert.equal(heapSort.questionCount, 15);
+  assert.equal(heapSort.questionsPerAttempt, 5);
+  const countingSort = listQuizzes().find((q) => q.quizId === "counting-sort");
+  assert.equal(countingSort.questionCount, 15);
+  assert.equal(countingSort.questionsPerAttempt, 5);
+  const radixSort = listQuizzes().find((q) => q.quizId === "radix-sort");
+  assert.equal(radixSort.questionCount, 15);
+  assert.equal(radixSort.questionsPerAttempt, 5);
 });
 
 test("Linked List algorithm quizzes are available without changing Binary Search", () => {
@@ -78,6 +87,24 @@ test("every recursion algorithm has a complete quiz bank", () => {
     assert.equal(quiz.questionCount, 15, `${quizId}: question count`);
     assert.equal(quiz.questionsPerAttempt, 5, `${quizId}: questions per attempt`);
   }
+});
+
+test("LFU Cache quiz is available", () => {
+  const quiz = listQuizzes().find((item) => item.quizId === "lfu-cache");
+  assert.equal(quiz.questionCount, 15);
+  assert.equal(quiz.questionsPerAttempt, 5);
+});
+
+test("Dijkstra quiz is available", () => {
+  const quiz = listQuizzes().find((item) => item.quizId === "dijkstra");
+  assert.equal(quiz.questionCount, 15);
+  assert.equal(quiz.questionsPerAttempt, 5);
+});
+
+test("Palindrome Check quiz is available", () => {
+  const quiz = listQuizzes().find((item) => item.quizId === "palindrome-check");
+  assert.equal(quiz.questionCount, 15);
+  assert.equal(quiz.questionsPerAttempt, 5);
 });
 
 test("selectQuestions picks distinct questions and prefers unseen ones", () => {
