@@ -91,6 +91,13 @@ test("Quick Sort practice includes a direct exercise and sorting applications", 
   assert.ok(problems.every((problem) => ["LeetCode", "GeeksforGeeks"].includes(problem.platform)));
 });
 
+test("Recursion practice has questions for every recursion algorithm", () => {
+  const recursion = PRACTICE_TOPICS.find((topic) => topic.topicId === "recursion");
+  const algorithmIds = recursion.sections.map((section) => section.algorithmId);
+  assert.deepEqual(algorithmIds.sort(), ["factorial-fibonacci", "generate-subsets", "tower-of-hanoi"]);
+  assert.ok(recursion.sections.every((section) => section.problems.length > 0));
+});
+
 test("Heap Sort practice includes a direct exercise and heap applications", () => {
   const sorting = PRACTICE_TOPICS.find((topic) => topic.topicId === "sorting");
   const heapSort = sorting.sections.find((section) => section.algorithmId === "heap-sort");

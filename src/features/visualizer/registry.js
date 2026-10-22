@@ -8,6 +8,7 @@ import { lazy } from "react";
 const VISUALIZERS = {
   // Examples, one per kit
   "classic-binary-search": lazy(() => import("./algorithms/classic-binary-search/BinarySearchVisualizer")), // ArrayBoxes
+  "anagram-check": lazy(() => import("./algorithms/anagram-check/AnagramCheckVisualizer")), // GridTable
   "palindrome-check": lazy(() => import("./algorithms/palindrome-check/PalindromeCheckVisualizer")), // ArrayBoxes
    "min-stack": lazy(() => import("./algorithms/min-stack/MinStackVisualizer")), // ArrayBoxes B
    "lru-cache": lazy(() => import("./algorithms/lru-cache/LruCacheVisualizer")), // GridTable + LinkedListView
@@ -24,6 +25,7 @@ const VISUALIZERS = {
   "heap-sort": lazy(() => import("./algorithms/heap-sort/HeapSortVisualizer")), // Bars
   "counting-sort": lazy(() => import("./algorithms/counting-sort/CountingSortVisualizer")), // Bars + GridTable
   "radix-sort": lazy(() => import("./algorithms/radix-sort/RadixSortVisualizer")), // Bars + GridTable
+  "rabin-karp": lazy(() => import("./algorithms/rabin-karp/RabinKarpVisualizer")), // ArrayBoxes
   "reverse-linked-list": lazy(() => import("./algorithms/reverse-linked-list/ReverseListVisualizer")), // LinkedListView
   "singly-linked-list": lazy(() => import("./algorithms/linked-list-demo/SinglyListVisualizer")), // LinkedListView
   "merge-two-sorted-lists": lazy(() => import("./algorithms/linked-list-demo/MergeListsVisualizer")), // LinkedListView
@@ -31,6 +33,8 @@ const VISUALIZERS = {
   "doubly-linked-list": lazy(() => import("./algorithms/linked-list-demo/DoublyListVisualizer")), // LinkedListView
   "tree-traversals": lazy(() => import("./algorithms/tree-traversals/TraversalVisualizer")), // TreeView
   "factorial-fibonacci": lazy(() => import("./algorithms/factorial-fibonacci/RecursionVisualizer")), // TreeView
+  "tower-of-hanoi": lazy(() => import("./algorithms/tower-of-hanoi/TowerOfHanoiVisualizer")), // CallStack + pegs
+  "generate-subsets": lazy(() => import("./algorithms/generate-subsets/GenerateSubsetsVisualizer")), // TreeView + CallStack
   "level-order-traversal": lazy(() => import("./algorithms/level-order-traversal/LevelOrderVisualizer")), // TreeView + queue
   "bst-operations": lazy(() => import("./algorithms/bst-operations/BstVisualizer")), // TreeView, tree changes per step
   "lowest-common-ancestor": lazy(() => import("./algorithms/lowest-common-ancestor/LcaVisualizer")), // TreeView
