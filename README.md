@@ -75,6 +75,8 @@ cp server/.env.example server/.env   # then fill in MONGODB_URI and JWT_SECRET
 npm run dev:all                      # web on :5173, API on :5000
 ```
 
+`dev:all` waits for the API to connect to MongoDB before starting the web app, so login requests are not sent while the API is still starting. Startup time depends on the database connection; check the API output if it does not become ready.
+
 Optional, for narration in Indian languages: see [translator/README.md](translator/README.md).
 
 Checks: `npm run lint`, `npm test` (frontend), `npm --prefix server test` (API), `npm run build`.

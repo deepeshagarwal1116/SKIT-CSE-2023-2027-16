@@ -47,7 +47,9 @@ const TOPIC_KIT = {
   backtracking: "GridTable", "dynamic-programming": "GridTable", design: "LinkedListView", math: "GridTable",
 };
 const KIT = {
+  "heap-sort": "TreeView + Bars",
   "counting-sort": "Bars + GridTable",
+  "radix-sort": "Bars + GridTable",
   "separate-chaining": "GridTable + LinkedListView",
   "factorial-fibonacci": "TreeView",
   "tower-of-hanoi": "CallStack + pegs",

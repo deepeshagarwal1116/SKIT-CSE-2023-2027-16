@@ -32,6 +32,7 @@ export const CURRICULUM = [
       algo("quick-sort", "Quick Sort", "Medium", "Partition around a pivot and sort each side recursively."),
       algo("heap-sort", "Heap Sort", "Medium", "Build a max-heap and repeatedly extract the largest element."),
       algo("counting-sort", "Counting Sort", "Medium", "Count occurrences of each key to sort integers in linear time."),
+      algo("radix-sort", "Radix Sort", "Medium", "Sort non-negative integers stably one decimal digit at a time."),
     ],
   },
   {
@@ -59,7 +60,7 @@ export const CURRICULUM = [
     id: "strings", difficulty: "Easy", name: "Strings", category: "Data Structures",
     description: "Text manipulation, pattern matching, and character operations.",
     algorithms: [
-      algo("palindrome-check", "Palindrome Check", "Easy", "Compare characters from both ends towards the middle."),
+      algo("palindrome-check", "Palindrome Check", "Easy", "Compare exact, case-sensitive characters from both ends towards the middle."),
       algo("anagram-check", "Anagram Check", "Easy", "Compare character frequencies of two strings."),
       algo("rabin-karp", "Rabin-Karp", "Medium", "Match patterns using a rolling hash."),
       algo("kmp-pattern-matching", "KMP Pattern Matching", "Hard", "Match patterns in linear time using the prefix function."),
@@ -174,7 +175,7 @@ export const CURRICULUM = [
       algo("dfs", "Depth-First Search", "Medium", "Explore as deep as possible before backtracking."),
       algo("topological-sort", "Topological Sort", "Medium", "Order the nodes of a DAG so every edge points forward."),
       algo("union-find", "Union-Find (Disjoint Set)", "Medium", "Track connected components with union by rank and path compression."),
-      algo("dijkstra", "Dijkstra's Algorithm", "Hard", "Shortest paths from one source with non-negative weights."),
+      algo("dijkstra", "Dijkstra's Algorithm", "Hard", "Find shortest paths from a source with a min-priority queue and non-negative weighted edges."),
       algo("kruskal-mst", "Kruskal's MST", "Hard", "Build a minimum spanning tree by adding the cheapest safe edges."),
       algo("floyd-warshall", "Floyd-Warshall", "Hard", "All-pairs shortest paths with dynamic programming."),
     ],
@@ -228,7 +229,7 @@ export const CURRICULUM = [
       algo("min-stack", "Min Stack", "Easy", "Support getMin in O(1) alongside push and pop."),
       algo("trie", "Trie (Prefix Tree)", "Medium", "Insert, search, prefix-match, and delete words while preserving shared prefixes."),
       algo("lru-cache", "LRU Cache", "Medium", "Combine a hash map and a doubly linked list for O(1) operations."),
-      algo("lfu-cache", "LFU Cache", "Hard", "Evict the least frequently used key in O(1)."),
+      algo("lfu-cache", "LFU Cache", "Hard", "Track access frequency and recency within frequency buckets; evict the least-frequent, least-recent key."),
     ],
   },
   {

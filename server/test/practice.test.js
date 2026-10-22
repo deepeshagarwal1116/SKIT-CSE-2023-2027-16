@@ -98,6 +98,39 @@ test("Recursion practice has questions for every recursion algorithm", () => {
   assert.ok(recursion.sections.every((section) => section.problems.length > 0));
 });
 
+test("Heap Sort practice includes a direct exercise and heap applications", () => {
+  const sorting = PRACTICE_TOPICS.find((topic) => topic.topicId === "sorting");
+  const heapSort = sorting.sections.find((section) => section.algorithmId === "heap-sort");
+  const problems = heapSort.problems.map((id) => sorting.problems[id]);
+
+  assert.deepEqual(problems.map((problem) => problem.difficulty), ["Easy", "Medium", "Medium"]);
+  assert.deepEqual(problems.map((problem) => problem.title), ["Heap Sort", "Kth Largest Element in an Array", "Sort an Array"]);
+  assert.deepEqual(problems.map((problem) => problem.platform), ["GeeksforGeeks", "LeetCode", "LeetCode"]);
+  assert.ok(problems.every((problem) => /^https:\/\//.test(problem.url)));
+});
+
+test("Counting Sort practice includes a direct exercise and key-based sorting applications", () => {
+  const sorting = PRACTICE_TOPICS.find((topic) => topic.topicId === "sorting");
+  const countingSort = sorting.sections.find((section) => section.algorithmId === "counting-sort");
+  const problems = countingSort.problems.map((id) => sorting.problems[id]);
+
+  assert.deepEqual(problems.map((problem) => problem.difficulty), ["Easy", "Medium", "Medium"]);
+  assert.deepEqual(problems.map((problem) => problem.title), ["Counting Sort", "Sort Colors", "Sort an Array"]);
+  assert.deepEqual(problems.map((problem) => problem.platform), ["GeeksforGeeks", "LeetCode", "LeetCode"]);
+  assert.ok(problems.every((problem) => /^https:\/\//.test(problem.url)));
+});
+
+test("Radix Sort practice includes the direct algorithm and sorting applications", () => {
+  const sorting = PRACTICE_TOPICS.find((topic) => topic.topicId === "sorting");
+  const radixSort = sorting.sections.find((section) => section.algorithmId === "radix-sort");
+  const problems = radixSort.problems.map((id) => sorting.problems[id]);
+
+  assert.deepEqual(problems.map((problem) => problem.difficulty), ["Easy", "Medium", "Medium"]);
+  assert.deepEqual(problems.map((problem) => problem.title), ["Radix Sort", "Maximum Gap", "Sort an Array"]);
+  assert.deepEqual(problems.map((problem) => problem.platform), ["GeeksforGeeks", "LeetCode", "LeetCode"]);
+  assert.ok(problems.every((problem) => /^https:\/\//.test(problem.url)));
+});
+
 test("topicPractice marks a solved question everywhere it appears", () => {
   const bs = topicPractice("binary-search", new Set(["lc-704"]));
   assert.equal(bs.important.find((p) => p.id === "lc-704").solved, true);

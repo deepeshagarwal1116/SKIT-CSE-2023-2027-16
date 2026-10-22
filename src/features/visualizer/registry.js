@@ -8,8 +8,11 @@ import { lazy } from "react";
 const VISUALIZERS = {
   // Examples, one per kit
   "classic-binary-search": lazy(() => import("./algorithms/classic-binary-search/BinarySearchVisualizer")), // ArrayBoxes
+  "anagram-check": lazy(() => import("./algorithms/anagram-check/AnagramCheckVisualizer")), // GridTable
+  "palindrome-check": lazy(() => import("./algorithms/palindrome-check/PalindromeCheckVisualizer")), // ArrayBoxes
    "min-stack": lazy(() => import("./algorithms/min-stack/MinStackVisualizer")), // ArrayBoxes B
    "lru-cache": lazy(() => import("./algorithms/lru-cache/LruCacheVisualizer")), // GridTable + LinkedListView
+   "lfu-cache": lazy(() => import("./algorithms/lfu-cache/LfuCacheVisualizer")), // GridTable + frequency buckets
    "trie": lazy(() => import("./algorithms/trie/TrieVisualizer")), // GraphView
   "sieve-of-eratosthenes": lazy(() => import("./algorithms/sieve-of-eratosthenes/SieveVisualizer")), // ArrayBoxes
  "fast-exponentiation": lazy(() => import("./algorithms/fast-exponentiation/FastExponentiationVisualizer")), // GridTable
@@ -19,6 +22,10 @@ const VISUALIZERS = {
   "insertion-sort": lazy(() => import("./algorithms/insertion-sort/InsertionSortVisualizer")), // Bars
   "merge-sort": lazy(() => import("./algorithms/merge-sort/MergeSortVisualizer")), // Bars
   "quick-sort": lazy(() => import("./algorithms/quick-sort/QuickSortVisualizer")), // Bars
+  "heap-sort": lazy(() => import("./algorithms/heap-sort/HeapSortVisualizer")), // Bars
+  "counting-sort": lazy(() => import("./algorithms/counting-sort/CountingSortVisualizer")), // Bars + GridTable
+  "radix-sort": lazy(() => import("./algorithms/radix-sort/RadixSortVisualizer")), // Bars + GridTable
+  "rabin-karp": lazy(() => import("./algorithms/rabin-karp/RabinKarpVisualizer")), // ArrayBoxes
   "reverse-linked-list": lazy(() => import("./algorithms/reverse-linked-list/ReverseListVisualizer")), // LinkedListView
   "singly-linked-list": lazy(() => import("./algorithms/linked-list-demo/SinglyListVisualizer")), // LinkedListView
   "merge-two-sorted-lists": lazy(() => import("./algorithms/linked-list-demo/MergeListsVisualizer")), // LinkedListView
@@ -29,7 +36,10 @@ const VISUALIZERS = {
   "tower-of-hanoi": lazy(() => import("./algorithms/tower-of-hanoi/TowerOfHanoiVisualizer")), // CallStack + pegs
   "generate-subsets": lazy(() => import("./algorithms/generate-subsets/GenerateSubsetsVisualizer")), // TreeView + CallStack
   "level-order-traversal": lazy(() => import("./algorithms/level-order-traversal/LevelOrderVisualizer")), // TreeView + queue
+  "bst-operations": lazy(() => import("./algorithms/bst-operations/BstVisualizer")), // TreeView, tree changes per step
+  "lowest-common-ancestor": lazy(() => import("./algorithms/lowest-common-ancestor/LcaVisualizer")), // TreeView
   bfs: lazy(() => import("./algorithms/bfs/BfsVisualizer")), // GraphView
+  dijkstra: lazy(() => import("./algorithms/dijkstra/DijkstraVisualizer")), // GraphView + min-priority queue
   "fibonacci-dp": lazy(() => import("./algorithms/fibonacci-dp/FibonacciVisualizer")), // GridTable
   "gcd-euclid": lazy(() => import("./algorithms/gcd-euclid/GcdVisualizer")), // GridTable B
 };
