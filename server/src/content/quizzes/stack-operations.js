@@ -1,0 +1,22 @@
+export default {
+  quizId: "stack-operations",
+  title: "Stack Operations",
+  questionsPerAttempt: 5,
+  questions: [
+    { id: "stack-op-01", prompt: "Which principle does a stack follow?", options: ["FIFO", "LIFO", "Random access", "Priority order"], answer: 1, explanation: "A stack is last-in, first-out: the latest item added is the first item removed." },
+    { id: "stack-op-02", prompt: "Which operation adds an item to a stack?", options: ["Push", "Pop", "Peek", "Dequeue"], answer: 0, explanation: "Push inserts a new item at the top of the stack." },
+    { id: "stack-op-03", prompt: "Which operation removes and returns the top item?", options: ["Push", "Pop", "Peek", "Enqueue"], answer: 1, explanation: "Pop removes the top item and returns it." },
+    { id: "stack-op-04", prompt: "Which operation reads the top item without removing it?", options: ["Pop", "Push", "Peek", "Clear"], answer: 2, explanation: "Peek (or top) returns the current top value without changing the stack." },
+    { id: "stack-op-05", prompt: "Push 4, then 7, then pop. What is returned?", options: ["4", "7", "11", "The stack is empty"], answer: 1, explanation: "The most recently pushed value, 7, is on top and is popped first." },
+    { id: "stack-op-06", prompt: "What is the time complexity of push in a typical array-backed stack?", options: ["O(1) amortized", "O(log n)", "O(n)", "O(n²)"], answer: 0, explanation: "Appending to the end is constant time amortized; occasional resizing accounts for the amortized qualification." },
+    { id: "stack-op-07", prompt: "What is the time complexity of pop in a typical array-backed stack?", options: ["O(1)", "O(log n)", "O(n)", "O(n log n)"], answer: 0, explanation: "Removing the final array item takes constant time." },
+    { id: "stack-op-08", prompt: "What condition indicates that a stack is empty?", options: ["top is greater than the size", "size is zero", "size is negative", "The bottom equals the top value"], answer: 1, explanation: "An empty stack contains zero elements." },
+    { id: "stack-op-09", prompt: "What is stack underflow?", options: ["Pushing onto a full fixed-size stack", "Popping from an empty stack", "Reading the bottom item", "Reversing a stack"], answer: 1, explanation: "Underflow occurs when a removal is attempted on an empty stack." },
+    { id: "stack-op-10", prompt: "What is stack overflow in a fixed-capacity stack?", options: ["Pushing when the stack has reached capacity", "Popping the top value", "Calling peek on a non-empty stack", "Removing the bottom item"], answer: 0, explanation: "A fixed-capacity stack overflows when a push is attempted after all slots are occupied." },
+    { id: "stack-op-11", prompt: "After push(A), push(B), pop(), peek(), what does peek return?", options: ["A", "B", "An empty value", "AB"], answer: 0, explanation: "Pop removes B, leaving A at the top." },
+    { id: "stack-op-12", prompt: "Which order is produced by pushing 1, 2, 3 and repeatedly popping?", options: ["1, 2, 3", "3, 2, 1", "2, 1, 3", "3, 1, 2"], answer: 1, explanation: "The last pushed value is returned first, producing 3, 2, 1." },
+    { id: "stack-op-13", prompt: "Which operation changes no stack contents?", options: ["Push", "Pop", "Peek", "Clear"], answer: 2, explanation: "Peek observes the top value without modifying the stack." },
+    { id: "stack-op-14", prompt: "Which is a common use of a stack?", options: ["Breadth-first traversal", "Function call management", "Selecting the minimum-priority item", "Direct random access"], answer: 1, explanation: "Runtime call stacks store active function calls and their local state." },
+    { id: "stack-op-15", prompt: "If a stack has [2, 5, 8] from bottom to top, what remains after pop()?", options: ["[2, 5]", "[5, 8]", "[2, 8]", "[]"], answer: 0, explanation: "Pop removes the top element 8, leaving 2 and 5." },
+  ],
+};

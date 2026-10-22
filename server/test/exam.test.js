@@ -56,6 +56,12 @@ test("the Recursion exam is complete: 30 questions, 30 minutes", () => {
   assert.equal(recursion.durationMinutes, 30);
 });
 
+test("the Stack exam is complete: 30 questions, 30 minutes", () => {
+  const stack = EXAMS.find((e) => e.topicId === "stack");
+  assert.equal(stack.questions.length, 30);
+  assert.equal(stack.durationMinutes, 30);
+});
+
 test("a paper contains every question once, each with every option once", () => {
   const paper = buildPaper(exam);
   assert.deepEqual(paper.map((p) => p.questionId).sort(), ["e1", "e2"]);
