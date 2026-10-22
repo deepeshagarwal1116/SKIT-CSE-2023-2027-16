@@ -72,10 +72,12 @@ test("Linked List algorithm quizzes are available without changing Binary Search
   assert.equal(binarySearch.questionsPerAttempt, 5);
 });
 
-test("Factorial & Fibonacci recursion quiz is available", () => {
-  const quiz = listQuizzes().find((item) => item.quizId === "factorial-fibonacci");
-  assert.equal(quiz.questionCount, 15);
-  assert.equal(quiz.questionsPerAttempt, 5);
+test("every recursion algorithm has a complete quiz bank", () => {
+  for (const quizId of ["factorial-fibonacci", "tower-of-hanoi", "generate-subsets"]) {
+    const quiz = listQuizzes().find((item) => item.quizId === quizId);
+    assert.equal(quiz.questionCount, 15, `${quizId}: question count`);
+    assert.equal(quiz.questionsPerAttempt, 5, `${quizId}: questions per attempt`);
+  }
 });
 
 test("selectQuestions picks distinct questions and prefers unseen ones", () => {

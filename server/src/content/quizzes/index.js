@@ -15,6 +15,8 @@ import mergeTwoSortedLists from "./merge-two-sorted-lists.js";
 import floydCycleDetection from "./floyd-cycle-detection.js";
 import doublyLinkedList from "./doubly-linked-list.js";
 import factorialFibonacci from "./factorial-fibonacci.js";
+import towerOfHanoi from "./tower-of-hanoi.js";
+import generateSubsets from "./generate-subsets.js";
 import gcdEuclid from "./gcd-euclid.js";
 import sieveOfEratosthenes from "./sieve-of-eratosthenes.js";
 import fastExponentiation from "./fast-exponentiation.js";
@@ -44,4 +46,6 @@ export const QUIZ_BANKS = [
   treeTraversals,
   levelOrderTraversal,
   factorialFibonacci,
+  towerOfHanoi,
+  generateSubsets,
 ];
