@@ -89,6 +89,14 @@ test("every recursion algorithm has a complete quiz bank", () => {
   }
 });
 
+test("every Stack algorithm has a complete quiz bank", () => {
+  for (const quizId of ["stack-operations", "balanced-parentheses", "stack-using-queues", "monotonic-stack", "infix-to-postfix"]) {
+    const quiz = listQuizzes().find((item) => item.quizId === quizId);
+    assert.equal(quiz.questionCount, 15, `${quizId}: question count`);
+    assert.equal(quiz.questionsPerAttempt, 5, `${quizId}: questions per attempt`);
+  }
+});
+
 test("LFU Cache quiz is available", () => {
   const quiz = listQuizzes().find((item) => item.quizId === "lfu-cache");
   assert.equal(quiz.questionCount, 15);

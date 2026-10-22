@@ -33,6 +33,11 @@ import levelOrderTraversal from "./level-order-traversal.js";
 import bstOperations from "./bst-operations.js";
 import lowestCommonAncestor from "./lowest-common-ancestor.js";
 import palindromeCheck from "./palindrome-check.js";
+import stackOperations from "./stack-operations.js";
+import balancedParentheses from "./balanced-parentheses.js";
+import stackUsingQueues from "./stack-using-queues.js";
+import monotonicStack from "./monotonic-stack.js";
+import infixToPostfix from "./infix-to-postfix.js";
 export const QUIZ_BANKS = [
   classicBinarySearch,
   bubbleSort,
@@ -64,4 +69,9 @@ export const QUIZ_BANKS = [
   bstOperations,
   lowestCommonAncestor,
   palindromeCheck,
+  stackOperations,
+  balancedParentheses,
+  stackUsingQueues,
+  monotonicStack,
+  infixToPostfix,
 ];
