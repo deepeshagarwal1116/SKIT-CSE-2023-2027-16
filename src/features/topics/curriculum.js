@@ -64,6 +64,8 @@ export const CURRICULUM = [
       algo("anagram-check", "Anagram Check", "Easy", "Compare character frequencies of two strings."),
       algo("rabin-karp", "Rabin-Karp", "Medium", "Match patterns using a rolling hash."),
       algo("kmp-pattern-matching", "KMP Pattern Matching", "Hard", "Match patterns in linear time using the prefix function."),
+      algo("z-algorithm", "Z-Algorithm", "Hard", "Find pattern occurrences in linear time using prefix-match Z values."),
+      algo("manacher", "Manacher's Algorithm", "Hard", "Find the longest palindromic substring in linear time using mirrored palindrome radii."),
     ],
   },
   {
