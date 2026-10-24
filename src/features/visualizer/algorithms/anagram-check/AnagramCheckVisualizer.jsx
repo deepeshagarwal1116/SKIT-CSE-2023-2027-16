@@ -4,12 +4,12 @@ import { useVisualizer } from "../../engine/useVisualizer";
 import { spokenText, useNarration } from "../../narration/useNarration";
 import NarrationControls from "../../narration/NarrationControls";
 import { ArrayBoxes, ErrorText, Field, GridTable, RunButton, Stat } from "../../kits";
-import { CODE, anagramCheckSteps } from "./anagramCheckSteps";
+import { CODE, INITIAL_STATE, anagramCheckSteps } from "./anagramCheckSteps";
 
 const MAX_CHARACTERS = 10;
 
 export default function AnagramCheckVisualizer() {
-  const visualizer = useVisualizer({ defaultSpeed: 900 });
+  const visualizer = useVisualizer({ defaultSpeed: 900, initialState: INITIAL_STATE });
   const narration = useNarration(visualizer);
   const [first, setFirst] = useState("listen");
   const [second, setSecond] = useState("silent");

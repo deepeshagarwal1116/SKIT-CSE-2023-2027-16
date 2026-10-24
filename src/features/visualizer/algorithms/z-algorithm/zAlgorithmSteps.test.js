@@ -5,10 +5,31 @@ import { CURRICULUM, QUIZ_ITEMS } from "../../../topics/curriculum.js";
 import { QUIZ_BANKS } from "../../../../../server/src/content/quizzes/index.js";
 import { hasVisualizer } from "../../registry.js";
 import { checkNarration } from "../stepChecks.js";
-import { CODE, computeZArray, zAlgorithmSteps } from "./zAlgorithmSteps.js";
+import { CODE, INITIAL_STATE, computeZArray, zAlgorithmSteps } from "./zAlgorithmSteps.js";
 
 const finalStep = (text, pattern) => zAlgorithmSteps(text, pattern).at(-1);
 const matches = (text, pattern) => finalStep(text, pattern).result;
+
+test("initial and generated states satisfy the visualizer render schema", () => {
+  assert.deepEqual(INITIAL_STATE.combined, []);
+  assert.deepEqual(INITIAL_STATE.z, []);
+  assert.deepEqual(INITIAL_STATE.matches, []);
+  assert.equal(INITIAL_STATE.result, null);
+  for (const steps of [
+    zAlgorithmSteps("ababcababc", "ababc"),
+    zAlgorithmSteps("abcdef", "xyz"),
+    zAlgorithmSteps("", ""),
+    zAlgorithmSteps("ab", "abc"),
+  ]) {
+    for (const step of steps) {
+      assert.ok(Array.isArray(step.combined));
+      assert.ok(Array.isArray(step.separator));
+      assert.ok(Array.isArray(step.z));
+      assert.ok(Array.isArray(step.matches));
+      assert.ok(step.result === null || Array.isArray(step.result));
+    }
+  }
+});
 
 test("computes Z arrays with Z[0] = 0 for representative and repeated strings", () => {
   assert.deepEqual(computeZArray("a"), [0]);

@@ -5,11 +5,29 @@ import { CURRICULUM, QUIZ_ITEMS } from "../../../topics/curriculum.js";
 import { QUIZ_BANKS } from "../../../../../server/src/content/quizzes/index.js";
 import { hasVisualizer } from "../../registry.js";
 import { checkNarration } from "../stepChecks.js";
-import { CODE, kmpSteps } from "./kmpSteps.js";
+import { CODE, INITIAL_STATE, kmpSteps } from "./kmpSteps.js";
 
 const finalStep = (text, pattern) => kmpSteps(text, pattern).at(-1);
 const matches = (text, pattern) => finalStep(text, pattern).result;
 const lps = (pattern) => finalStep("", pattern).lps;
+
+test("initial and generated states satisfy the visualizer render schema", () => {
+  assert.deepEqual(INITIAL_STATE.lps, []);
+  assert.deepEqual(INITIAL_STATE.matches, []);
+  assert.equal(INITIAL_STATE.result, null);
+  for (const steps of [
+    kmpSteps("ABABABAC", "ABABAC"),
+    kmpSteps("abcdef", "xyz"),
+    kmpSteps("", ""),
+    kmpSteps("ab", "abc"),
+  ]) {
+    for (const step of steps) {
+      assert.ok(Array.isArray(step.lps));
+      assert.ok(Array.isArray(step.matches));
+      assert.ok(step.result === null || Array.isArray(step.result));
+    }
+  }
+});
 
 test("builds LPS arrays for repeated and bordered patterns", () => {
   assert.deepEqual(lps("abab"), [0, 0, 1, 2]);

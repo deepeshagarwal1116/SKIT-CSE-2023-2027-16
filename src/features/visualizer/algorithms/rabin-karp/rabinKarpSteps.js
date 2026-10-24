@@ -3,6 +3,20 @@
 export const HASH_BASE = 257;
 export const HASH_MODULUS = 1_000_000_007;
 
+export const INITIAL_STATE = {
+  windowStart: null,
+  windowHash: 0,
+  patternHash: 0,
+  high: null,
+  phase: "setup",
+  currentTextIndex: null,
+  currentPatternIndex: null,
+  verifyIndex: null,
+  collision: false,
+  matches: [],
+  result: null,
+};
+
 export const CODE = {
   1: "const textChars = Array.from(text);",
   2: "const patternChars = Array.from(pattern);",

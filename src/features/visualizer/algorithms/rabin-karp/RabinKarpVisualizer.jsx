@@ -4,13 +4,13 @@ import { useVisualizer } from "../../engine/useVisualizer";
 import { spokenText, useNarration } from "../../narration/useNarration";
 import NarrationControls from "../../narration/NarrationControls";
 import { ArrayBoxes, ErrorText, Field, RunButton, Stat } from "../../kits";
-import { CODE, HASH_BASE, HASH_MODULUS, rabinKarpSteps } from "./rabinKarpSteps";
+import { CODE, HASH_BASE, HASH_MODULUS, INITIAL_STATE, rabinKarpSteps } from "./rabinKarpSteps";
 
 const MAX_TEXT_CHARACTERS = 18;
 const MAX_PATTERN_CHARACTERS = 8;
 
 export default function RabinKarpVisualizer() {
-  const visualizer = useVisualizer({ defaultSpeed: 900 });
+  const visualizer = useVisualizer({ defaultSpeed: 900, initialState: INITIAL_STATE });
   const narration = useNarration(visualizer);
   const [text, setText] = useState("abracadabra");
   const [pattern, setPattern] = useState("abra");

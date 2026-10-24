@@ -4,13 +4,13 @@ import { useVisualizer } from "../../engine/useVisualizer";
 import { spokenText, useNarration } from "../../narration/useNarration";
 import NarrationControls from "../../narration/NarrationControls";
 import { ArrayBoxes, ErrorText, Field, RunButton, Stat } from "../../kits";
-import { CODE, zAlgorithmSteps } from "./zAlgorithmSteps";
+import { CODE, INITIAL_STATE, zAlgorithmSteps } from "./zAlgorithmSteps";
 
 const MAX_TEXT_CHARACTERS = 18;
 const MAX_PATTERN_CHARACTERS = 8;
 
 export default function ZAlgorithmVisualizer() {
-  const visualizer = useVisualizer({ defaultSpeed: 900 });
+  const visualizer = useVisualizer({ defaultSpeed: 900, initialState: INITIAL_STATE });
   const narration = useNarration(visualizer);
   const [text, setText] = useState("ababcababc");
   const [pattern, setPattern] = useState("ababc");
