@@ -38,6 +38,9 @@ import balancedParentheses from "./balanced-parentheses.js";
 import stackUsingQueues from "./stack-using-queues.js";
 import monotonicStack from "./monotonic-stack.js";
 import infixToPostfix from "./infix-to-postfix.js";
+import kmpPatternMatching from "./kmp-pattern-matching.js";
+import zAlgorithm from "./z-algorithm.js";
+import manacher from "./manacher.js";
 export const QUIZ_BANKS = [
   classicBinarySearch,
   bubbleSort,
@@ -74,4 +77,7 @@ export const QUIZ_BANKS = [
   stackUsingQueues,
   monotonicStack,
   infixToPostfix,
+  kmpPatternMatching,
+  zAlgorithm,
+  manacher,
 ];
