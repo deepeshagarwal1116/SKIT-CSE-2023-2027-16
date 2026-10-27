@@ -55,6 +55,13 @@
   border-color: #94a3b8;
   box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
 }
+.light .algorithm-card-surface {
+  border-color: #cbd5e1;
+  background-color: #f8fafc;
+}
+.light .algorithm-card-surface:hover {
+  border-color: #94a3b8;
+}
 .light .progress-snapshot {
   border-color: #bfdbfe;
   background-color: #eff6ff;
