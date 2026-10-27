@@ -15,6 +15,7 @@ import { useProgress } from "../progress/useProgress";
 import { useApi } from "../../shared/hooks/useApi";
 import { EmptyState } from "../../shared/components/Status";
 import RecursionRevision from "./RecursionRevision";
+import StackRevision from "./StackRevision";
 
 const BASE_TABS = [
   { id: "algorithms", label: "Algorithms", icon: ListTree },
@@ -35,7 +36,7 @@ export default function TopicPage() {
 
   if (!topic) return <Navigate to="/" replace />;
 
-  const tabs = topic.id === "recursion"
+  const tabs = ["recursion", "stack"].includes(topic.id)
     ? [...BASE_TABS, { id: "revision", label: "Revision", icon: BookOpen }]
     : BASE_TABS;
   // Old links used ?tab=practice; treat them as the Questions tab.
@@ -131,6 +132,7 @@ export default function TopicPage() {
         {tab === "quiz" && <ExamPanel topicId={topic.id} name={topic.name} />}
         {tab === "questions" && <PracticeQuestions practice={practice} name={topic.name} />}
         {tab === "revision" && topic.id === "recursion" && <RecursionRevision />}
+        {tab === "revision" && topic.id === "stack" && <StackRevision />}
       </section>
     </div>
   );
