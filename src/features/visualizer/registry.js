@@ -40,6 +40,7 @@ const VISUALIZERS = {
   "factorial-fibonacci": lazy(() => import("./algorithms/factorial-fibonacci/RecursionVisualizer")), // TreeView
   "tower-of-hanoi": lazy(() => import("./algorithms/tower-of-hanoi/TowerOfHanoiVisualizer")), // CallStack + pegs
   "generate-subsets": lazy(() => import("./algorithms/generate-subsets/GenerateSubsetsVisualizer")), // TreeView + CallStack
+  permutations: lazy(() => import("./algorithms/backtracking/PermutationsVisualizer")), // ArrayBoxes + CallStack
   "level-order-traversal": lazy(() => import("./algorithms/level-order-traversal/LevelOrderVisualizer")), // TreeView + queue
   "bst-operations": lazy(() => import("./algorithms/bst-operations/BstVisualizer")), // TreeView, tree changes per step
   "lowest-common-ancestor": lazy(() => import("./algorithms/lowest-common-ancestor/LcaVisualizer")), // TreeView
