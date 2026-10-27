@@ -44,6 +44,15 @@ test("the Sorting exam is complete: 30 questions, 30 minutes", () => {
   assert.equal(sorting.durationMinutes, 30);
 });
 
+test("the Arrays exam covers the full topic: 30 questions, 30 minutes", () => {
+  const arrays = EXAMS.find((e) => e.topicId === "arrays");
+  assert.equal(arrays.questions.length, 30);
+  assert.equal(arrays.durationMinutes, 30);
+  for (const prefix of ["arr-tp-", "arr-ps-", "arr-rot-", "arr-kad-", "arr-dnf-"]) {
+    assert.equal(arrays.questions.filter((q) => q.id.startsWith(prefix)).length, 5, `${prefix} coverage`);
+  }
+});
+
 test("the Linked List exam is complete: 30 questions, 30 minutes", () => {
   const linkedList = EXAMS.find((e) => e.topicId === "linked-list");
   assert.equal(linkedList.questions.length, 30);

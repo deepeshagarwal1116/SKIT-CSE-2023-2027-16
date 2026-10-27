@@ -140,6 +140,22 @@ test("Radix Sort practice includes the direct algorithm and sorting applications
   assert.ok(problems.every((problem) => /^https:\/\//.test(problem.url)));
 });
 
+test("Arrays practice covers every curriculum algorithm and has an Important list", () => {
+  const arrays = PRACTICE_TOPICS.find((topic) => topic.topicId === "arrays");
+  const arrayAlgorithms = CURRICULUM.find((topic) => topic.id === "arrays").algorithms;
+
+  assert.deepEqual(
+    arrays.sections.filter((section) => section.algorithmId).map((section) => section.algorithmId).sort(),
+    arrayAlgorithms.map((algorithm) => algorithm.id).sort()
+  );
+  assert.ok(arrays.important.length >= 5);
+  assert.ok(arrays.important.every((id) => arrays.problems[id]));
+  assert.ok(arrays.sections.find((section) => section.algorithmId === "prefix-sum").problems.includes("lc-560"));
+  assert.ok(arrays.sections.find((section) => section.algorithmId === "array-rotation").problems.includes("lc-189"));
+  assert.ok(arrays.sections.find((section) => section.algorithmId === "kadanes-algorithm").problems.includes("lc-53"));
+  assert.ok(arrays.sections.find((section) => section.algorithmId === "dutch-national-flag").problems.includes("lc-75"));
+});
+
 test("topicPractice marks a solved question everywhere it appears", () => {
   const bs = topicPractice("binary-search", new Set(["lc-704"]));
   assert.equal(bs.important.find((p) => p.id === "lc-704").solved, true);
@@ -150,6 +166,6 @@ test("topicPractice marks a solved question everywhere it appears", () => {
 });
 
 test("topics without questions return empty lists", () => {
-  assert.deepEqual(topicPractice("arrays"), { topicId: "arrays", important: [], sections: [], total: 0, solvedCount: 0 });
+  assert.deepEqual(topicPractice("queue"), { topicId: "queue", important: [], sections: [], total: 0, solvedCount: 0 });
   assert.ok(totalProblems() >= 13);
 });
