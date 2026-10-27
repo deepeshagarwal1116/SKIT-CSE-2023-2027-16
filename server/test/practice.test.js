@@ -98,6 +98,15 @@ test("Recursion practice has questions for every recursion algorithm", () => {
   assert.ok(recursion.sections.every((section) => section.problems.length > 0));
 });
 
+test("Stack practice has questions for every stack algorithm", () => {
+  const stack = PRACTICE_TOPICS.find((topic) => topic.topicId === "stack");
+  const algorithmIds = ALL_ALGORITHMS.filter((algorithm) => algorithm.topicId === "stack").map((algorithm) => algorithm.id);
+  const sections = stack.sections.filter((section) => section.algorithmId);
+
+  assert.deepEqual(sections.map((section) => section.algorithmId).sort(), algorithmIds.sort());
+  assert.ok(sections.every((section) => section.problems.length > 0));
+});
+
 test("Heap Sort practice includes a direct exercise and heap applications", () => {
   const sorting = PRACTICE_TOPICS.find((topic) => topic.topicId === "sorting");
   const heapSort = sorting.sections.find((section) => section.algorithmId === "heap-sort");
