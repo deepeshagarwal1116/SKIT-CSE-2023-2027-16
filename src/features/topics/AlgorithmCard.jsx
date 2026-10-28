@@ -26,7 +26,7 @@ export default function AlgorithmCard({ topicId, algorithm, features, status, be
     );
 
   return (
-    <div className="relative flex h-full flex-col rounded-2xl border border-gray-800 bg-gray-900/70 p-5 transition hover:-translate-y-0.5 hover:border-gray-600">
+    <div className="algorithm-card-surface relative flex h-full flex-col rounded-2xl border border-gray-800 bg-gray-900/70 p-5 transition hover:-translate-y-0.5 hover:border-gray-600">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <h3 className="font-semibold text-gray-200">

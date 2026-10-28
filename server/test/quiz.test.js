@@ -115,6 +115,18 @@ test("Palindrome Check quiz is available", () => {
   assert.equal(quiz.questionsPerAttempt, 5);
 });
 
+test("Two Pointers quiz is available with a complete question bank", () => {
+  const quiz = listQuizzes().find((item) => item.quizId === "two-pointers");
+  assert.equal(quiz.questionCount, 20);
+  assert.equal(quiz.questionsPerAttempt, 5);
+});
+
+test("Prefix Sum quiz is available with a complete question bank", () => {
+  const quiz = listQuizzes().find((item) => item.quizId === "prefix-sum");
+  assert.equal(quiz.questionCount, 15);
+  assert.equal(quiz.questionsPerAttempt, 5);
+});
+
 test("selectQuestions picks distinct questions and prefers unseen ones", () => {
   const seen = new Map([["q1", 3], ["q2", 1]]);
   const picked = selectQuestions(bank.questions, 2, seen).map((q) => q.id).sort();

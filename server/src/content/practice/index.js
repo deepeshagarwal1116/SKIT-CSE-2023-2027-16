@@ -3,6 +3,7 @@
 // To add questions for a topic: copy binary-search.js to <topic-id>.js and add it below.
 import binarySearch from "./binary-search.js";
 import sorting from "./sorting.js";
+import arrays from "./arrays.js";
 import linkedList from "./linked-list.js";
 import trees from "./trees.js";
 import hashing from "./hashing.js";
@@ -11,4 +12,4 @@ import graphs from "./graphs.js";
 import dynamicProgramming from "./dynamic-programming.js";
 import recursion from "./recursion.js";
 
-export const PRACTICE_TOPICS = [binarySearch, sorting, linkedList, trees, hashing, stack, graphs, dynamicProgramming, recursion];
+export const PRACTICE_TOPICS = [binarySearch, sorting, arrays, linkedList, trees, hashing, stack, graphs, dynamicProgramming, recursion];
