@@ -33,11 +33,11 @@ Topic exam: 1/30 · 30 min · Important questions: —
 
 | Algorithm | Id | Difficulty | Kit | Visualizer | Quiz | Questions |
 |---|---|---|---|---|---|---|
-| Two Pointers | `two-pointers` | Easy | ArrayBoxes | — | — | — |
-| Prefix Sum | `prefix-sum` | Easy | ArrayBoxes | — | — | — |
-| Array Rotation | `array-rotation` | Easy | ArrayBoxes | — | — | — |
-| Kadane's Algorithm | `kadanes-algorithm` | Medium | ArrayBoxes | — | — | — |
-| Dutch National Flag | `dutch-national-flag` | Medium | ArrayBoxes | — | — | — |
+| Two Pointers | `two-pointers` | Easy | ArrayBoxes | ✅ | 20/15 ✅ | 4 |
+| Prefix Sum | `prefix-sum` | Easy | ArrayBoxes | — | — | 5 |
+| Array Rotation | `array-rotation` | Easy | ArrayBoxes | — | — | 3 |
+| Kadane's Algorithm | `kadanes-algorithm` | Medium | ArrayBoxes | — | — | 4 |
+| Dutch National Flag | `dutch-national-flag` | Medium | ArrayBoxes | — | — | 5 |
 
 ## Binary Search
 

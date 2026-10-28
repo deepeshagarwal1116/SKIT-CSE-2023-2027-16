@@ -9,6 +9,7 @@ const VISUALIZERS = {
   // Examples, one per kit
   "classic-binary-search": lazy(() => import("./algorithms/classic-binary-search/BinarySearchVisualizer")), // ArrayBoxes
   "anagram-check": lazy(() => import("./algorithms/anagram-check/AnagramCheckVisualizer")), // GridTable
+  "two-pointers": lazy(() => import("./algorithms/two-pointers/TwoPointersVisualizer")), // ArrayBoxes
   "palindrome-check": lazy(() => import("./algorithms/palindrome-check/PalindromeCheckVisualizer")), // ArrayBoxes
   "stack-operations": lazy(() => import("./algorithms/stack/StackOperationsVisualizer")), // Stack
   "balanced-parentheses": lazy(() => import("./algorithms/stack/BalancedParenthesesVisualizer")), // Stack

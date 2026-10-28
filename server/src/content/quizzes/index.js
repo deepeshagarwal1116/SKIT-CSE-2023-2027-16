@@ -41,6 +41,7 @@ import infixToPostfix from "./infix-to-postfix.js";
 import kmpPatternMatching from "./kmp-pattern-matching.js";
 import zAlgorithm from "./z-algorithm.js";
 import manacher from "./manacher.js";
+import twoPointers from "./two-pointers.js";
 export const QUIZ_BANKS = [
   classicBinarySearch,
   bubbleSort,
@@ -80,4 +81,5 @@ export const QUIZ_BANKS = [
   kmpPatternMatching,
   zAlgorithm,
   manacher,
+  twoPointers,
 ];
