@@ -72,7 +72,8 @@ const KIT = {
 
 const yes = "✅";
 const no = "—";
-const frac = (n, target) => (n ? `${n}/${target}${n >= target ? " ✅" : ""}` : no);
+const frac = (n, target) =>
+  n ? `${Math.min(n, target)}/${target}${n >= target ? " ✅" : ""}` : no;
 
 let total = 0;
 let withVisualizer = 0;

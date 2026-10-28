@@ -156,6 +156,18 @@ test("Arrays practice covers every curriculum algorithm and has an Important lis
   assert.ok(arrays.sections.find((section) => section.algorithmId === "dutch-national-flag").problems.includes("lc-75"));
 });
 
+test("Prefix Sum practice includes core range-query and prefix applications", () => {
+  const arrays = PRACTICE_TOPICS.find((topic) => topic.topicId === "arrays");
+  const prefixSum = arrays.sections.find((section) => section.algorithmId === "prefix-sum");
+  const problems = prefixSum.problems.map((id) => arrays.problems[id]);
+
+  assert.deepEqual(prefixSum.problems, ["lc-1480", "lc-303", "lc-724", "lc-560", "lc-974"]);
+  assert.ok(problems.some((problem) => problem.title === "Running Sum of 1d Array"));
+  assert.ok(problems.some((problem) => problem.title === "Range Sum Query - Immutable"));
+  assert.ok(problems.some((problem) => problem.title === "Subarray Sum Equals K"));
+  assert.ok(problems.every((problem) => problem.platform === "LeetCode"));
+});
+
 test("topicPractice marks a solved question everywhere it appears", () => {
   const bs = topicPractice("binary-search", new Set(["lc-704"]));
   assert.equal(bs.important.find((p) => p.id === "lc-704").solved, true);
