@@ -32,6 +32,7 @@ import treeTraversals from "./tree-traversals.js";
 import levelOrderTraversal from "./level-order-traversal.js";
 import bstOperations from "./bst-operations.js";
 import lowestCommonAncestor from "./lowest-common-ancestor.js";
+import avlTree from "./avl-tree.js";
 import palindromeCheck from "./palindrome-check.js";
 import stackOperations from "./stack-operations.js";
 import balancedParentheses from "./balanced-parentheses.js";
@@ -73,6 +74,7 @@ export const QUIZ_BANKS = [
   generateSubsets,
   bstOperations,
   lowestCommonAncestor,
+  avlTree,
   palindromeCheck,
   stackOperations,
   balancedParentheses,

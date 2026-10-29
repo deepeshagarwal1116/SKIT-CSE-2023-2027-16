@@ -141,6 +141,12 @@ test("public questions hide the answer and explanation", () => {
   assert.deepEqual(Object.keys(toPublicQuestion(bank.questions[0])).sort(), ["id", "options", "prompt"]);
 });
 
+test("AVL Tree Rotations quiz is available with a complete question bank", () => {
+  const quiz = listQuizzes().find((item) => item.quizId === "avl-tree");
+  assert.equal(quiz.questionCount, 15);
+  assert.equal(quiz.questionsPerAttempt, 5);
+});
+
 test("gradeAttempt scores answers and treats skips as incorrect", () => {
   const graded = gradeAttempt(bank, [
     { questionId: "q1", selectedIndex: 0 },
