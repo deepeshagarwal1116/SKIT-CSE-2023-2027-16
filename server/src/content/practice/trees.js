@@ -24,12 +24,17 @@ export default {
     "lc-235": { title: "Lowest Common Ancestor of a Binary Search Tree", platform: "LeetCode", url: "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/", difficulty: "Medium" },
     "lc-236": { title: "Lowest Common Ancestor of a Binary Tree", platform: "LeetCode", url: "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/", difficulty: "Medium" },
     "lc-1123": { title: "Lowest Common Ancestor of Deepest Leaves", platform: "LeetCode", url: "https://leetcode.com/problems/lowest-common-ancestor-of-deepest-leaves/", difficulty: "Medium" },
+    "lc-110": { title: "Balanced Binary Tree", platform: "LeetCode", url: "https://leetcode.com/problems/balanced-binary-tree/", difficulty: "Easy" },
+    "lc-108": { title: "Convert Sorted Array to Binary Search Tree", platform: "LeetCode", url: "https://leetcode.com/problems/convert-sorted-array-to-binary-search-tree/", difficulty: "Easy" },
+    "lc-109": { title: "Convert Sorted List to Binary Search Tree", platform: "LeetCode", url: "https://leetcode.com/problems/convert-sorted-list-to-binary-search-tree/", difficulty: "Medium" },
+    "lc-1382": { title: "Balance a Binary Search Tree", platform: "LeetCode", url: "https://leetcode.com/problems/balance-a-binary-search-tree/", difficulty: "Medium" },
   },
-  important: ["lc-94", "lc-144", "lc-145", "lc-102", "lc-103", "lc-199", "lc-98", "lc-450", "lc-235", "lc-236"],
+  important: ["lc-94", "lc-144", "lc-145", "lc-102", "lc-103", "lc-199", "lc-98", "lc-450", "lc-235", "lc-236", "lc-110"],
   sections: [
     { algorithmId: "tree-traversals", problems: ["lc-94", "lc-144", "lc-145"] },
     { algorithmId: "level-order-traversal", problems: ["lc-102", "lc-107", "lc-103", "lc-199", "lc-111"] },
     { algorithmId: "bst-operations", problems: ["lc-700", "lc-701", "lc-450", "lc-98", "lc-230"] },
     { algorithmId: "lowest-common-ancestor", problems: ["lc-235", "lc-236", "lc-1123"] },
+    { algorithmId: "avl-tree", problems: ["lc-110", "lc-108", "lc-1382", "lc-109"] },
   ],
 };

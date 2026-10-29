@@ -106,6 +106,12 @@ test("grading rejects answers that do not belong to the paper", () => {
   );
 });
 
+test("the Trees exam is complete: 30 questions, 30 minutes", () => {
+  const trees = EXAMS.find((e) => e.topicId === "trees");
+  assert.equal(trees.questions.length, 30);
+  assert.equal(trees.durationMinutes, 30);
+});
+
 test("the review shows the attempt exactly as it was presented", () => {
   const paper = [{ questionId: "e2", optionOrder: [1, 0] }, { questionId: "e1", optionOrder: [2, 0, 1] }];
   const graded = gradeExam(exam, paper, [{ questionId: "e2", selectedIndex: 0 }, { questionId: "e1", selectedIndex: 0 }]);

@@ -49,6 +49,7 @@ const VISUALIZERS = {
   "level-order-traversal": lazy(() => import("./algorithms/level-order-traversal/LevelOrderVisualizer")), // TreeView + queue
   "bst-operations": lazy(() => import("./algorithms/bst-operations/BstVisualizer")), // TreeView, tree changes per step
   "lowest-common-ancestor": lazy(() => import("./algorithms/lowest-common-ancestor/LcaVisualizer")), // TreeView
+  "avl-tree": lazy(() => import("./algorithms/avl-tree/AvlVisualizer")), // TreeView, rotations move nodes per step
   bfs: lazy(() => import("./algorithms/bfs/BfsVisualizer")), // GraphView
   dijkstra: lazy(() => import("./algorithms/dijkstra/DijkstraVisualizer")), // GraphView + min-priority queue
   "fibonacci-dp": lazy(() => import("./algorithms/fibonacci-dp/FibonacciVisualizer")), // GridTable
