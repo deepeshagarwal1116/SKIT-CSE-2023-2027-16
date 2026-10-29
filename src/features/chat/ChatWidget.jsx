@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Bot, Send, X } from "lucide-react";
 import { askTutor, getChatStatus } from "./api";
 import { useScreenContext } from "./screenContext";
@@ -49,7 +50,9 @@ export default function ChatWidget({ algorithmTitle, topicTitle }) {
     }
   };
 
-  return (
+  // Rendered into <body>: a page wrapper with a CSS transform would otherwise become the
+  // containing block of "fixed" and push the widget to the bottom of the page.
+  return createPortal(
     <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-3 sm:bottom-6 sm:right-6">
       {open && (
         <section
@@ -140,6 +143,7 @@ export default function ChatWidget({ algorithmTitle, topicTitle }) {
       >
         <Bot className="h-5 w-5" aria-hidden="true" /> AI Tutor
       </button>
-    </div>
+    </div>,
+    document.body
   );
 }
