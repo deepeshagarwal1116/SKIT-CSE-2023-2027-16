@@ -27,8 +27,8 @@ export default function DashboardPage() {
     .filter(Boolean);
 
   return (
-    <div className="space-y-14">
-      <header className="relative mt-4 text-center sm:mt-8">
+    <div className="dashboard-page space-y-14">
+      <header className="dashboard-hero relative mt-4 text-center sm:mt-8">
         <div className="mb-6 flex items-center justify-center gap-x-4 sm:gap-x-6">
           <div className="relative">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" className="h-12 w-12 sm:h-16 sm:w-16 md:h-20 md:w-20 animated-icon animate-color-shift" aria-hidden="true">
@@ -37,7 +37,7 @@ export default function DashboardPage() {
                 <path d="m15.5 12l1.227 1.057c.515.445.773.667.773.943s-.258.498-.773.943L15.5 16m-8-4l-1.227 1.057c-.515.445-.773.667-.773.943s.258.498.773.943L7.5 16m5-5l-2 6" />
               </g>
             </svg>
-            <Sparkles className="absolute -right-2 -top-2 h-4 w-4 text-white sm:h-5 sm:w-5" aria-hidden="true" />
+            <Sparkles className="dashboard-sparkle absolute -right-2 -top-2 h-4 w-4 text-white sm:h-5 sm:w-5" aria-hidden="true" />
           </div>
           <h1 className="dashboard-greeting animated-gradient bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text pb-1 text-4xl font-black leading-[1.15] tracking-tighter text-transparent sm:text-5xl md:text-7xl">
             Hi, {user?.name || "there"} 👋
@@ -63,7 +63,7 @@ export default function DashboardPage() {
           </h2>
           <div className="flex flex-wrap gap-2">
             {starred.map((s) => (
-              <Link key={s.id} to={s.to} className="rounded-full border border-yellow-400/30 bg-yellow-400/10 px-3 py-1.5 text-sm text-yellow-200 hover:bg-yellow-400/20">
+              <Link key={s.id} to={s.to} className="dashboard-starred-link rounded-full border border-yellow-400/30 bg-yellow-400/10 px-3 py-1.5 text-sm text-yellow-200 hover:bg-yellow-400/20">
                 {s.label}
               </Link>
             ))}
@@ -90,7 +90,7 @@ function Section({ icon: Icon, title, subtitle, children }) {
   return (
     <section>
       <div className="mb-5">
-        <h2 className="flex items-center gap-2 text-2xl font-bold text-gray-200">
+        <h2 className="dashboard-section-title flex items-center gap-2 text-2xl font-bold text-gray-200">
           <Icon className="h-6 w-6 text-blue-400" aria-hidden="true" /> {title}
         </h2>
         {subtitle && <p className="mt-1 text-sm text-gray-400">{subtitle}</p>}
