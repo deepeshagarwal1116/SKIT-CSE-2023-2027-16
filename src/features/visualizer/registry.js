@@ -12,6 +12,7 @@ const VISUALIZERS = {
   "two-pointers": lazy(() => import("./algorithms/two-pointers/TwoPointersVisualizer")), // ArrayBoxes
   "prefix-sum": lazy(() => import("./algorithms/prefix-sum/PrefixSumVisualizer")), // ArrayBoxes
   "array-rotation": lazy(() => import("./algorithms/array-rotation/ArrayRotationVisualizer")), // ArrayBoxes
+  "kadanes-algorithm": lazy(() => import("./algorithms/kadanes-algorithm/KadaneVisualizer")), // ArrayBoxes
   "palindrome-check": lazy(() => import("./algorithms/palindrome-check/PalindromeCheckVisualizer")), // ArrayBoxes
   "stack-operations": lazy(() => import("./algorithms/stack/StackOperationsVisualizer")), // Stack
   "balanced-parentheses": lazy(() => import("./algorithms/stack/BalancedParenthesesVisualizer")), // Stack
