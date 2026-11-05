@@ -11,6 +11,7 @@ const VISUALIZERS = {
   "anagram-check": lazy(() => import("./algorithms/anagram-check/AnagramCheckVisualizer")), // GridTable
   "two-pointers": lazy(() => import("./algorithms/two-pointers/TwoPointersVisualizer")), // ArrayBoxes
   "prefix-sum": lazy(() => import("./algorithms/prefix-sum/PrefixSumVisualizer")), // ArrayBoxes
+  "array-rotation": lazy(() => import("./algorithms/array-rotation/ArrayRotationVisualizer")), // ArrayBoxes
   "palindrome-check": lazy(() => import("./algorithms/palindrome-check/PalindromeCheckVisualizer")), // ArrayBoxes
   "stack-operations": lazy(() => import("./algorithms/stack/StackOperationsVisualizer")), // Stack
   "balanced-parentheses": lazy(() => import("./algorithms/stack/BalancedParenthesesVisualizer")), // Stack
