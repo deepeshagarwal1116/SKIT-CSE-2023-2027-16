@@ -4,12 +4,12 @@ import { useVisualizer } from "../../engine/useVisualizer";
 import { spokenText, useNarration } from "../../narration/useNarration";
 import NarrationControls from "../../narration/NarrationControls";
 import { ArrayBoxes, ErrorText, Field, RunButton, Stat } from "../../kits";
-import { CODE, palindromeCheckSteps } from "./palindromeCheckSteps";
+import { CODE, INITIAL_STATE, palindromeCheckSteps } from "./palindromeCheckSteps";
 
 const MAX_CHARACTERS = 12;
 
 export default function PalindromeCheckVisualizer() {
-  const visualizer = useVisualizer({ defaultSpeed: 900 });
+  const visualizer = useVisualizer({ defaultSpeed: 900, initialState: INITIAL_STATE });
   const narration = useNarration(visualizer);
   const [input, setInput] = useState("racecar");
   const [characters, setCharacters] = useState([]);

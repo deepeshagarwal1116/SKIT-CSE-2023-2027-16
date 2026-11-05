@@ -14,6 +14,24 @@ export const CODE = {
   13: "return matches;",
 };
 
+export const INITIAL_STATE = {
+  phase: "setup",
+  action: "setup",
+  combined: [],
+  separator: [],
+  z: [],
+  matches: [],
+  result: null,
+  index: null,
+  left: 0,
+  right: 0,
+  comparedPrefixIndex: null,
+  comparedCombinedIndex: null,
+  reuseIndex: null,
+  previousL: null,
+  previousR: null,
+};
+
 const label = (value) => {
   if (typeof value !== "string") return "separator";
   const point = value.codePointAt(0);

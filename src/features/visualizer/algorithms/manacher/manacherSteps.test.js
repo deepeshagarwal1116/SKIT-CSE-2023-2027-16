@@ -5,9 +5,22 @@ import { CURRICULUM, QUIZ_ITEMS } from "../../../topics/curriculum.js";
 import { QUIZ_BANKS } from "../../../../../server/src/content/quizzes/index.js";
 import { hasVisualizer } from "../../registry.js";
 import { checkNarration } from "../stepChecks.js";
-import { CODE, manacherSteps } from "./manacherSteps.js";
+import { CODE, INITIAL_STATE, manacherSteps } from "./manacherSteps.js";
 
 const result = (input) => manacherSteps(input).at(-1).result;
+
+test("initial and generated states satisfy the visualizer render schema", () => {
+  assert.deepEqual(INITIAL_STATE.transformed, []);
+  assert.deepEqual(INITIAL_STATE.radii, []);
+  assert.equal(INITIAL_STATE.result, null);
+  for (const input of ["racecar", "cbbd", "abc", ""]) {
+    for (const step of manacherSteps(input)) {
+      assert.ok(Array.isArray(step.transformed));
+      assert.ok(Array.isArray(step.radii));
+      assert.ok(step.result === null || typeof step.result?.substring === "string");
+    }
+  }
+});
 
 test("handles empty and single-character strings", () => {
   assert.deepEqual(result(""), { substring: "", startIndex: 0, endIndex: -1 });

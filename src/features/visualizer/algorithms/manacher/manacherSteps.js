@@ -13,6 +13,24 @@ export const CODE = {
   12: "return { substring, startIndex, endIndex, radius };",
 };
 
+export const INITIAL_STATE = {
+  phase: "scan",
+  action: "setup",
+  transformed: [],
+  radii: [],
+  center: 0,
+  right: 0,
+  bestCenter: 0,
+  bestRadius: 0,
+  bestStart: 0,
+  bestEnd: -1,
+  index: null,
+  mirror: null,
+  comparedLeft: null,
+  comparedRight: null,
+  result: null,
+};
+
 const label = (value) => {
   const point = value.codePointAt(0);
   return point >= 0x20 && point <= 0x7e

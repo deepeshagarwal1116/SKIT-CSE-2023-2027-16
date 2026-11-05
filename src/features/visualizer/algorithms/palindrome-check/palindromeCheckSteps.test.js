@@ -2,7 +2,20 @@ import test from "node:test";
 import assert from "node:assert/strict";
 
 import { checkNarration } from "../stepChecks.js";
-import { CODE, palindromeCheckSteps } from "./palindromeCheckSteps.js";
+import { CODE, INITIAL_STATE, palindromeCheckSteps } from "./palindromeCheckSteps.js";
+
+test("initial and generated states satisfy the visualizer render schema", () => {
+  assert.deepEqual(INITIAL_STATE.matchedIndices, []);
+  assert.equal(INITIAL_STATE.result, null);
+  for (const input of ["", "x", "abba", "abca"]) {
+    for (const step of palindromeCheckSteps(input)) {
+      assert.ok(Array.isArray(step.matchedIndices));
+      assert.ok(step.result === null || typeof step.result === "boolean");
+      assert.equal(typeof step.left, "number");
+      assert.equal(typeof step.right, "number");
+    }
+  }
+});
 
 test("reports true for empty, single-character, even and odd palindromes", () => {
   for (const input of ["", "x", "abba", "racecar"]) {

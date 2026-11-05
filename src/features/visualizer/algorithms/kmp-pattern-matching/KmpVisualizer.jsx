@@ -4,13 +4,13 @@ import { useVisualizer } from "../../engine/useVisualizer";
 import { spokenText, useNarration } from "../../narration/useNarration";
 import NarrationControls from "../../narration/NarrationControls";
 import { ArrayBoxes, ErrorText, Field, RunButton, Stat } from "../../kits";
-import { CODE, kmpSteps } from "./kmpSteps";
+import { CODE, INITIAL_STATE, kmpSteps } from "./kmpSteps";
 
 const MAX_TEXT_CHARACTERS = 18;
 const MAX_PATTERN_CHARACTERS = 8;
 
 export default function KmpVisualizer() {
-  const visualizer = useVisualizer({ defaultSpeed: 900 });
+  const visualizer = useVisualizer({ defaultSpeed: 900, initialState: INITIAL_STATE });
   const narration = useNarration(visualizer);
   const [text, setText] = useState("ababababca");
   const [pattern, setPattern] = useState("ababac");
