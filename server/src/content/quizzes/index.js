@@ -44,6 +44,8 @@ import zAlgorithm from "./z-algorithm.js";
 import manacher from "./manacher.js";
 import twoPointers from "./two-pointers.js";
 import prefixSum from "./prefix-sum.js";
+import arrayRotation from "./array-rotation.js";
+import kadanesAlgorithm from "./kadanes-algorithm.js";
 export const QUIZ_BANKS = [
   classicBinarySearch,
   bubbleSort,
@@ -86,4 +88,6 @@ export const QUIZ_BANKS = [
   manacher,
   twoPointers,
   prefixSum,
+  arrayRotation,
+  kadanesAlgorithm,
 ];

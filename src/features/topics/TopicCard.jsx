@@ -18,7 +18,7 @@ export default function TopicCard({ topic, progress, starred, onToggleStar }) {
       className="group relative block h-full rounded-3xl transition-all duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
     >
       <div className={`absolute -inset-1 rounded-3xl bg-gradient-to-br ${accent.gradient} opacity-0 blur-md transition duration-300 group-hover:opacity-25`} />
-      <div className={`topic-card-surface relative flex h-full flex-col rounded-3xl border bg-gray-900/95 p-5 ${accent.border}`}>
+      <div data-accent={topic.accent} className={`topic-card-surface relative flex h-full flex-col rounded-3xl border bg-gray-900/95 p-5 ${accent.border}`}>
         <div className="flex items-start gap-3">
           <div className={`rounded-2xl p-3 ${accent.iconBg} transition group-hover:scale-110`}>
             <Icon className={`h-7 w-7 ${accent.iconColor}`} aria-hidden="true" />
