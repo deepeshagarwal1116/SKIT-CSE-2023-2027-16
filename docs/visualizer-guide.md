@@ -30,6 +30,12 @@ shows a multiplier, not a duration in seconds.
 Radix Sort combines `GridTable` (digit frequencies and cumulative positions) with `Bars`
 (input and output arrays) to show stable least-significant-digit passes. Its visual demo accepts
 up to 10 non-negative integers from 0 to 999.
+Prefix Sum uses two `ArrayBoxes` rows to build a leading-zero prefix array, then highlights the
+two prefix boundaries used for an inclusive range query: `prefix[right + 1] - prefix[left]`.
+Array Rotation normalizes `k` and shows the three in-place reversals used for a right rotation:
+the whole array, the first `k` values, and the remaining suffix. Negative counts rotate left.
+Kadane's Algorithm tracks the best subarray ending at the current index and the overall best,
+including the range bounds; initializing from the first value correctly handles all-negative input.
 
 ## 2. Copy the example folder
 

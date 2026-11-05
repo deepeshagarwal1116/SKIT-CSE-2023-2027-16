@@ -44,6 +44,15 @@ test("the Sorting exam is complete: 30 questions, 30 minutes", () => {
   assert.equal(sorting.durationMinutes, 30);
 });
 
+test("the Arrays exam covers the full topic: 30 questions, 30 minutes", () => {
+  const arrays = EXAMS.find((e) => e.topicId === "arrays");
+  assert.equal(arrays.questions.length, 30);
+  assert.equal(arrays.durationMinutes, 30);
+  for (const prefix of ["arr-tp-", "arr-ps-", "arr-rot-", "arr-kad-", "arr-dnf-"]) {
+    assert.equal(arrays.questions.filter((q) => q.id.startsWith(prefix)).length, 5, `${prefix} coverage`);
+  }
+});
+
 test("the Linked List exam is complete: 30 questions, 30 minutes", () => {
   const linkedList = EXAMS.find((e) => e.topicId === "linked-list");
   assert.equal(linkedList.questions.length, 30);
@@ -95,6 +104,12 @@ test("grading rejects answers that do not belong to the paper", () => {
     () => gradeExam(exam, paper, [{ questionId: "e1", selectedIndex: 0 }, { questionId: "e1", selectedIndex: 1 }]),
     { status: 400 }
   );
+});
+
+test("the Trees exam is complete: 30 questions, 30 minutes", () => {
+  const trees = EXAMS.find((e) => e.topicId === "trees");
+  assert.equal(trees.questions.length, 30);
+  assert.equal(trees.durationMinutes, 30);
 });
 
 test("the review shows the attempt exactly as it was presented", () => {
