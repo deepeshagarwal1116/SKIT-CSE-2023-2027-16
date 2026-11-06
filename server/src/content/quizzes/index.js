@@ -49,6 +49,7 @@ import kadanesAlgorithm from "./kadanes-algorithm.js";
 import longestCommonSubsequence from "./longest-common-subsequence.js";
 import binaryTreeMaximumPathSum from "./binary-tree-maximum-path-sum.js";
 import binaryTreeBoundaryTraversal from "./binary-tree-boundary-traversal.js";
+import verticalOrderTraversal from "./vertical-order-traversal.js";
 export const QUIZ_BANKS = [
   classicBinarySearch,
   bubbleSort,
@@ -96,4 +97,5 @@ export const QUIZ_BANKS = [
   longestCommonSubsequence,
   binaryTreeMaximumPathSum,
   binaryTreeBoundaryTraversal,
+  verticalOrderTraversal,
 ];
