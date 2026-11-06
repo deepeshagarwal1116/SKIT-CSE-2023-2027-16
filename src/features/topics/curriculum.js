@@ -168,6 +168,7 @@ export const CURRICULUM = [
       algo("lowest-common-ancestor", "Lowest Common Ancestor", "Medium", "Use recursive DFS to find the deepest common ancestor in a general binary tree."),
       algo("binary-tree-maximum-path-sum", "Binary Tree Maximum Path Sum", "Hard", "Use postorder DFS to find the highest-sum path between any two nodes."),
       algo("binary-tree-boundary-traversal", "Binary Tree Boundary Traversal", "Medium", "Traverse the root, left boundary, leaves, and reversed right boundary in anti-clockwise order."),
+      algo("vertical-order-traversal", "Vertical Order Traversal", "Hard", "Use BFS coordinates, then order columns by column, row, and value."),
       algo("avl-tree", "AVL Tree Rotations", "Hard", "Keep a BST balanced with rotations."),
     ],
   },

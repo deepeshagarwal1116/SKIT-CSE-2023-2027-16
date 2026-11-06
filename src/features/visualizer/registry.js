@@ -53,6 +53,7 @@ const VISUALIZERS = {
   "lowest-common-ancestor": lazy(() => import("./algorithms/lowest-common-ancestor/LcaVisualizer")), // TreeView
   "binary-tree-maximum-path-sum": lazy(() => import("./algorithms/binary-tree-maximum-path-sum/MaximumPathSumVisualizer")), // TreeView + CallStack
   "binary-tree-boundary-traversal": lazy(() => import("./algorithms/binary-tree-boundary-traversal/BoundaryTraversalVisualizer")), // TreeView
+  "vertical-order-traversal": lazy(() => import("./algorithms/vertical-order-traversal/VerticalOrderVisualizer")), // TreeView + BFS queue
   "avl-tree": lazy(() => import("./algorithms/avl-tree/AvlVisualizer")), // TreeView, rotations move nodes per step
   bfs: lazy(() => import("./algorithms/bfs/BfsVisualizer")), // GraphView
   dijkstra: lazy(() => import("./algorithms/dijkstra/DijkstraVisualizer")), // GraphView + min-priority queue
