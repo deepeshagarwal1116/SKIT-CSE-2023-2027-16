@@ -55,6 +55,7 @@ const VISUALIZERS = {
   "binary-tree-boundary-traversal": lazy(() => import("./algorithms/binary-tree-boundary-traversal/BoundaryTraversalVisualizer")), // TreeView
   "vertical-order-traversal": lazy(() => import("./algorithms/vertical-order-traversal/VerticalOrderVisualizer")), // TreeView + BFS queue
   "avl-tree": lazy(() => import("./algorithms/avl-tree/AvlVisualizer")), // TreeView, rotations move nodes per step
+  "binary-heap": lazy(() => import("./algorithms/binary-heap/BinaryHeapVisualizer")), // TreeView + ArrayBoxes, one marks map for both
   bfs: lazy(() => import("./algorithms/bfs/BfsVisualizer")), // GraphView
   dijkstra: lazy(() => import("./algorithms/dijkstra/DijkstraVisualizer")), // GraphView + min-priority queue
   "fibonacci-dp": lazy(() => import("./algorithms/fibonacci-dp/FibonacciVisualizer")), // GridTable
