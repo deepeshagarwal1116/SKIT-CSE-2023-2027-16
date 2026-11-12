@@ -67,33 +67,24 @@ function recorder() {
   return { state, steps, push };
 }
 
-export function stackOperationsSteps() {
+export function stackOperationsSteps(values = [4, 7, 2]) {
   const { state, steps, push } = recorder();
-  const operations = [
-    ["push", 4],
-    ["push", 7],
-    ["peek"],
-    ["push", 2],
-    ["pop"],
-    ["pop"],
-    ["pop"],
-  ];
   push(1, "Start with an empty stack. The top of the stack is shown first.", "start");
   const results = [];
-  for (const [operation, value] of operations) {
-    if (operation === "push") {
-      state.stack.push(value);
-      state.current = value;
-      push(1, `Push ${value} onto the top of the stack.`, "push");
-    } else if (operation === "peek") {
-      state.current = state.stack.at(-1);
-      results.push(state.current);
-      push(3, `Peek reads ${state.current} from the top without removing it.`, "peek");
-    } else {
-      state.current = state.stack.pop();
-      results.push(state.current);
-      push(2, `Pop removes ${state.current} from the top of the stack.`, "pop");
-    }
+  const pushValue = (value) => {
+    state.stack.push(value);
+    state.current = value;
+    push(1, `Push ${value} onto the top of the stack.`, "push");
+  };
+  values.slice(0, 2).forEach(pushValue);
+  state.current = state.stack.at(-1);
+  results.push(state.current);
+  push(3, `Peek reads ${state.current} from the top without removing it.`, "peek");
+  values.slice(2).forEach(pushValue);
+  while (state.stack.length) {
+    state.current = state.stack.pop();
+    results.push(state.current);
+    push(2, `Pop removes ${state.current} from the top of the stack.`, "pop");
   }
   push(4, "The stack is empty after the final pop.", "done");
   return { steps, code: STACK_CODE["stack-operations"], result: results };
@@ -135,7 +126,7 @@ export function balancedParenthesesSteps(expression) {
   return { steps, code: STACK_CODE["balanced-parentheses"], result: balanced };
 }
 
-export function stackUsingQueuesSteps() {
+export function stackUsingQueuesSteps(values = [3, 8, 5]) {
   const { state, steps, push } = recorder();
   const results = [];
   push(1, "Use two queues. Each push rotates older values behind the new value.", "start");
@@ -151,9 +142,7 @@ export function stackUsingQueuesSteps() {
     state.current = value;
     push(3, `Swap the queues. ${value} is now at the front, ready to pop first.`, "swap");
   };
-  pushValue(3);
-  pushValue(8);
-  pushValue(5);
+  values.forEach(pushValue);
   while (state.queue.length) {
     state.current = state.queue.shift();
     results.push(state.current);

@@ -22,15 +22,17 @@ const CONFIG = {
 };
 
 const GENERATORS = {
-  "stack-operations": () => stackOperationsSteps(),
+  "stack-operations": (input) => stackOperationsSteps(parseNumbers(input, { min: -99, max: 99, maxCount: 10 })),
   "balanced-parentheses": (input) => balancedParenthesesSteps(input),
-  "stack-using-queues": () => stackUsingQueuesSteps(),
+  "stack-using-queues": (input) => stackUsingQueuesSteps(parseNumbers(input, { min: -99, max: 99, maxCount: 10 })),
   "monotonic-stack": (input) => monotonicStackSteps(parseNumbers(input, { min: -99, max: 99, maxCount: 10 })),
   "infix-to-postfix": (input) => infixToPostfixSteps(input),
 };
 
 const INPUTS = {
+  "stack-operations": { label: "Values (comma-separated)", value: "4, 7, 2" },
   "balanced-parentheses": { label: "Bracket expression", value: "{[()]}" },
+  "stack-using-queues": { label: "Values (comma-separated)", value: "3, 8, 5" },
   "monotonic-stack": { label: "Numbers (comma-separated)", value: "2, 1, 2, 4, 3" },
   "infix-to-postfix": { label: "Infix expression", value: "A + B * (C - D)" },
 };

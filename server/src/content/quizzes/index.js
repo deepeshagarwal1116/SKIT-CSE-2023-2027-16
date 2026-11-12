@@ -51,6 +51,11 @@ import longestCommonSubsequence from "./longest-common-subsequence.js";
 import binaryTreeMaximumPathSum from "./binary-tree-maximum-path-sum.js";
 import binaryTreeBoundaryTraversal from "./binary-tree-boundary-traversal.js";
 import verticalOrderTraversal from "./vertical-order-traversal.js";
+import permutations from "./permutations.js";
+import combinationSum from "./combination-sum.js";
+import ratInAMaze from "./rat-in-a-maze.js";
+import nQueens from "./n-queens.js";
+import sudokuSolver from "./sudoku-solver.js";
 export const QUIZ_BANKS = [
   classicBinarySearch,
   bubbleSort,
@@ -100,4 +105,9 @@ export const QUIZ_BANKS = [
   binaryTreeMaximumPathSum,
   binaryTreeBoundaryTraversal,
   verticalOrderTraversal,
+  permutations,
+  combinationSum,
+  ratInAMaze,
+  nQueens,
+  sudokuSolver,
 ];

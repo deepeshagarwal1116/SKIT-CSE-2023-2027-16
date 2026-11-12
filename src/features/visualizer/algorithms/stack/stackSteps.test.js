@@ -17,6 +17,12 @@ test("stack operations follow LIFO order and finish empty", () => {
   assert.deepEqual(result.steps.at(-1).stack, []);
 });
 
+test("stack operations use the provided values", () => {
+  const result = stackOperationsSteps([1, 6, 9]);
+  assert.deepEqual(result.result, [6, 9, 6, 1]);
+  assert.deepEqual(result.steps.at(-1).stack, []);
+});
+
 test("balanced-parentheses handles matching, mismatching, and incomplete brackets", () => {
   assert.equal(balancedParenthesesSteps("{[()]}").result, true);
   assert.equal(balancedParenthesesSteps("([)]").result, false);
@@ -26,6 +32,10 @@ test("balanced-parentheses handles matching, mismatching, and incomplete bracket
 
 test("two queues implement stack pop order", () => {
   assert.deepEqual(stackUsingQueuesSteps().result, [5, 8, 3]);
+});
+
+test("two queues use the provided values in LIFO order", () => {
+  assert.deepEqual(stackUsingQueuesSteps([1, 6, 9]).result, [9, 6, 1]);
 });
 
 test("monotonic stack finds the next greater value for each input", () => {
