@@ -48,7 +48,7 @@ test("the Arrays exam covers the full topic: 30 questions, 30 minutes", () => {
   const arrays = EXAMS.find((e) => e.topicId === "arrays");
   assert.equal(arrays.questions.length, 30);
   assert.equal(arrays.durationMinutes, 30);
-  for (const prefix of ["arr-tp-", "arr-ps-", "arr-rot-", "arr-kad-", "arr-dnf-"]) {
+  for (const prefix of ["arr-tp-", "arr-ps-", "arr-rot-", "arr-kad-", "arr-dnf-", "arr-bm-"]) {
     assert.equal(arrays.questions.filter((q) => q.id.startsWith(prefix)).length, 5, `${prefix} coverage`);
   }
 });

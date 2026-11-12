@@ -154,6 +154,9 @@ test("Arrays practice covers every curriculum algorithm and has an Important lis
   assert.ok(arrays.sections.find((section) => section.algorithmId === "array-rotation").problems.includes("lc-189"));
   assert.ok(arrays.sections.find((section) => section.algorithmId === "kadanes-algorithm").problems.includes("lc-53"));
   assert.ok(arrays.sections.find((section) => section.algorithmId === "dutch-national-flag").problems.includes("lc-75"));
+  const majorityVote = arrays.sections.find((section) => section.algorithmId === "boyer-moore-majority-vote");
+  assert.ok(majorityVote.problems.includes("lc-169"));
+  assert.ok(majorityVote.problems.includes("lc-229"));
 });
 
 test("Prefix Sum practice includes core range-query and prefix applications", () => {

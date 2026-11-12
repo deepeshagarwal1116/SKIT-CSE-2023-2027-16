@@ -44,6 +44,7 @@ export const CURRICULUM = [
       algo("array-rotation", "Array Rotation", "Easy", "Rotate an array by k positions using reversals."),
       algo("kadanes-algorithm", "Kadane's Algorithm", "Medium", "Find the maximum subarray sum in a single pass."),
       algo("dutch-national-flag", "Dutch National Flag", "Medium", "Sort an array of 0s, 1s and 2s in one pass with three pointers."),
+      algo("boyer-moore-majority-vote", "Boyer–Moore Majority Vote", "Medium", "Find an element occurring more than half the time using cancellation and candidate verification."),
     ],
   },
   {

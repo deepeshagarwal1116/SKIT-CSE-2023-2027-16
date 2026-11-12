@@ -14,6 +14,7 @@ const VISUALIZERS = {
   "array-rotation": lazy(() => import("./algorithms/array-rotation/ArrayRotationVisualizer")), // ArrayBoxes
   "kadanes-algorithm": lazy(() => import("./algorithms/kadanes-algorithm/KadaneVisualizer")), // ArrayBoxes
   "dutch-national-flag": lazy(() => import("./algorithms/dutch-national-flag/DutchNationalFlagVisualizer")), // ArrayBoxes
+  "boyer-moore-majority-vote": lazy(() => import("./algorithms/boyer-moore-majority-vote/BoyerMooreMajorityVoteVisualizer")), // ArrayBoxes
   "palindrome-check": lazy(() => import("./algorithms/palindrome-check/PalindromeCheckVisualizer")), // ArrayBoxes
   "stack-operations": lazy(() => import("./algorithms/stack/StackOperationsVisualizer")), // Stack
   "balanced-parentheses": lazy(() => import("./algorithms/stack/BalancedParenthesesVisualizer")), // Stack
