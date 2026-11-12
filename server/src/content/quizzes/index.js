@@ -34,6 +34,8 @@ import bstOperations from "./bst-operations.js";
 import lowestCommonAncestor from "./lowest-common-ancestor.js";
 import avlTree from "./avl-tree.js";
 import binaryHeap from "./binary-heap.js";
+import buildHeap from "./build-heap.js";
+import topKElements from "./top-k-elements.js";
 import palindromeCheck from "./palindrome-check.js";
 import stackOperations from "./stack-operations.js";
 import balancedParentheses from "./balanced-parentheses.js";
@@ -88,6 +90,8 @@ export const QUIZ_BANKS = [
   lowestCommonAncestor,
   avlTree,
   binaryHeap,
+  buildHeap,
+  topKElements,
   palindromeCheck,
   stackOperations,
   balancedParentheses,
