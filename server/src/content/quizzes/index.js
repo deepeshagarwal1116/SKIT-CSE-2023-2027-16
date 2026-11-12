@@ -46,6 +46,7 @@ import twoPointers from "./two-pointers.js";
 import prefixSum from "./prefix-sum.js";
 import arrayRotation from "./array-rotation.js";
 import kadanesAlgorithm from "./kadanes-algorithm.js";
+import dutchNationalFlag from "./dutch-national-flag.js";
 export const QUIZ_BANKS = [
   classicBinarySearch,
   bubbleSort,
@@ -90,4 +91,5 @@ export const QUIZ_BANKS = [
   prefixSum,
   arrayRotation,
   kadanesAlgorithm,
+  dutchNationalFlag,
 ];
