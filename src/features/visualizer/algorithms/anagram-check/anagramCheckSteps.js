@@ -15,6 +15,15 @@ export const CODE = {
   12: "return true;",
 };
 
+export const INITIAL_STATE = {
+  phase: "start",
+  index: null,
+  currentChar: null,
+  action: "none",
+  frequencies: [],
+  result: null,
+};
+
 const SAY = {
   readFirst: ({ length }) => ({
     en: `Read the first string as ${length} Unicode code points, preserving case, spaces and punctuation exactly.`,

@@ -8,7 +8,7 @@ import { playbackSpeedMultiplier, NORMAL_STEP_DURATION } from "../speed";
  * @param {number} [options.defaultSpeed=1200] - Default playback speed
  * @returns {Object} Visualizer state and handlers
  */
-export function useVisualizer({ defaultSpeed = 1200 } = {}) {
+export function useVisualizer({ defaultSpeed = 1200, initialState = {} } = {}) {
   const [history, setHistory] = useState([]);
   const [currentStep, setCurrentStep] = useState(-1);
   const [isPlaying, setIsPlaying] = useState(false);
@@ -106,7 +106,7 @@ export function useVisualizer({ defaultSpeed = 1200 } = {}) {
   return {
     history,
     currentStep,
-    currentState: history[currentStep] || {},
+    currentState: history[currentStep] || initialState,
     isPlaying,
     speed,
     isLoaded,

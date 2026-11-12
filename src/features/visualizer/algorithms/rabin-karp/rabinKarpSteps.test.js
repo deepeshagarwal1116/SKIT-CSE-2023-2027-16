@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { QUIZ_ITEMS } from "../../../topics/curriculum.js";
 import { hasVisualizer } from "../../registry.js";
 import { checkNarration } from "../stepChecks.js";
-import { CODE, hashCodePoints, rabinKarpSteps } from "./rabinKarpSteps.js";
+import { CODE, HASH_BASE, HASH_MODULUS, INITIAL_STATE, hashCodePoints, rabinKarpSteps } from "./rabinKarpSteps.js";
 
 const result = (text, pattern, options) => rabinKarpSteps(text, pattern, options).at(-1).result;
 
@@ -53,6 +53,28 @@ test("rejects invalid inputs and hash parameters", () => {
   assert.throws(() => rabinKarpSteps(null, "a"), /both the text and pattern/);
   assert.throws(() => rabinKarpSteps("a", "a", { base: 0 }), /Hash base/);
   assert.throws(() => hashCodePoints(42), /Hash input/);
+});
+
+test("initial and generated states satisfy the visualizer render schema", () => {
+  assert.deepEqual(INITIAL_STATE.matches, []);
+  assert.equal(INITIAL_STATE.result, null);
+  assert.equal(INITIAL_STATE.windowStart, null);
+  for (const steps of [
+    rabinKarpSteps("abracadabra", "abra"),
+    rabinKarpSteps("abcdef", "xyz"),
+    rabinKarpSteps("", ""),
+    rabinKarpSteps("ab", "abc"),
+    rabinKarpSteps("ba", "ab", { base: 1, modulus: 2 }),
+  ]) {
+    for (const step of steps) {
+      assert.ok(Array.isArray(step.matches));
+      assert.ok(step.result === null || Array.isArray(step.result));
+      assert.equal(typeof step.windowHash, "number");
+      assert.equal(typeof step.patternHash, "number");
+    }
+  }
+  assert.equal(HASH_BASE, 257);
+  assert.equal(HASH_MODULUS, 1_000_000_007);
 });
 
 test("each step has valid code lines and English and Hinglish narration", () => {

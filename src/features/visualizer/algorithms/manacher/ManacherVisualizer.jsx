@@ -4,12 +4,12 @@ import { useVisualizer } from "../../engine/useVisualizer";
 import { spokenText, useNarration } from "../../narration/useNarration";
 import NarrationControls from "../../narration/NarrationControls";
 import { ArrayBoxes, ErrorText, Field, RunButton, Stat } from "../../kits";
-import { CODE, manacherSteps } from "./manacherSteps";
+import { CODE, INITIAL_STATE, manacherSteps } from "./manacherSteps";
 
 const MAX_CHARACTERS = 12;
 
 export default function ManacherVisualizer() {
-  const visualizer = useVisualizer({ defaultSpeed: 900 });
+  const visualizer = useVisualizer({ defaultSpeed: 900, initialState: INITIAL_STATE });
   const narration = useNarration(visualizer);
   const [input, setInput] = useState("babad");
   const [characters, setCharacters] = useState([]);
@@ -35,8 +35,9 @@ export default function ManacherVisualizer() {
   const step = visualizer.currentState;
   const originalState = (index) => {
     if (step.result && index >= step.result.startIndex && index <= step.result.endIndex) return "done";
-    const candidateStart = step.index === null ? null : Math.floor((step.index - step.radii[step.index]) / 2);
-    const candidateEnd = candidateStart === null ? null : candidateStart + step.radii[step.index] - 1;
+    const radius = step.index === null ? null : step.radii[step.index];
+    const candidateStart = radius === null ? null : Math.floor((step.index - radius) / 2);
+    const candidateEnd = candidateStart === null ? null : candidateStart + radius - 1;
     if (candidateStart !== null && index >= candidateStart && index <= candidateEnd) return "compare";
     return "default";
   };

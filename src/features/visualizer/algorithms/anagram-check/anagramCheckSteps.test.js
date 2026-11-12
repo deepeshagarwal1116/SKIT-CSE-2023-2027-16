@@ -4,7 +4,23 @@ import assert from "node:assert/strict";
 import { QUIZ_ITEMS } from "../../../topics/curriculum.js";
 import { hasVisualizer } from "../../registry.js";
 import { checkNarration } from "../stepChecks.js";
-import { CODE, anagramCheckSteps } from "./anagramCheckSteps.js";
+import { CODE, INITIAL_STATE, anagramCheckSteps } from "./anagramCheckSteps.js";
+
+test("initial and generated states satisfy the visualizer render schema", () => {
+  assert.deepEqual(INITIAL_STATE.frequencies, []);
+  assert.equal(INITIAL_STATE.result, null);
+  for (const steps of [
+    anagramCheckSteps("listen", "silent"),
+    anagramCheckSteps("abc", "ab"),
+    anagramCheckSteps("aab", "abb"),
+    anagramCheckSteps("", ""),
+  ]) {
+    for (const step of steps) {
+      assert.ok(Array.isArray(step.frequencies));
+      assert.ok(step.result === null || typeof step.result === "boolean");
+    }
+  }
+});
 
 test("checks empty, identical and repeated-character anagrams", () => {
   for (const [first, second] of [["", ""], ["listen", "listen"], ["aabbcc", "abcabc"]]) {

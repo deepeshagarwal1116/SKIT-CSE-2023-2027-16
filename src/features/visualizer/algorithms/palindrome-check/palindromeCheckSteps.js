@@ -11,6 +11,16 @@ export const CODE = {
   8: "return true;",
 };
 
+export const INITIAL_STATE = {
+  left: 0,
+  right: -1,
+  comparedLeft: null,
+  comparedRight: null,
+  comparison: "none",
+  matchedIndices: [],
+  result: null,
+};
+
 const SAY = {
   initialize: ({ length, right }) => ({
     en: `We keep the input exactly as typed and compare Unicode characters case-sensitively. There are ${length} characters; the left pointer starts at 0 and the right pointer starts at ${right}.`,

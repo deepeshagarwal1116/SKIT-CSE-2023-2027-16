@@ -19,6 +19,25 @@ export const CODE = {
   18: "return matches;",
 };
 
+export const INITIAL_STATE = {
+  phase: "setup",
+  action: "setup",
+  lps: [],
+  matches: [],
+  result: null,
+  i: null,
+  j: null,
+  len: null,
+  comparedTextIndex: null,
+  comparedPatternIndex: null,
+  comparedPrefixIndex: null,
+  prefixIndex: null,
+  suffixIndex: null,
+  fallbackFrom: null,
+  fallbackTo: null,
+  matchStart: null,
+};
+
 const label = (character) => {
   const point = character.codePointAt(0);
   return point >= 0x20 && point <= 0x7e
