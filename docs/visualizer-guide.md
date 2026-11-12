@@ -36,6 +36,8 @@ Array Rotation normalizes `k` and shows the three in-place reversals used for a 
 the whole array, the first `k` values, and the remaining suffix. Negative counts rotate left.
 Kadane's Algorithm tracks the best subarray ending at the current index and the overall best,
 including the range bounds; initializing from the first value correctly handles all-negative input.
+Boyer–Moore Majority Vote visualizes cancellation to select a candidate, then verifies its actual
+frequency in a second pass so inputs without a strict majority return no result.
 
 ## 2. Copy the example folder
 

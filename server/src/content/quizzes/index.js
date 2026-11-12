@@ -49,6 +49,8 @@ import twoPointers from "./two-pointers.js";
 import prefixSum from "./prefix-sum.js";
 import arrayRotation from "./array-rotation.js";
 import kadanesAlgorithm from "./kadanes-algorithm.js";
+import dutchNationalFlag from "./dutch-national-flag.js";
+import boyerMooreMajorityVote from "./boyer-moore-majority-vote.js";
 import longestCommonSubsequence from "./longest-common-subsequence.js";
 import binaryTreeMaximumPathSum from "./binary-tree-maximum-path-sum.js";
 import binaryTreeBoundaryTraversal from "./binary-tree-boundary-traversal.js";
@@ -105,6 +107,8 @@ export const QUIZ_BANKS = [
   prefixSum,
   arrayRotation,
   kadanesAlgorithm,
+  dutchNationalFlag,
+  boyerMooreMajorityVote,
   longestCommonSubsequence,
   binaryTreeMaximumPathSum,
   binaryTreeBoundaryTraversal,
