@@ -79,6 +79,34 @@ test("falls back to another model on a temporary failure, then reports it", asyn
   assert.match(busy.calls[1].url, /backup-model/);
 });
 
+test("uses the lite model as a last resort when both bigger models are overloaded", async () => {
+  const s = await start((n) => (n <= 2 ? fail(503) : ok("from lite")), { geminiLiteModel: "lite-model" });
+  const r = await s.post({ message: "hi" });
+  s.close();
+  assert.equal(r.body.reply, "from lite");
+  assert.deepEqual(
+    s.calls.map((c) => c.url.match(/models\/([^:]+)/)[1]),
+    ["test-model", "backup-model", "lite-model"]
+  );
+});
+
+test("says the service is slow when every model times out", async () => {
+  const timeout = () => {
+    throw Object.assign(new Error("aborted"), { name: "TimeoutError" });
+  };
+  const s = await start(timeout, { geminiLiteModel: "lite-model" });
+  const r = await s.post({ message: "hi" });
+  const offline = await start(() => {
+    throw new TypeError("fetch failed");
+  });
+  const r2 = await offline.post({ message: "hi" });
+  s.close();
+  offline.close();
+  assert.equal(r.status, 503);
+  assert.match(r.body.error ?? r.body.message, /very slow/);
+  assert.match(r2.body.error ?? r2.body.message, /internet connection/);
+});
+
 test("uses the fallback model when the main model name does not exist", async () => {
   const s = await start((n) => (n === 1 ? fail(404) : ok("from backup")));
   const r = await s.post({ message: "hi" });
