@@ -5,6 +5,7 @@
 // To add a quiz: copy classic-binary-search.js to <algorithm-id>.js (~15 questions) and add it below.
 import classicBinarySearch from "./classic-binary-search.js";
 import lowerUpperBound from "./lower-upper-bound.js";
+import rotatedArraySearch from "./rotated-array-search.js";
 import bubbleSort from "./bubble-sort.js";
 import selectionSort from "./selection-sort.js";
 import insertionSort from "./insertion-sort.js";
@@ -64,6 +65,7 @@ import sudokuSolver from "./sudoku-solver.js";
 export const QUIZ_BANKS = [
   classicBinarySearch,
   lowerUpperBound,
+  rotatedArraySearch,
   bubbleSort,
   selectionSort,
   insertionSort,
