@@ -21,6 +21,7 @@ export default {
   important: ["lc-704", "lc-35", "lc-34", "lc-33", "lc-153", "lc-875", "lc-4"],
   sections: [
     { algorithmId: "classic-binary-search", problems: ["lc-704", "gfg-first-occurrence-sorted", "lc-4"] },
+    { algorithmId: "lower-upper-bound", problems: ["lc-35", "gfg-floor-sorted-array", "lc-34"] },
     { title: "More practice", problems: ["lc-35", "gfg-floor-sorted-array", "lc-34", "lc-33", "lc-153", "lc-875"] },
   ],
 };

@@ -8,6 +8,7 @@ import { lazy } from "react";
 const VISUALIZERS = {
   // Examples, one per kit
   "classic-binary-search": lazy(() => import("./algorithms/classic-binary-search/BinarySearchVisualizer")), // ArrayBoxes
+  "lower-upper-bound": lazy(() => import("./algorithms/lower-upper-bound/LowerUpperBoundVisualizer")), // ArrayBoxes
   "anagram-check": lazy(() => import("./algorithms/anagram-check/AnagramCheckVisualizer")), // GridTable
   "two-pointers": lazy(() => import("./algorithms/two-pointers/TwoPointersVisualizer")), // ArrayBoxes
   "prefix-sum": lazy(() => import("./algorithms/prefix-sum/PrefixSumVisualizer")), // ArrayBoxes
