@@ -38,6 +38,7 @@ import avlTree from "./avl-tree.js";
 import binaryHeap from "./binary-heap.js";
 import buildHeap from "./build-heap.js";
 import topKElements from "./top-k-elements.js";
+import mergeKSortedLists from "./merge-k-sorted-lists.js";
 import palindromeCheck from "./palindrome-check.js";
 import stackOperations from "./stack-operations.js";
 import balancedParentheses from "./balanced-parentheses.js";
@@ -100,6 +101,7 @@ export const QUIZ_BANKS = [
   binaryHeap,
   buildHeap,
   topKElements,
+  mergeKSortedLists,
   palindromeCheck,
   stackOperations,
   balancedParentheses,
