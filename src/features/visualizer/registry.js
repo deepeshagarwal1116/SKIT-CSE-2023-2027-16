@@ -68,6 +68,7 @@ const VISUALIZERS = {
   "binary-heap": lazy(() => import("./algorithms/binary-heap/BinaryHeapVisualizer")), // TreeView + ArrayBoxes, one marks map for both
   "build-heap": lazy(() => import("./algorithms/build-heap/BuildHeapVisualizer")), // TreeView + ArrayBoxes, bottom-up sift-down
   "top-k-elements": lazy(() => import("./algorithms/top-k-elements/TopKVisualizer")), // ArrayBoxes input + size-k heap (TreeView + ArrayBoxes)
+  "merge-k-sorted-lists": lazy(() => import("./algorithms/merge-k-sorted-lists/MergeKListsVisualizer")), // LinkedListView rows + TreeView min-heap
   bfs: lazy(() => import("./algorithms/bfs/BfsVisualizer")), // GraphView
   dijkstra: lazy(() => import("./algorithms/dijkstra/DijkstraVisualizer")), // GraphView + min-priority queue
   "fibonacci-dp": lazy(() => import("./algorithms/fibonacci-dp/FibonacciVisualizer")), // GridTable
