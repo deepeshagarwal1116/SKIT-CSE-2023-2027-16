@@ -46,7 +46,7 @@ const SAY = {
       speech: `${value} टारगेट के बराबर है। हमें टारगेट इंडेक्स ${mid} पर मिल गया!`,
     },
   }),
-  leftSorted: ({ loValue, midValue, target, next }) => ({
+  leftSorted: ({ loValue, midValue, next }) => ({
     en: `The left half is sorted because ${loValue} <= ${midValue}. The target is not in the left sorted half, so the search moves to the right: low becomes ${next}.`,
     hinglish: {
       text: `Left half sorted hai kyunki ${loValue} <= ${midValue}. Target left sorted half mein nahi hai, isliye search right side mein shift hoti hai: low ${next} par jayega.`,
@@ -60,7 +60,7 @@ const SAY = {
       speech: `लेफ्ट हाफ सॉर्टेड है क्योंकि ${loValue} <= ${midValue}। क्योंकि ${target}, ${loValue} और ${midValue} के बीच है, टारगेट लेफ्ट साइड में होना चाहिए। हम हाई को ${next} पर ले जाते हैं।`,
     },
   }),
-  rightSorted: ({ midValue, hiValue, target, next }) => ({
+  rightSorted: ({ midValue, hiValue, next }) => ({
     en: `The right half is sorted because ${midValue} > ${hiValue}. The target is not in the right sorted half, so we move left: high becomes ${next}.`,
     hinglish: {
       text: `Right half sorted hai kyunki ${midValue} > ${hiValue}. Target right sorted half mein nahi hai, isliye hum left side mein move karte hain: high ${next} par jayega.`,
@@ -131,7 +131,7 @@ export function rotatedArraySearchSteps(array, target) {
         push(6, `a[${lo}] <= a[${mid}] and target in left sorted half  =>  hi = ${mid - 1}`, SAY.leftSortedTargetLeft({ loValue: leftValue, midValue: value, target, next: mid - 1 }), { mid });
         hi = mid - 1;
       } else {
-        push(7, `a[${lo}] <= a[${mid}] but target not in left half  =>  lo = ${mid + 1}`, SAY.leftSorted({ loValue: leftValue, midValue: value, target, next: mid + 1 }), { mid });
+        push(7, `a[${lo}] <= a[${mid}] but target not in left half  =>  lo = ${mid + 1}`, SAY.leftSorted({ loValue: leftValue, midValue: value, next: mid + 1 }), { mid });
         lo = mid + 1;
       }
     } else {
@@ -140,7 +140,7 @@ export function rotatedArraySearchSteps(array, target) {
         push(9, `a[${mid}] > a[${hi}] and target in right sorted half  =>  lo = ${mid + 1}`, SAY.rightSortedTargetRight({ midValue: value, hiValue: rightValue, target, next: mid + 1 }), { mid });
         lo = mid + 1;
       } else {
-        push(10, `a[${mid}] > a[${hi}] and target not in right half  =>  hi = ${mid - 1}`, SAY.rightSorted({ midValue: value, hiValue: rightValue, target, next: mid - 1 }), { mid });
+        push(10, `a[${mid}] > a[${hi}] and target not in right half  =>  hi = ${mid - 1}`, SAY.rightSorted({ midValue: value, hiValue: rightValue, next: mid - 1 }), { mid });
         hi = mid - 1;
       }
     }
