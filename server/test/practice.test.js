@@ -98,6 +98,15 @@ test("Recursion practice has questions for every recursion algorithm", () => {
   assert.ok(recursion.sections.every((section) => section.problems.length > 0));
 });
 
+test("Backtracking practice has questions for every algorithm", () => {
+  const backtracking = PRACTICE_TOPICS.find((topic) => topic.topicId === "backtracking");
+  const algorithmIds = backtracking.sections.map((section) => section.algorithmId);
+  assert.deepEqual(algorithmIds.sort(), ["combination-sum", "n-queens", "permutations", "rat-in-a-maze", "sudoku-solver"]);
+  assert.ok(backtracking.sections.every((section) => section.problems.length > 0));
+  assert.ok(backtracking.important.length >= 3);
+  assert.ok(backtracking.important.every((id) => backtracking.problems[id]));
+});
+
 test("Stack practice has questions for every stack algorithm", () => {
   const stack = PRACTICE_TOPICS.find((topic) => topic.topicId === "stack");
   const algorithmIds = ALL_ALGORITHMS.filter((algorithm) => algorithm.topicId === "stack").map((algorithm) => algorithm.id);
