@@ -40,6 +40,7 @@ import avlTree from "./avl-tree.js";
 import binaryHeap from "./binary-heap.js";
 import buildHeap from "./build-heap.js";
 import topKElements from "./top-k-elements.js";
+import mergeKSortedLists from "./merge-k-sorted-lists.js";
 import palindromeCheck from "./palindrome-check.js";
 import stackOperations from "./stack-operations.js";
 import balancedParentheses from "./balanced-parentheses.js";
@@ -58,6 +59,7 @@ import boyerMooreMajorityVote from "./boyer-moore-majority-vote.js";
 import longestCommonSubsequence from "./longest-common-subsequence.js";
 import binaryTreeMaximumPathSum from "./binary-tree-maximum-path-sum.js";
 import binaryTreeBoundaryTraversal from "./binary-tree-boundary-traversal.js";
+import binaryTreeViews from "./binary-tree-views.js";
 import verticalOrderTraversal from "./vertical-order-traversal.js";
 import permutations from "./permutations.js";
 import combinationSum from "./combination-sum.js";
@@ -102,6 +104,7 @@ export const QUIZ_BANKS = [
   binaryHeap,
   buildHeap,
   topKElements,
+  mergeKSortedLists,
   palindromeCheck,
   stackOperations,
   balancedParentheses,
@@ -120,6 +123,7 @@ export const QUIZ_BANKS = [
   longestCommonSubsequence,
   binaryTreeMaximumPathSum,
   binaryTreeBoundaryTraversal,
+  binaryTreeViews,
   verticalOrderTraversal,
   permutations,
   combinationSum,

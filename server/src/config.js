@@ -36,6 +36,9 @@ export function loadConfig(env = process.env) {
     // over time, so the fallback is the "-latest" alias, which always points at a current one.
     geminiModel: env.GEMINI_MODEL || "gemini-3.5-flash",
     geminiFallbackModel: env.GEMINI_FALLBACK_MODEL || "gemini-flash-latest",
+    // Last resort when both of the above are overloaded (they can take 40 s or answer 503 at busy
+    // times); the lite models still reply in about a second.
+    geminiLiteModel: env.GEMINI_LITE_MODEL || "gemini-flash-lite-latest",
     chatRateLimitPerMinute: Number(env.CHAT_RATE_LIMIT_PER_MINUTE) || 12,
     smtp: env.SMTP_HOST
       ? {
