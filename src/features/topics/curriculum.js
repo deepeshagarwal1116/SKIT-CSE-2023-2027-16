@@ -55,6 +55,7 @@ export const CURRICULUM = [
       algo("lower-upper-bound", "Lower & Upper Bound", "Easy", "Find the first position not less than / greater than a target."),
       algo("rotated-array-search", "Search in Rotated Array", "Medium", "Binary search when a sorted array has been rotated at a pivot."),
       algo("binary-search-on-answer", "Binary Search on Answer", "Medium", "Search over the answer space using a monotonic feasibility check."),
+      algo("matrix-binary-search", "Matrix Binary Search", "Medium", "Search a sorted matrix by mapping the middle index to a row and column."),
     ],
   },
   {

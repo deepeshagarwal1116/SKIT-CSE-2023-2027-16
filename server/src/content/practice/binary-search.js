@@ -18,13 +18,17 @@ export default {
     "lc-33": { title: "Search in Rotated Sorted Array", platform: "LeetCode", url: "https://leetcode.com/problems/search-in-rotated-sorted-array/", difficulty: "Medium" },
     "lc-153": { title: "Find Minimum in Rotated Sorted Array", platform: "LeetCode", url: "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/", difficulty: "Medium" },
     "lc-875": { title: "Koko Eating Bananas", platform: "LeetCode", url: "https://leetcode.com/problems/koko-eating-bananas/", difficulty: "Medium" },
+    "lc-74": { title: "Search a 2D Matrix", platform: "LeetCode", url: "https://leetcode.com/problems/search-a-2d-matrix/", difficulty: "Medium" },
+    "lc-240": { title: "Search a 2D Matrix II", platform: "LeetCode", url: "https://leetcode.com/problems/search-a-2d-matrix-ii/", difficulty: "Medium" },
+    "lc-1351": { title: "Count Negative Numbers in a Sorted Matrix", platform: "LeetCode", url: "https://leetcode.com/problems/count-negative-numbers-in-a-sorted-matrix/", difficulty: "Easy" },
   },
-  important: ["lc-704", "lc-35", "lc-34", "lc-33", "lc-153", "lc-875", "lc-4"],
+  important: ["lc-704", "lc-35", "lc-34", "lc-33", "lc-153", "lc-875", "lc-4", "lc-74"],
   sections: [
     { algorithmId: "classic-binary-search", problems: ["lc-704", "gfg-first-occurrence-sorted", "lc-4"] },
     { algorithmId: "lower-upper-bound", problems: ["lc-35", "gfg-floor-sorted-array", "lc-34"] },
     { algorithmId: "rotated-array-search", problems: ["lc-33", "lc-153", "gfg-search-in-rotated-array"] },
     { algorithmId: "binary-search-on-answer", problems: ["lc-875"] },
+    { algorithmId: "matrix-binary-search", problems: ["lc-74", "lc-240", "lc-1351"] },
     { title: "More practice", problems: ["lc-35", "gfg-floor-sorted-array", "lc-34", "lc-33", "lc-153", "lc-875"] },
   ],
 };

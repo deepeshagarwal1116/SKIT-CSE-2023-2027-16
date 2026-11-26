@@ -177,7 +177,7 @@ test("topicPractice marks a solved question everywhere it appears", () => {
   const classic = bs.sections.find((s) => s.algorithmId === "classic-binary-search");
   assert.equal(classic.problems.find((p) => p.id === "lc-704").solved, true);
   assert.equal(bs.solvedCount, 1);
-  assert.equal(bs.total, 10);
+  assert.equal(bs.total, 13);
 });
 
 test("topics without questions return empty lists", () => {

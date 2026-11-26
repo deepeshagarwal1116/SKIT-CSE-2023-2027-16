@@ -11,6 +11,7 @@ const VISUALIZERS = {
   "lower-upper-bound": lazy(() => import("./algorithms/lower-upper-bound/LowerUpperBoundVisualizer")), // ArrayBoxes
   "rotated-array-search": lazy(() => import("./algorithms/rotated-array-search/RotatedArraySearchVisualizer")), // ArrayBoxes
   "binary-search-on-answer": lazy(() => import("./algorithms/binary-search-on-answer/BinarySearchOnAnswerVisualizer")), // ArrayBoxes
+  "matrix-binary-search": lazy(() => import("./algorithms/matrix-binary-search/MatrixBinarySearchVisualizer")), // GridTable
   "anagram-check": lazy(() => import("./algorithms/anagram-check/AnagramCheckVisualizer")), // GridTable
   "two-pointers": lazy(() => import("./algorithms/two-pointers/TwoPointersVisualizer")), // ArrayBoxes
   "prefix-sum": lazy(() => import("./algorithms/prefix-sum/PrefixSumVisualizer")), // ArrayBoxes

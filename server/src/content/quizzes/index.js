@@ -7,6 +7,7 @@ import classicBinarySearch from "./classic-binary-search.js";
 import lowerUpperBound from "./lower-upper-bound.js";
 import rotatedArraySearch from "./rotated-array-search.js";
 import binarySearchOnAnswer from "./binary-search-on-answer.js";
+import matrixBinarySearch from "./matrix-binary-search.js";
 import bubbleSort from "./bubble-sort.js";
 import selectionSort from "./selection-sort.js";
 import insertionSort from "./insertion-sort.js";
@@ -68,6 +69,7 @@ export const QUIZ_BANKS = [
   lowerUpperBound,
   rotatedArraySearch,
   binarySearchOnAnswer,
+  matrixBinarySearch,
   bubbleSort,
   selectionSort,
   insertionSort,
