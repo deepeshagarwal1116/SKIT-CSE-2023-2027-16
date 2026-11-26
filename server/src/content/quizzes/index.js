@@ -6,6 +6,8 @@
 import classicBinarySearch from "./classic-binary-search.js";
 import lowerUpperBound from "./lower-upper-bound.js";
 import rotatedArraySearch from "./rotated-array-search.js";
+import binarySearchOnAnswer from "./binary-search-on-answer.js";
+import matrixBinarySearch from "./matrix-binary-search.js";
 import bubbleSort from "./bubble-sort.js";
 import selectionSort from "./selection-sort.js";
 import insertionSort from "./insertion-sort.js";
@@ -58,7 +60,6 @@ import longestCommonSubsequence from "./longest-common-subsequence.js";
 import binaryTreeMaximumPathSum from "./binary-tree-maximum-path-sum.js";
 import binaryTreeBoundaryTraversal from "./binary-tree-boundary-traversal.js";
 import binaryTreeViews from "./binary-tree-views.js";
-import binaryTreeSerialization from "./binary-tree-serialization.js";
 import verticalOrderTraversal from "./vertical-order-traversal.js";
 import permutations from "./permutations.js";
 import combinationSum from "./combination-sum.js";
@@ -69,6 +70,8 @@ export const QUIZ_BANKS = [
   classicBinarySearch,
   lowerUpperBound,
   rotatedArraySearch,
+  binarySearchOnAnswer,
+  matrixBinarySearch,
   bubbleSort,
   selectionSort,
   insertionSort,
@@ -121,7 +124,6 @@ export const QUIZ_BANKS = [
   binaryTreeMaximumPathSum,
   binaryTreeBoundaryTraversal,
   binaryTreeViews,
-  binaryTreeSerialization,
   verticalOrderTraversal,
   permutations,
   combinationSum,
