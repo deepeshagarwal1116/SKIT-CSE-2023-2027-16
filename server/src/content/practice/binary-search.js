@@ -24,6 +24,7 @@ export default {
     { algorithmId: "classic-binary-search", problems: ["lc-704", "gfg-first-occurrence-sorted", "lc-4"] },
     { algorithmId: "lower-upper-bound", problems: ["lc-35", "gfg-floor-sorted-array", "lc-34"] },
     { algorithmId: "rotated-array-search", problems: ["lc-33", "lc-153", "gfg-search-in-rotated-array"] },
+    { algorithmId: "binary-search-on-answer", problems: ["lc-875"] },
     { title: "More practice", problems: ["lc-35", "gfg-floor-sorted-array", "lc-34", "lc-33", "lc-153", "lc-875"] },
   ],
 };
