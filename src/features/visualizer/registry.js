@@ -72,6 +72,7 @@ const VISUALIZERS = {
   "top-k-elements": lazy(() => import("./algorithms/top-k-elements/TopKVisualizer")), // ArrayBoxes input + size-k heap (TreeView + ArrayBoxes)
   "merge-k-sorted-lists": lazy(() => import("./algorithms/merge-k-sorted-lists/MergeKListsVisualizer")), // LinkedListView rows + TreeView min-heap
   bfs: lazy(() => import("./algorithms/bfs/BfsVisualizer")), // GraphView
+  dfs: lazy(() => import("./algorithms/dfs/DfsVisualizer")), // GraphView + CallStack, same graph as BFS
   dijkstra: lazy(() => import("./algorithms/dijkstra/DijkstraVisualizer")), // GraphView + min-priority queue
   "fibonacci-dp": lazy(() => import("./algorithms/fibonacci-dp/FibonacciVisualizer")), // GridTable
   "longest-common-subsequence": lazy(() => import("./algorithms/longest-common-subsequence/LCSVisualizer")), // GridTable
