@@ -42,6 +42,7 @@ import buildHeap from "./build-heap.js";
 import topKElements from "./top-k-elements.js";
 import mergeKSortedLists from "./merge-k-sorted-lists.js";
 import bfs from "./bfs.js";
+import dfs from "./dfs.js";
 import palindromeCheck from "./palindrome-check.js";
 import stackOperations from "./stack-operations.js";
 import balancedParentheses from "./balanced-parentheses.js";
@@ -107,6 +108,7 @@ export const QUIZ_BANKS = [
   topKElements,
   mergeKSortedLists,
   bfs,
+  dfs,
   palindromeCheck,
   stackOperations,
   balancedParentheses,
