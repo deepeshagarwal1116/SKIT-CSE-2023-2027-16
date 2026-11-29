@@ -172,6 +172,7 @@ export const CURRICULUM = [
       algo("binary-tree-boundary-traversal", "Binary Tree Boundary Traversal", "Medium", "Traverse the root, left boundary, leaves, and reversed right boundary in anti-clockwise order."),
       algo("binary-tree-views", "Binary Tree Views", "Medium", "Compute left, right, top, and bottom views with BFS and DFS where appropriate."),
       algo("binary-tree-serialization", "Serialize & Deserialize Binary Tree", "Medium", "Encode a binary tree with null markers and reconstruct it using preorder recursion or a level-order queue."),
+      algo("binary-tree-to-dll", "Binary Tree to Doubly Linked List", "Medium", "Convert a binary tree in inorder, reusing left and right pointers as prev and next links."),
       algo("vertical-order-traversal", "Vertical Order Traversal", "Hard", "Use BFS coordinates, then order columns by column, row, and value."),
       algo("avl-tree", "AVL Tree Rotations", "Hard", "Keep a BST balanced with rotations."),
     ],
