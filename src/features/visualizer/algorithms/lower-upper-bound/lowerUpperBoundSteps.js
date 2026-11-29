@@ -87,10 +87,6 @@ const SAY = {
   }),
 };
 
-function getStartText(target, hi) {
-  return `We are searching for the ${target === null ? "bound" : "bound for " + target + ""}. We start with the whole array, from index 0 to index ${hi - 1}.`;
-}
-
 export function lowerUpperBoundSteps(array, target, mode = "lower") {
   const steps = [];
   let lo = 0;
