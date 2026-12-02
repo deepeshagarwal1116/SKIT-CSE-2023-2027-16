@@ -7,6 +7,7 @@ import { lazy } from "react";
 // visualizer out of the main bundle until its page is opened.
 const VISUALIZERS = {
   // Examples, one per kit
+  "linear-search": lazy(() => import("./algorithms/linear-search/LinearSearchVisualizer")), // ArrayBoxes
   "classic-binary-search": lazy(() => import("./algorithms/classic-binary-search/BinarySearchVisualizer")), // ArrayBoxes
   "lower-upper-bound": lazy(() => import("./algorithms/lower-upper-bound/LowerUpperBoundVisualizer")), // ArrayBoxes
   "rotated-array-search": lazy(() => import("./algorithms/rotated-array-search/RotatedArraySearchVisualizer")), // ArrayBoxes
