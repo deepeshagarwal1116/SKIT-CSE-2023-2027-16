@@ -1,0 +1,22 @@
+export default {
+  quizId: "linear-search",
+  title: "Linear Search",
+  questionsPerAttempt: 5,
+  questions: [
+    { id: "ls-01", prompt: "What is the basic strategy of linear search?", options: ["Check elements one at a time from start to finish", "Divide a sorted array in half repeatedly", "Jump over fixed-size blocks", "Use a hash table"], answer: 0, explanation: "Linear search compares the target with successive elements until it finds a match or reaches the end." },
+    { id: "ls-02", prompt: "Does linear search require sorted input?", options: ["Yes, always", "No", "Only for duplicate values", "Only for numeric data"], answer: 1, explanation: "It compares every visited element and therefore works on unsorted arrays." },
+    { id: "ls-03", prompt: "What is the best-case time complexity of linear search?", options: ["O(1)", "O(log n)", "O(n)", "O(n²)"], answer: 0, explanation: "The target can be at the first position, requiring one comparison." },
+    { id: "ls-04", prompt: "What is the worst-case time complexity of linear search?", options: ["O(1)", "O(log n)", "O(n)", "O(n²)"], answer: 2, explanation: "The target may be absent or at the final position, so all n elements may be checked." },
+    { id: "ls-05", prompt: "What is the auxiliary space complexity of iterative linear search?", options: ["O(1)", "O(log n)", "O(n)", "O(n²)"], answer: 0, explanation: "Iterative linear search needs only loop or index variables." },
+    { id: "ls-06", prompt: "When the target is found, what should linear search return?", options: ["An index or the search's sentinel value", "Always the array length", "The target minus one", "A sorted copy"], answer: 0, explanation: "A usual contract returns the matching index and -1 or another sentinel when no match exists." },
+    { id: "ls-07", prompt: "In [4, 8, 15, 16, 23], how many elements are checked while finding 23?", options: ["3", "4", "5", "6"], answer: 2, explanation: "The scan checks 4, 8, 15, 16, and 23, so it checks five elements." },
+    { id: "ls-08", prompt: "Which result is typical for an absent target in a zero-based array?", options: ["-1", "0", "The first index", "The target"], answer: 0, explanation: "-1 is a conventional sentinel because it cannot be a valid array index." },
+    { id: "ls-09", prompt: "When duplicates exist, a standard linear search from the start returns:", options: ["The first matching index", "The last matching index", "Every matching index", "No index"], answer: 0, explanation: "The search stops at the first match encountered." },
+    { id: "ls-10", prompt: "To find all occurrences in a linear pass, the algorithm should:", options: ["Continue after each match and record each index", "Stop after the first match", "Sort the array first", "Use logarithmic search"], answer: 0, explanation: "Continuing through the full array lets it collect every matching position." },
+    { id: "ls-11", prompt: "Linear search is also useful for which kind of structure?", options: ["Linked lists", "Only dense sorted arrays", "Only perfect balanced trees", "Only hash maps"], answer: 0, explanation: "A linked list has no random access, so a sequential scan is natural." },
+    { id: "ls-12", prompt: "Linear search compares elements in what order?", options: ["Sequence order", "Random order", "Reverse-sorted order", "Binary partition order"], answer: 0, explanation: "It follows the storage sequence, advancing one position at a time." },
+    { id: "ls-13", prompt: "If n elements are searched and the target is absent, how many comparisons occur?", options: ["n", "n - 1", "log n", "1"], answer: 0, explanation: "Each element is compared once before the search concludes that the target is absent." },
+    { id: "ls-14", prompt: "Linear search may be preferable to binary search when:", options: ["The data is small or unsorted", "The data is guaranteed sorted and very large", "The middle element is always needed", "Only logarithmic access is allowed"], answer: 0, explanation: "The extra sorting needed for binary search may outweigh binary search's asymptotic benefit on small or unsorted collections." },
+    { id: "ls-15", prompt: "Which loop condition is correct for scanning an array from index 0?", options: ["i < array.length", "i <= array.length", "i < 1", "i == 0"], answer: 0, explanation: "Valid indices are 0 through length - 1, so i < length is the correct bound." },
+  ],
+};

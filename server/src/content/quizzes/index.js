@@ -69,6 +69,10 @@ import combinationSum from "./combination-sum.js";
 import ratInAMaze from "./rat-in-a-maze.js";
 import nQueens from "./n-queens.js";
 import sudokuSolver from "./sudoku-solver.js";
+import linearSearch from "./linear-search.js";
+import jumpSearch from "./jump-search.js";
+import interpolationSearch from "./interpolation-search.js";
+import exponentialSearch from "./exponential-search.js";
 import fibonacciDp from "./fibonacci-dp.js";
 import coinChange from "./coin-change.js";
 export const QUIZ_BANKS = [
@@ -138,6 +142,10 @@ export const QUIZ_BANKS = [
   ratInAMaze,
   nQueens,
   sudokuSolver,
+  linearSearch,
+  jumpSearch,
+  interpolationSearch,
+  exponentialSearch,
   fibonacciDp,
   coinChange,
 ];

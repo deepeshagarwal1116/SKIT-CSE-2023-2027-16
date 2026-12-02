@@ -1,0 +1,22 @@
+export default {
+  quizId: "jump-search",
+  title: "Jump Search",
+  questionsPerAttempt: 5,
+  questions: [
+    { id: "js-01", prompt: "What must be true before using standard jump search?", options: ["The array must be sorted", "The array must be a linked list", "The array must contain no duplicates", "The array must be unsorted"], answer: 0, explanation: "Jump search uses the sorted order to skip blocks that cannot contain the target." },
+    { id: "js-02", prompt: "What is the usual block size used for n elements?", options: ["sqrt(n)", "n", "1", "log n"], answer: 0, explanation: "A block size of floor(sqrt(n)) balances block jumps and the final linear scan." },
+    { id: "js-03", prompt: "What is the time complexity of jump search?", options: ["O(sqrt(n))", "O(log n)", "O(n)", "O(n²)"], answer: 0, explanation: "There are about n/block jumps and up to block elements in the linear scan." },
+    { id: "js-04", prompt: "What is the auxiliary space complexity of jump search?", options: ["O(1)", "O(log n)", "O(sqrt(n))", "O(n)"], answer: 0, explanation: "The iterative form stores only indexes and a block size." },
+    { id: "js-05", prompt: "When does jump search stop the block jumps?", options: ["When the next block begins beyond the target or reaches the end", "After exactly two jumps", "Only after testing the last element", "When the array is no longer sorted"], answer: 0, explanation: "A block is skipped until its upper endpoint is at or beyond the target, or the array ends." },
+    { id: "js-06", prompt: "After finding the correct block, what scan is performed?", options: ["Linear scan within that block", "Binary search in every remaining block", "A second sqrt(n) jump", "Random probing"], answer: 0, explanation: "The elements in the identified block are checked sequentially." },
+    { id: "js-07", prompt: "For n = 36, what is a standard jump size?", options: ["6", "36", "12", "2"], answer: 0, explanation: "The square root of 36 is 6." },
+    { id: "js-08", prompt: "Why is sqrt(n) optimal for balanced jump and linear phases?", options: ["It minimizes n/jump + jump", "It gives O(log n)", "It makes the array unsorted", "It minimizes array storage"], answer: 0, explanation: "Setting jump size approximately sqrt(n) minimizes the sum of block jumps and block-scan work." },
+    { id: "js-09", prompt: "If block endpoints are [5, 11, 17] and the target is 14, which block is scanned?", options: ["From after 11 through 17", "Only the first block", "Only the final element", "The entire array again"], answer: 0, explanation: "The third endpoint first reaches or exceeds 14, so the previous block plus that block is checked." },
+    { id: "js-10", prompt: "Compared with binary search on sorted arrays, jump search usually has:", options: ["Slower search time", "Faster search time", "The same one-comparison behavior", "No worst-case bound"], answer: 0, explanation: "Jump search is O(sqrt(n)), while binary search is O(log n)." },
+    { id: "js-11", prompt: "Jump search works best when:", options: ["Block endpoints can be accessed or computed efficiently", "The array is unsorted", "Elements have no ordering", "Random access is unavailable"], answer: 0, explanation: "It depends on random access to move to block endpoints and then return to the block." },
+    { id: "js-12", prompt: "What happens if the target is larger than the final block endpoint?", options: ["The scan can conclude that the target is absent", "Binary search restarts", "The first block is returned", "The array is sorted again"], answer: 0, explanation: "If no block endpoint reaches or exceeds the target in a sorted array, the target is absent." },
+    { id: "js-13", prompt: "For n = 100 and jump = 10, what is the maximum number of block-to-block jumps?", options: ["10", "100", "5", "1"], answer: 0, explanation: "In the worst case, the scan advances through about n/jump = 10 blocks." },
+    { id: "js-14", prompt: "Which operation is not required in block jumping?", options: ["Partitioning the array", "Reading the block endpoint", "Comparing the endpoint with the target", "Advancing to the next block"], answer: 0, explanation: "Jump search does not physically partition or copy the array." },
+    { id: "js-15", prompt: "If jump size is too small, what becomes the dominant cost?", options: ["Many block jumps", "Many comparisons in a huge block", "Sorting the array", "Hashing"], answer: 0, explanation: "n/jump grows if jump is too small, making block-to-block traversal expensive." },
+  ],
+};
