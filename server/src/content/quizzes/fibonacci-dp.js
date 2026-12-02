@@ -1,0 +1,22 @@
+export default {
+  quizId: "fibonacci-dp",
+  title: "Fibonacci with Tabulation",
+  questionsPerAttempt: 5,
+  questions: [
+    { id: "fib-dp-01", prompt: "What does dp[i] store in Fibonacci tabulation?", options: ["The Fibonacci number at index i", "The number of recursive calls made so far", "The sum of all earlier indices", "The index of the largest Fibonacci number"], answer: 0, explanation: "Each table entry dp[i] stores fib(i), so later entries can reuse it." },
+    { id: "fib-dp-02", prompt: "Which base values start the standard Fibonacci table?", options: ["dp[0] = 0 and dp[1] = 1", "dp[0] = 1 and dp[1] = 2", "dp[0] = 0 and dp[1] = 0", "dp[0] = 1 and dp[1] = 1"], answer: 0, explanation: "The standard Fibonacci sequence begins 0, 1." },
+    { id: "fib-dp-03", prompt: "Which transition fills dp[i] for i ≥ 2?", options: ["dp[i - 1] + dp[i - 2]", "dp[i - 1] × dp[i - 2]", "dp[i - 1] - dp[i - 2]", "2 × dp[i - 1]"], answer: 0, explanation: "Each Fibonacci value is the sum of the two preceding values." },
+    { id: "fib-dp-04", prompt: "What is dp[2]?", options: ["0", "1", "2", "3"], answer: 1, explanation: "dp[2] = dp[1] + dp[0] = 1 + 0 = 1." },
+    { id: "fib-dp-05", prompt: "What is fib(6) using the standard sequence?", options: ["5", "8", "13", "21"], answer: 1, explanation: "The sequence through index 6 is 0, 1, 1, 2, 3, 5, 8." },
+    { id: "fib-dp-06", prompt: "Why does bottom-up tabulation fill indices in increasing order?", options: ["Each state needs the two smaller indices first", "The largest index is always a base case", "It sorts the Fibonacci values", "It prevents integer addition"], answer: 0, explanation: "dp[i] depends on dp[i - 1] and dp[i - 2], so those entries must already be available." },
+    { id: "fib-dp-07", prompt: "How many times is each table state computed by the basic tabulation algorithm?", options: ["Once", "Twice", "i times", "Exponential times"], answer: 0, explanation: "The loop visits each index once, computing every Fibonacci state once." },
+    { id: "fib-dp-08", prompt: "What causes repeated work in naive recursive Fibonacci?", options: ["The same smaller Fibonacci values are reached through multiple branches", "The base cases are stored in an array", "The input is sorted before recursion", "Each call returns immediately"], answer: 0, explanation: "For example, fib(3) is recomputed through more than one branch when evaluating a larger n." },
+    { id: "fib-dp-09", prompt: "What is the time complexity of tabulating Fibonacci through n?", options: ["O(1)", "O(log n)", "O(n)", "O(2ⁿ)"], answer: 2, explanation: "The loop computes a constant amount of work for each index from 2 through n." },
+    { id: "fib-dp-10", prompt: "How much auxiliary space does the full dp array use?", options: ["O(1)", "O(log n)", "O(n)", "O(n²)"], answer: 2, explanation: "The table stores one value for each index from 0 to n." },
+    { id: "fib-dp-11", prompt: "How can the Fibonacci tabulation space be reduced to O(1)?", options: ["Keep only the previous two values", "Store every value in a recursive call stack", "Skip the base cases", "Use a two-dimensional table"], answer: 0, explanation: "Each new value only needs the previous two, so older table entries can be discarded." },
+    { id: "fib-dp-12", prompt: "What is tabulation?", options: ["Bottom-up computation that fills a table", "Top-down recursion without storing results", "A sorting method for numeric arrays", "A way to remove base cases"], answer: 0, explanation: "Tabulation computes subproblems in dependency order and stores their answers in a table." },
+    { id: "fib-dp-13", prompt: "What should a Fibonacci implementation return for n = 0?", options: ["0", "1", "-1", "It is undefined"], answer: 0, explanation: "The standard sequence defines fib(0) = 0." },
+    { id: "fib-dp-14", prompt: "What is the typical time complexity of naive recursive Fibonacci?", options: ["O(1)", "O(log n)", "O(n)", "Exponential"], answer: 3, explanation: "Its call tree expands exponentially because it recomputes overlapping states." },
+    { id: "fib-dp-15", prompt: "What must be considered before accessing dp[i - 2]?", options: ["Ensure i is at least 2", "Ensure i is prime", "Ensure dp is sorted", "Ensure i is negative"], answer: 0, explanation: "The recurrence is used from i = 2 onward; smaller indices are handled by base cases." },
+  ],
+};

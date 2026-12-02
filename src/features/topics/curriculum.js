@@ -220,7 +220,7 @@ export const CURRICULUM = [
     description: "Break down complex problems into overlapping subproblems and optimal states.",
     algorithms: [
       algo("fibonacci-dp", "Fibonacci with Tabulation", "Easy", "Build the answer bottom-up, reusing values already stored in a table."),
-      algo("coin-change", "Coin Change", "Medium", "Count ways / minimum coins to make an amount."),
+      algo("coin-change", "Coin Change", "Medium", "Find the minimum number of coins needed to make an amount."),
       algo("knapsack-01", "0/1 Knapsack", "Medium", "Choose items to maximise value within a weight limit."),
       algo("longest-common-subsequence", "Longest Common Subsequence", "Medium", "Fill a 2D table comparing two strings."),
       algo("longest-increasing-subsequence", "Longest Increasing Subsequence", "Medium", "Track the best subsequence ending at each index."),
