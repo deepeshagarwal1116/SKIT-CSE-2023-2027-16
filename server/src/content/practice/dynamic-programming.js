@@ -11,9 +11,13 @@ export default {
     "lc-70": { title: "Climbing Stairs", platform: "LeetCode", url: "https://leetcode.com/problems/climbing-stairs/", difficulty: "Easy" },
     "lc-509": { title: "Fibonacci Number", platform: "LeetCode", url: "https://leetcode.com/problems/fibonacci-number/", difficulty: "Easy" },
     "lc-746": { title: "Min Cost Climbing Stairs", platform: "LeetCode", url: "https://leetcode.com/problems/min-cost-climbing-stairs/", difficulty: "Easy" },
+    "lc-322": { title: "Coin Change", platform: "LeetCode", url: "https://leetcode.com/problems/coin-change/", difficulty: "Medium" },
+    "lc-518": { title: "Coin Change II", platform: "LeetCode", url: "https://leetcode.com/problems/coin-change-ii/", difficulty: "Medium" },
+    "lc-279": { title: "Perfect Squares", platform: "LeetCode", url: "https://leetcode.com/problems/perfect-squares/", difficulty: "Medium" },
   },
-  important: ["lc-70"],
+  important: ["lc-70", "lc-322"],
   sections: [
     { algorithmId: "fibonacci-dp", problems: ["lc-509", "lc-70", "lc-746"] },
+    { algorithmId: "coin-change", problems: ["lc-322", "lc-518", "lc-279"] },
   ],
 };

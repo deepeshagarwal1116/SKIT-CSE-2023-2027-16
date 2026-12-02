@@ -76,6 +76,7 @@ const VISUALIZERS = {
   dfs: lazy(() => import("./algorithms/dfs/DfsVisualizer")), // GraphView + CallStack, same graph as BFS
   dijkstra: lazy(() => import("./algorithms/dijkstra/DijkstraVisualizer")), // GraphView + min-priority queue
   "fibonacci-dp": lazy(() => import("./algorithms/fibonacci-dp/FibonacciVisualizer")), // GridTable
+  "coin-change": lazy(() => import("./algorithms/coin-change/CoinChangeVisualizer")), // GridTable
   "longest-common-subsequence": lazy(() => import("./algorithms/longest-common-subsequence/LCSVisualizer")), // GridTable
   "gcd-euclid": lazy(() => import("./algorithms/gcd-euclid/GcdVisualizer")), // GridTable B
 };

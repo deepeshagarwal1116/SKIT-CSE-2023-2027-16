@@ -105,6 +105,14 @@ test("every Backtracking algorithm has a complete quiz bank", () => {
   }
 });
 
+test("Fibonacci and Coin Change DP algorithms have complete quiz banks", () => {
+  for (const quizId of ["fibonacci-dp", "coin-change"]) {
+    const quiz = listQuizzes().find((item) => item.quizId === quizId);
+    assert.equal(quiz.questionCount, 15, `${quizId}: question count`);
+    assert.equal(quiz.questionsPerAttempt, 5, `${quizId}: questions per attempt`);
+  }
+});
+
 test("LFU Cache quiz is available", () => {
   const quiz = listQuizzes().find((item) => item.quizId === "lfu-cache");
   assert.equal(quiz.questionCount, 15);

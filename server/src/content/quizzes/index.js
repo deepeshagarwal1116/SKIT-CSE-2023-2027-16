@@ -69,6 +69,8 @@ import combinationSum from "./combination-sum.js";
 import ratInAMaze from "./rat-in-a-maze.js";
 import nQueens from "./n-queens.js";
 import sudokuSolver from "./sudoku-solver.js";
+import fibonacciDp from "./fibonacci-dp.js";
+import coinChange from "./coin-change.js";
 export const QUIZ_BANKS = [
   classicBinarySearch,
   lowerUpperBound,
@@ -136,4 +138,6 @@ export const QUIZ_BANKS = [
   ratInAMaze,
   nQueens,
   sudokuSolver,
+  fibonacciDp,
+  coinChange,
 ];
