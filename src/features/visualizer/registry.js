@@ -75,6 +75,7 @@ const VISUALIZERS = {
   bfs: lazy(() => import("./algorithms/bfs/BfsVisualizer")), // GraphView
   dfs: lazy(() => import("./algorithms/dfs/DfsVisualizer")), // GraphView + CallStack, same graph as BFS
   "topological-sort": lazy(() => import("./algorithms/topological-sort/TopoSortVisualizer")), // GraphView (directed), Kahn with in-degrees
+  "union-find": lazy(() => import("./algorithms/union-find/UnionFindVisualizer")), // GraphView forest + ArrayBoxes parent[]
   dijkstra: lazy(() => import("./algorithms/dijkstra/DijkstraVisualizer")), // GraphView + min-priority queue
   "fibonacci-dp": lazy(() => import("./algorithms/fibonacci-dp/FibonacciVisualizer")), // GridTable
   "coin-change": lazy(() => import("./algorithms/coin-change/CoinChangeVisualizer")), // GridTable
