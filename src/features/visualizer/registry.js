@@ -74,6 +74,7 @@ const VISUALIZERS = {
   "merge-k-sorted-lists": lazy(() => import("./algorithms/merge-k-sorted-lists/MergeKListsVisualizer")), // LinkedListView rows + TreeView min-heap
   bfs: lazy(() => import("./algorithms/bfs/BfsVisualizer")), // GraphView
   dfs: lazy(() => import("./algorithms/dfs/DfsVisualizer")), // GraphView + CallStack, same graph as BFS
+  "topological-sort": lazy(() => import("./algorithms/topological-sort/TopoSortVisualizer")), // GraphView (directed), Kahn with in-degrees
   dijkstra: lazy(() => import("./algorithms/dijkstra/DijkstraVisualizer")), // GraphView + min-priority queue
   "fibonacci-dp": lazy(() => import("./algorithms/fibonacci-dp/FibonacciVisualizer")), // GridTable
   "coin-change": lazy(() => import("./algorithms/coin-change/CoinChangeVisualizer")), // GridTable
