@@ -184,3 +184,16 @@ test("topics without questions return empty lists", () => {
   assert.deepEqual(topicPractice("queue"), { topicId: "queue", important: [], sections: [], total: 0, solvedCount: 0 });
   assert.ok(totalProblems() >= 13);
 });
+
+test("Searching practice covers every curriculum algorithm and has an Important list", () => {
+  const searching = PRACTICE_TOPICS.find((topic) => topic.topicId === "searching");
+  const searchingAlgorithms = CURRICULUM.find((topic) => topic.id === "searching").algorithms;
+
+  assert.deepEqual(
+    searching.sections.filter((section) => section.algorithmId).map((section) => section.algorithmId).sort(),
+    searchingAlgorithms.map((algorithm) => algorithm.id).sort()
+  );
+  assert.ok(searching.important.length >= 5);
+  assert.ok(searching.important.every((id) => searching.problems[id]));
+  assert.ok(searching.sections.every((section) => section.problems.length > 0));
+});
