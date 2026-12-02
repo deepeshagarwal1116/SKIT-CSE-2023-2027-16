@@ -36,6 +36,17 @@ export default function BacktrackingRevision() {
       apply choice
       search(state, remaining choices)
       undo choice`}</Code>
+        <figure className="overflow-hidden rounded-xl border border-pink-500/20 bg-gray-950/40">
+          <img
+            src="/backtracking-tree.svg"
+            alt="Decision tree showing choices being explored and rejected branches being pruned and undone"
+            className="h-auto w-full"
+          />
+          <figcaption className="border-t border-pink-500/10 px-4 py-3 text-xs text-gray-500">
+            Each branch applies a choice, explores deeper, then backtracks to undo that choice before
+            trying the next one.
+          </figcaption>
+        </figure>
       </Section>
 
       <Section title="Permutations">
