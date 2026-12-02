@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-labelledby="title description">
+  <title id="title">Backtracking decision tree</title>
+  <desc id="description">A root decision branches into three choices. Invalid branches are pruned, a valid solution is found, and the state is undone before the next choice is explored.</desc>
+  <rect width="900" height="520" rx="24" fill="#111827"/>
+
+  <g font-family="Inter, Segoe UI, sans-serif" text-anchor="middle">
+    <text x="450" y="48" fill="#f9a8d4" font-size="22" font-weight="700">Backtracking Pattern</text>
+
+    <g fill="#1f2937" stroke="#f472b6" stroke-width="3">
+      <rect x="372" y="78" width="156" height="62" rx="31"/>
+      <rect x="90" y="210" width="160" height="62" rx="31"/>
+      <rect x="370" y="210" width="160" height="62" rx="31"/>
+      <rect x="650" y="210" width="160" height="62" rx="31"/>
+    </g>
+    <text x="450" y="115" fill="#fdf2f8" font-size="18" font-weight="700">Start state</text>
+    <text x="170" y="247" fill="#fdf2f8" font-size="17">Choice A</text>
+    <text x="450" y="247" fill="#fdf2f8" font-size="17">Choice B</text>
+    <text x="730" y="247" fill="#fdf2f8" font-size="17">Choice C</text>
+
+    <g stroke="#6b7280" stroke-width="3" fill="none">
+      <path d="M410 140 L210 210"/>
+      <path d="M450 140 L450 210"/>
+      <path d="M490 140 L690 210"/>
+    </g>
+    <g fill="#6b7280" stroke="none">
+      <circle cx="210" cy="210" r="5"/>
+      <circle cx="450" cy="210" r="5"/>
+      <circle cx="690" cy="210" r="5"/>
+    </g>
+
+    <g stroke="#fb7185" stroke-width="3" fill="none">
+      <path d="M170 272 L170 344"/>
+      <path d="M730 272 L730 344"/>
+    </g>
+    <g fill="#3f1d2c" stroke="#fb7185" stroke-width="2">
+      <rect x="78" y="344" width="184" height="70" rx="16"/>
+      <rect x="638" y="344" width="184" height="70" rx="16"/>
+    </g>
+    <text x="170" y="375" fill="#fecdd3" font-size="16" font-weight="700">Constraint fails</text>
+    <text x="170" y="398" fill="#fda4af" font-size="14">PRUNE / return</text>
+    <text x="730" y="375" fill="#fecdd3" font-size="16" font-weight="700">Constraint fails</text>
+    <text x="730" y="398" fill="#fda4af" font-size="14">PRUNE / return</text>
+
+    <g stroke="#34d399" stroke-width="3" fill="none">
+      <path d="M450 272 L450 344"/>
+    </g>
+    <g fill="#064e3b" stroke="#34d399" stroke-width="3">
+      <rect x="348" y="344" width="204" height="70" rx="16"/>
+    </g>
+    <text x="450" y="375" fill="#d1fae5" font-size="16" font-weight="700">Valid solution</text>
+    <text x="450" y="398" fill="#a7f3d0" font-size="14">record result</text>
+
+    <g fill="#111827" stroke="#f472b6" stroke-width="2">
+      <rect x="348" y="438" width="204" height="54" rx="27"/>
+    </g>
+    <text x="450" y="471" fill="#f9a8d4" font-size="16" font-weight="700">Undo choice B</text>
+
+    <g stroke="#f472b6" stroke-width="3" stroke-dasharray="10 8" fill="none">
+      <path d="M450 414 C450 425 450 426 450 438"/>
+      <path d="M348 465 C262 465 260 300 250 272" marker-end="url(#arrow)"/>
+      <path d="M552 465 C638 465 638 300 650 272" marker-end="url(#arrow)"/>
+    </g>
+    <defs>
+      <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+        <path d="M0 0 L10 5 L0 10 z" fill="#f472b6"/>
+      </marker>
+    </defs>
+    <text x="450" y="432" fill="#fbcfe8" font-size="13">backtrack</text>
+  </g>
+</svg>
