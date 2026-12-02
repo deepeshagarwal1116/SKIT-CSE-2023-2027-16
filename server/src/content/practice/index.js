@@ -13,5 +13,6 @@ import dynamicProgramming from "./dynamic-programming.js";
 import recursion from "./recursion.js";
 import heaps from "./heaps.js";
 import searching from "./searching.js";
+import backtracking from "./backtracking.js";
 
-export const PRACTICE_TOPICS = [binarySearch, sorting, arrays, linkedList, trees, hashing, stack, graphs, dynamicProgramming, recursion, heaps, searching];
+export const PRACTICE_TOPICS = [binarySearch, sorting, arrays, linkedList, trees, hashing, stack, graphs, dynamicProgramming, recursion, heaps, searching, backtracking];

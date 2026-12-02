@@ -172,6 +172,7 @@ export const CURRICULUM = [
       algo("binary-tree-boundary-traversal", "Binary Tree Boundary Traversal", "Medium", "Traverse the root, left boundary, leaves, and reversed right boundary in anti-clockwise order."),
       algo("binary-tree-views", "Binary Tree Views", "Medium", "Compute left, right, top, and bottom views with BFS and DFS where appropriate."),
       algo("binary-tree-serialization", "Serialize & Deserialize Binary Tree", "Medium", "Encode a binary tree with null markers and reconstruct it using preorder recursion or a level-order queue."),
+      algo("binary-tree-to-dll", "Binary Tree to Doubly Linked List", "Medium", "Convert a binary tree in inorder, reusing left and right pointers as prev and next links."),
       algo("vertical-order-traversal", "Vertical Order Traversal", "Hard", "Use BFS coordinates, then order columns by column, row, and value."),
       algo("avl-tree", "AVL Tree Rotations", "Hard", "Keep a BST balanced with rotations."),
     ],
@@ -224,7 +225,7 @@ export const CURRICULUM = [
     description: "Break down complex problems into overlapping subproblems and optimal states.",
     algorithms: [
       algo("fibonacci-dp", "Fibonacci with Tabulation", "Easy", "Build the answer bottom-up, reusing values already stored in a table."),
-      algo("coin-change", "Coin Change", "Medium", "Count ways / minimum coins to make an amount."),
+      algo("coin-change", "Coin Change", "Medium", "Find the minimum number of coins needed to make an amount."),
       algo("knapsack-01", "0/1 Knapsack", "Medium", "Choose items to maximise value within a weight limit."),
       algo("longest-common-subsequence", "Longest Common Subsequence", "Medium", "Fill a 2D table comparing two strings."),
       algo("longest-increasing-subsequence", "Longest Increasing Subsequence", "Medium", "Track the best subsequence ending at each index."),

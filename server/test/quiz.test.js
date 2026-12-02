@@ -100,6 +100,14 @@ test("every Stack algorithm has a complete quiz bank", () => {
 test("every Backtracking algorithm has a complete quiz bank", () => {
   for (const quizId of ["permutations", "combination-sum", "rat-in-a-maze", "n-queens", "sudoku-solver"]) {
     const quiz = listQuizzes().find((item) => item.quizId === quizId);
+    assert.equal(quiz.questionCount, 30, `${quizId}: question count`);
+    assert.equal(quiz.questionsPerAttempt, 5, `${quizId}: questions per attempt`);
+  }
+});
+
+test("Fibonacci and Coin Change DP algorithms have complete quiz banks", () => {
+  for (const quizId of ["fibonacci-dp", "coin-change"]) {
+    const quiz = listQuizzes().find((item) => item.quizId === quizId);
     assert.equal(quiz.questionCount, 15, `${quizId}: question count`);
     assert.equal(quiz.questionsPerAttempt, 5, `${quizId}: questions per attempt`);
   }
