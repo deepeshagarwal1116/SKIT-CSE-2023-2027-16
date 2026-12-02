@@ -63,6 +63,7 @@ import binaryTreeMaximumPathSum from "./binary-tree-maximum-path-sum.js";
 import binaryTreeBoundaryTraversal from "./binary-tree-boundary-traversal.js";
 import binaryTreeViews from "./binary-tree-views.js";
 import binaryTreeToDll from "./binary-tree-to-dll.js";
+import morrisTraversal from "./morris-traversal.js";
 import verticalOrderTraversal from "./vertical-order-traversal.js";
 import permutations from "./permutations.js";
 import combinationSum from "./combination-sum.js";
@@ -136,6 +137,7 @@ export const QUIZ_BANKS = [
   binaryTreeBoundaryTraversal,
   binaryTreeViews,
   binaryTreeToDll,
+  morrisTraversal,
   verticalOrderTraversal,
   permutations,
   combinationSum,
