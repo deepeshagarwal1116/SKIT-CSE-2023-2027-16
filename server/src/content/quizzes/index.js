@@ -43,6 +43,8 @@ import topKElements from "./top-k-elements.js";
 import mergeKSortedLists from "./merge-k-sorted-lists.js";
 import bfs from "./bfs.js";
 import dfs from "./dfs.js";
+import topologicalSort from "./topological-sort.js";
+import unionFind from "./union-find.js";
 import palindromeCheck from "./palindrome-check.js";
 import stackOperations from "./stack-operations.js";
 import balancedParentheses from "./balanced-parentheses.js";
@@ -112,6 +114,8 @@ export const QUIZ_BANKS = [
   mergeKSortedLists,
   bfs,
   dfs,
+  topologicalSort,
+  unionFind,
   palindromeCheck,
   stackOperations,
   balancedParentheses,
