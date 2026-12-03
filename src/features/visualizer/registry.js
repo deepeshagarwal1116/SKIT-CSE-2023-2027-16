@@ -7,6 +7,7 @@ import { lazy } from "react";
 // visualizer out of the main bundle until its page is opened.
 const VISUALIZERS = {
   // Examples, one per kit
+  "linear-search": lazy(() => import("./algorithms/linear-search/LinearSearchVisualizer")), // ArrayBoxes
   "classic-binary-search": lazy(() => import("./algorithms/classic-binary-search/BinarySearchVisualizer")), // ArrayBoxes
   "lower-upper-bound": lazy(() => import("./algorithms/lower-upper-bound/LowerUpperBoundVisualizer")), // ArrayBoxes
   "rotated-array-search": lazy(() => import("./algorithms/rotated-array-search/RotatedArraySearchVisualizer")), // ArrayBoxes
@@ -66,6 +67,7 @@ const VISUALIZERS = {
   "binary-tree-views": lazy(() => import("./algorithms/binary-tree-views/BinaryTreeViewsVisualizer")), // TreeView + BFS / DFS
   "binary-tree-serialization": lazy(() => import("./algorithms/binary-tree-serialization/BinaryTreeSerializationVisualizer")), // TreeView + DFS / BFS serialization
   "binary-tree-to-dll": lazy(() => import("./algorithms/binary-tree-to-dll/BinaryTreeToDllVisualizer")), // TreeView + LinkedListView + recursion stack
+  "morris-traversal": lazy(() => import("./algorithms/morris-traversal/MorrisTraversalVisualizer")), // TreeView + temporary threaded links
   "vertical-order-traversal": lazy(() => import("./algorithms/vertical-order-traversal/VerticalOrderVisualizer")), // TreeView + BFS queue
   "avl-tree": lazy(() => import("./algorithms/avl-tree/AvlVisualizer")), // TreeView, rotations move nodes per step
   "binary-heap": lazy(() => import("./algorithms/binary-heap/BinaryHeapVisualizer")), // TreeView + ArrayBoxes, one marks map for both

@@ -71,6 +71,12 @@ test("the Stack exam is complete: 30 questions, 30 minutes", () => {
   assert.equal(stack.durationMinutes, 30);
 });
 
+test("the Searching exam is complete: 30 questions, 30 minutes", () => {
+  const searching = EXAMS.find((e) => e.topicId === "searching");
+  assert.equal(searching.questions.length, 30);
+  assert.equal(searching.durationMinutes, 30);
+});
+
 test("the Backtracking exam is complete: 30 questions, 30 minutes", () => {
   const backtracking = EXAMS.find((e) => e.topicId === "backtracking");
   assert.equal(backtracking.questions.length, 30);
