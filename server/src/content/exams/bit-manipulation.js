@@ -1,16 +1,34 @@
-// Topic exam for "bit-manipulation": a fixed set of questions covering the whole topic.
-// Starter content for now; grow it to 30 questions (see binary-search.js).
-export default {
-  topicId: "bit-manipulation",
-  title: "Bit Manipulation",
-  durationMinutes: 30,
-  questions: [
-    {
-      id: "bit-01",
-      prompt: "For n > 0, what does (n & (n - 1)) == 0 tell you?",
-      options: ["n is odd", "n is a power of two", "n is prime", "n is divisible by 4"],
-      answer: 1,
-      explanation: "n - 1 flips the lowest set bit and every bit below it. The AND is zero only when n has exactly one set bit, i.e. n is a power of two.",
-    },
-  ],
-};
+import { makeExam } from "./examFactory.js";
+const r = (prompt, answer, wrong, explanation) => [prompt, [answer, ...wrong], 0, explanation];
+export default makeExam("bit-manipulation", "Bit Manipulation", "bit", [
+  r("What does 1 & 1 equal?", "1", ["0", "2", "-1"], "AND is 1 only when both bits are 1."),
+  r("What does 0 | 1 equal?", "1", ["0", "2", "-1"], "OR is 1 when at least one bit is 1."),
+  r("What does XOR return for equal bits?", "0", ["1", "-1", "The number"], "Equal XOR bits cancel."),
+  r("What does x ^ x equal?", "0", ["x", "1", "-x"], "A value XORed with itself cancels."),
+  r("What does x ^ 0 equal?", "x", ["0", "1", "-x"], "Zero adds no bits."),
+  r("How is bit i set?", "x | (1 << i)", ["x & (1 << i)", "x ^ (1 << i)", "x << i"], "OR adds a set mask."),
+  r("How is bit i cleared?", "x & ~(1 << i)", ["x | (1 << i)", "x ^ (1 << i)", "x >> i"], "AND with a clear mask removes it."),
+  r("How is bit i toggled?", "x ^ (1 << i)", ["x & (1 << i)", "x | (1 << i)", "~(x << i)"], "XOR flips one bit."),
+  r("How is bit i tested?", "(x & (1 << i)) != 0", ["(x | (1 << i)) != 0", "x << i", "x >> i"], "The mask result reveals the bit."),
+  r("What is 1 << i?", "2^i", ["i", "1/i", "i-1"], "Left shift creates a power of two."),
+  r("What is n >> 1 for nonnegative n?", "floor(n/2)", ["2n", "n+1", "n%2"], "Right shift removes a low bit."),
+  r("What is n << 1?", "2n", ["n/2", "n+1", "n%2"], "Left shift doubles integer value."),
+  r("How is a power of two checked?", "n > 0 && (n & (n-1)) == 0", ["n%2 == 1", "n&1==1", "n|(n-1)==0"], "Exactly one bit is set."),
+  r("What does n & (n-1) clear?", "The lowest set bit", ["The highest set bit", "Every set bit", "Every zero bit"], "Subtracting one clears the low run."),
+  r("How can set bits be counted?", "Repeated n &= n-1", ["Repeated n <<= 1", "Repeated n |= n", "Multiply n by 2"], "Each loop removes one set bit."),
+  r("What is Brian Kernighan complexity?", "O(k), k is set-bit count", ["O(n²)", "O(1)", "O(n log n)"], "Each set bit is removed once."),
+  r("What does x & -x isolate?", "The lowest set bit", ["The sign bit", "Every set bit", "The highest set bit"], "Two's complement isolates the lowest 1."),
+  r("How can XOR swap integers?", "a ^= b; b ^= a; a ^= b", ["a += b", "a *= b", "a &= b"], "Three XOR operations use no temporary."),
+  r("What is the sign bit?", "The highest bit in a signed encoding", ["The lowest set bit", "Every 1 bit", "The parity bit"], "Its position depends on integer width."),
+  r("What is 1010 XOR 1100?", "0110", ["1110", "1000", "0100"], "Different bits become 1."),
+  r("What is 5 | 3?", "7", ["1", "2", "15"], "Set bits in both values produce 111."),
+  r("What is 5 & 3?", "1", ["7", "2", "0"], "Only the lowest bit is set in both."),
+  r("What is two's complement?", "A signed encoding using modular binary negation", ["A decimal format", "An unsigned string", "A floating-point format"], "Negation is ~n + 1."),
+  r("How is the least significant set bit isolated?", "n & -n", ["n | -n", "n ^ -n", "~n"], "The mask contains only that bit."),
+  r("What does ~0 equal in fixed width?", "All available bits set", ["Zero", "One", "Only sign bit"], "NOT complements every bit."),
+  r("What is parity?", "Whether set-bit count is odd or even", ["Whether n is positive", "Whether n is divisible by 10", "Whether bits are sorted"], "Parity is count modulo 2."),
+  r("How can parity be found quickly?", "XOR folding or n%2 of set-count", ["Multiply by two", "Set every bit", "Reverse decimal digits"], "XOR combines set parity."),
+  r("What is a bitmask?", "An integer pattern selecting bits", ["A floating exponent", "A linked node", "A sorting key"], "Masks support AND, OR, and XOR operations."),
+  r("What problem benefits from bitmask DP?", "Track many binary states compactly", ["Sort a linked list", "Convert decimal values", "Detect one cycle only"], "An integer represents a subset."),
+  r("For n > 0, what does n & (n-1) == 0 tell you?", "n is a power of two", ["n is odd", "n is prime", "n is divisible by 4"], "The value has exactly one set bit."),
+]);

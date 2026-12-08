@@ -113,6 +113,12 @@ test("Fibonacci and Coin Change DP algorithms have complete quiz banks", () => {
   }
 });
 
+test("0/1 Knapsack has a complete algorithm quiz bank", () => {
+  const quiz = listQuizzes().find((item) => item.quizId === "knapsack-01");
+  assert.equal(quiz.questionCount, 15);
+  assert.equal(quiz.questionsPerAttempt, 5);
+});
+
 test("LFU Cache quiz is available", () => {
   const quiz = listQuizzes().find((item) => item.quizId === "lfu-cache");
   assert.equal(quiz.questionCount, 15);

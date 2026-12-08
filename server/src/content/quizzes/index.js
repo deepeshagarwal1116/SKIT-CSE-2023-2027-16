@@ -15,11 +15,7 @@ import mergeSort from "./merge-sort.js";
 import quickSort from "./quick-sort.js";
 import heapSort from "./heap-sort.js";
 import countingSort from "./counting-sort.js";
-import radixSort from "./ragit add src/features/visualizer/algorithms/threaded-binary-tree/
-git add server/src/content/quizzes/threaded-binary-tree.js
-git add src/features/visualizer/registry.js
-git add src/features/topics/curriculum.js
-git add server/src/content/quizzes/index.jsdix-sort.js";
+import radixSort from "./radix-sort.js";
 import singlyLinkedList from "./singly-linked-list.js";
 import reverseLinkedList from "./reverse-linked-list.js";
 import mergeTwoSortedLists from "./merge-two-sorted-lists.js";
@@ -83,6 +79,7 @@ import interpolationSearch from "./interpolation-search.js";
 import exponentialSearch from "./exponential-search.js";
 import fibonacciDp from "./fibonacci-dp.js";
 import coinChange from "./coin-change.js";
+import knapsack01 from "./knapsack-01.js";
 export const QUIZ_BANKS = [
   classicBinarySearch,
   lowerUpperBound,
@@ -160,4 +157,5 @@ export const QUIZ_BANKS = [
   exponentialSearch,
   fibonacciDp,
   coinChange,
+  knapsack01,
 ];

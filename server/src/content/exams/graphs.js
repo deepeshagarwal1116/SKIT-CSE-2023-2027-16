@@ -1,16 +1,34 @@
-// Topic exam for "graphs": a fixed set of questions covering the whole topic.
-// Starter content for now; grow it to 30 questions (see binary-search.js).
-export default {
-  topicId: "graphs",
-  title: "Graphs",
-  durationMinutes: 30,
-  questions: [
-    {
-      id: "graph-01",
-      prompt: "Which data structure is typically used to implement Breadth-First Search (BFS) on a graph?",
-      options: ["Stack", "Queue", "Priority Queue", "Min-Heap"],
-      answer: 1,
-      explanation: "BFS explores neighbors level-by-level, which follows First-In-First-Out (FIFO) logic, implemented using a Queue.",
-    },
-  ],
-};
+import { makeExam } from "./examFactory.js";
+const r=(p,a,w,e)=>[p,[a,...w],0,e];
+export default makeExam("graphs","Graphs","graph",[
+r("What is a graph?", "Vertices connected by edges", ["Only a sorted array", "A stack", "A string"], "Graphs model relationships."),
+r("What is a directed graph?", "Edges have directions", ["Edges have no endpoints", "Vertices are isolated", "Edges have no weight"], "A directed edge has source and destination."),
+r("What is an undirected graph?", "Edges are bidirectional", ["Every edge is a loop", "Edges have ranks", "Vertices are ordered"], "An undirected edge works both ways."),
+r("What is a weighted graph?", "Edges have numeric costs", ["Vertices have no edges", "Edges are zero", "No cycle exists"], "Weights represent cost or distance."),
+r("What is an adjacency matrix?", "A V×V edge table", ["A sorted list", "A stack", "A prefix array"], "Entry ij records an edge or weight."),
+r("What is an adjacency list?", "Neighbor collection for each vertex", ["A V×V table", "A stack only", "An edge heap"], "It stores outgoing or incident neighbors."),
+r("Which structure does BFS use?", "Queue", ["Stack", "Min-heap", "Bitmask"], "FIFO gives level order."),
+r("What is BFS time complexity?", "O(V+E)", ["O(VE)", "O(V²E)", "O(log V)"], "Vertices and edges are processed once."),
+r("Which structure does DFS use?", "Stack or recursion", ["Queue", "Priority queue", "Hash only"], "Deep exploration uses stack behavior."),
+r("What is a graph cycle?", "A closed path revisiting a vertex", ["An isolated vertex", "A sorted edge", "A shortest path"], "A cycle has a return route."),
+r("What is topological sort?", "Order a DAG by edge direction", ["Sort edge weights", "Detect only cycles", "Reverse edges"], "Predecessors appear before successors."),
+r("What is a DAG?", "Directed acyclic graph", ["A cyclic graph", "An undirected tree", "A weighted matrix"], "DAGs have no directed cycle."),
+r("What is DFS commonly used for?", "Cycles and traversal structure", ["Only shortest paths", "Sorted arrays", "Hash collisions"], "Ancestor edges reveal cycles."),
+r("What is Dijkstra's algorithm?", "Shortest paths with nonnegative weights", ["Maximum flow", "Cycle counting", "String matching"], "A min-heap relaxes distances."),
+r("Why are Dijkstra weights nonnegative?", "Settled vertices need no later improvement", ["Edges must be integers", "Graph must be complete", "Cycles are forbidden"], "Negative edges break greedy finality."),
+r("What is Bellman-Ford used for?", "Shortest paths with negative edges", ["Topological sort", "Maximum matching", "Heap construction"], "It relaxes edges repeatedly."),
+r("What is Floyd-Warshall?", "All-pairs shortest paths", ["A spanning-tree sort", "A DFS scan", "A queue BFS"], "Dynamic programming adds intermediates."),
+r("What is a minimum spanning tree?", "Acyclic minimum-weight connection", ["A shortest path tree", "Every cycle", "A directed sort"], "MST minimizes total edge weight."),
+r("What is Prim's algorithm?", "Grow an MST from a vertex", ["Sort vertices", "Remove negative edges", "Run DFS twice"], "A heap chooses boundary edges."),
+r("What is Kruskal's algorithm?", "Add cheapest safe edge", ["Explore from a root", "Relax all pairs", "Run topological sort"], "Union-find rejects cycles."),
+r("What is union-find?", "Track disjoint components", ["Track shortest paths", "Track queue order", "Track string prefixes"], "Find and union maintain groups."),
+r("What is path compression?", "Flatten find paths", ["Remove every edge", "Sort lists", "Reset graph"], "It accelerates repeated finds."),
+r("What is union by rank?", "Attach shorter trees under taller roots", ["Attach every node to 1", "Reverse edges", "Sort by weight"], "It controls tree height."),
+r("What is bipartite graph?", "A graph two-colorable without same-color edge", ["A complete graph", "A directed cycle", "A weighted DAG"], "It has no odd cycle."),
+r("How can BFS test bipartite?", "Alternate neighbor colors", ["Sort vertices", "Use edge weights", "Run Kruskal"], "A same-color conflict fails."),
+r("What is strongly connected component?", "Mutually reachable directed vertices", ["A rooted tree", "An undirected cycle", "A bipartite cut"], "SCCs are mutual reachability groups."),
+r("What is articulation point?", "A vertex whose removal disconnects graph", ["A heaviest edge", "Always a leaf", "A cycle edge"], "DFS low values identify it."),
+r("What is bridge?", "An edge whose removal disconnects graph", ["A self-loop", "A shortest path", "A maximum edge"], "It increases component count."),
+r("What is graph density?", "Edges relative to possible edges", ["Vertex depth", "Shortest path", "Heap height"], "It describes sparse or dense input."),
+r("What is connected component?", "Maximal mutually reachable undirected set", ["A shortest path", "A directed cycle", "A complete edge set"], "DFS or BFS enumerates it."),
+]);

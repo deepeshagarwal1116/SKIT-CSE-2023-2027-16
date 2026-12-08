@@ -82,6 +82,7 @@ const VISUALIZERS = {
   dijkstra: lazy(() => import("./algorithms/dijkstra/DijkstraVisualizer")), // GraphView + min-priority queue
   "fibonacci-dp": lazy(() => import("./algorithms/fibonacci-dp/FibonacciVisualizer")), // GridTable
   "coin-change": lazy(() => import("./algorithms/coin-change/CoinChangeVisualizer")), // GridTable
+  "knapsack-01": lazy(() => import("./algorithms/knapsack-01/KnapsackVisualizer")), // GridTable
   "longest-common-subsequence": lazy(() => import("./algorithms/longest-common-subsequence/LCSVisualizer")), // GridTable
   "gcd-euclid": lazy(() => import("./algorithms/gcd-euclid/GcdVisualizer")), // GridTable B
 };
