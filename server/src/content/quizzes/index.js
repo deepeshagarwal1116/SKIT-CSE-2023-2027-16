@@ -4,6 +4,10 @@
 //
 // To add a quiz: copy classic-binary-search.js to <algorithm-id>.js (~15 questions) and add it below.
 import classicBinarySearch from "./classic-binary-search.js";
+import lowerUpperBound from "./lower-upper-bound.js";
+import rotatedArraySearch from "./rotated-array-search.js";
+import binarySearchOnAnswer from "./binary-search-on-answer.js";
+import matrixBinarySearch from "./matrix-binary-search.js";
 import bubbleSort from "./bubble-sort.js";
 import selectionSort from "./selection-sort.js";
 import insertionSort from "./insertion-sort.js";
@@ -34,6 +38,13 @@ import bstOperations from "./bst-operations.js";
 import lowestCommonAncestor from "./lowest-common-ancestor.js";
 import avlTree from "./avl-tree.js";
 import binaryHeap from "./binary-heap.js";
+import buildHeap from "./build-heap.js";
+import topKElements from "./top-k-elements.js";
+import mergeKSortedLists from "./merge-k-sorted-lists.js";
+import bfs from "./bfs.js";
+import dfs from "./dfs.js";
+import topologicalSort from "./topological-sort.js";
+import unionFind from "./union-find.js";
 import palindromeCheck from "./palindrome-check.js";
 import stackOperations from "./stack-operations.js";
 import balancedParentheses from "./balanced-parentheses.js";
@@ -47,20 +58,34 @@ import twoPointers from "./two-pointers.js";
 import prefixSum from "./prefix-sum.js";
 import arrayRotation from "./array-rotation.js";
 import kadanesAlgorithm from "./kadanes-algorithm.js";
+import dutchNationalFlag from "./dutch-national-flag.js";
+import boyerMooreMajorityVote from "./boyer-moore-majority-vote.js";
 import longestCommonSubsequence from "./longest-common-subsequence.js";
 import binaryTreeMaximumPathSum from "./binary-tree-maximum-path-sum.js";
 import binaryTreeBoundaryTraversal from "./binary-tree-boundary-traversal.js";
+import binaryTreeViews from "./binary-tree-views.js";
+import binaryTreeToDll from "./binary-tree-to-dll.js";
+import morrisTraversal from "./morris-traversal.js";
+import threadedBinaryTree from "./threaded-binary-tree.js";
 import verticalOrderTraversal from "./vertical-order-traversal.js";
 import permutations from "./permutations.js";
 import combinationSum from "./combination-sum.js";
 import ratInAMaze from "./rat-in-a-maze.js";
 import nQueens from "./n-queens.js";
 import sudokuSolver from "./sudoku-solver.js";
+import linearSearch from "./linear-search.js";
+import jumpSearch from "./jump-search.js";
+import interpolationSearch from "./interpolation-search.js";
+import exponentialSearch from "./exponential-search.js";
 import fibonacciDp from "./fibonacci-dp.js";
 import coinChange from "./coin-change.js";
 import knapsack01 from "./knapsack-01.js";
 export const QUIZ_BANKS = [
   classicBinarySearch,
+  lowerUpperBound,
+  rotatedArraySearch,
+  binarySearchOnAnswer,
+  matrixBinarySearch,
   bubbleSort,
   selectionSort,
   insertionSort,
@@ -91,6 +116,13 @@ export const QUIZ_BANKS = [
   lowestCommonAncestor,
   avlTree,
   binaryHeap,
+  buildHeap,
+  topKElements,
+  mergeKSortedLists,
+  bfs,
+  dfs,
+  topologicalSort,
+  unionFind,
   palindromeCheck,
   stackOperations,
   balancedParentheses,
@@ -104,15 +136,25 @@ export const QUIZ_BANKS = [
   prefixSum,
   arrayRotation,
   kadanesAlgorithm,
+  dutchNationalFlag,
+  boyerMooreMajorityVote,
   longestCommonSubsequence,
   binaryTreeMaximumPathSum,
   binaryTreeBoundaryTraversal,
+  binaryTreeViews,
+  binaryTreeToDll,
+  morrisTraversal,
+  threadedBinaryTree,
   verticalOrderTraversal,
   permutations,
   combinationSum,
   ratInAMaze,
   nQueens,
   sudokuSolver,
+  linearSearch,
+  jumpSearch,
+  interpolationSearch,
+  exponentialSearch,
   fibonacciDp,
   coinChange,
   knapsack01,

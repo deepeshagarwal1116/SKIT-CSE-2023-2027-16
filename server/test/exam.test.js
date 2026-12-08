@@ -49,7 +49,7 @@ test("the Arrays exam covers the full topic: 30 questions, 30 minutes", () => {
   const arrays = EXAMS.find((e) => e.topicId === "arrays");
   assert.equal(arrays.questions.length, 30);
   assert.equal(arrays.durationMinutes, 30);
-  for (const prefix of ["arr-tp-", "arr-ps-", "arr-rot-", "arr-kad-", "arr-dnf-"]) {
+  for (const prefix of ["arr-tp-", "arr-ps-", "arr-rot-", "arr-kad-", "arr-dnf-", "arr-bm-"]) {
     assert.equal(arrays.questions.filter((q) => q.id.startsWith(prefix)).length, 5, `${prefix} coverage`);
   }
 });
@@ -70,6 +70,12 @@ test("the Stack exam is complete: 30 questions, 30 minutes", () => {
   const stack = EXAMS.find((e) => e.topicId === "stack");
   assert.equal(stack.questions.length, 30);
   assert.equal(stack.durationMinutes, 30);
+});
+
+test("the Searching exam is complete: 30 questions, 30 minutes", () => {
+  const searching = EXAMS.find((e) => e.topicId === "searching");
+  assert.equal(searching.questions.length, 30);
+  assert.equal(searching.durationMinutes, 30);
 });
 
 test("the Backtracking exam is complete: 30 questions, 30 minutes", () => {

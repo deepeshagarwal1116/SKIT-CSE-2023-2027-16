@@ -44,6 +44,7 @@ export const CURRICULUM = [
       algo("array-rotation", "Array Rotation", "Easy", "Rotate an array by k positions using reversals."),
       algo("kadanes-algorithm", "Kadane's Algorithm", "Medium", "Find the maximum subarray sum in a single pass."),
       algo("dutch-national-flag", "Dutch National Flag", "Medium", "Sort an array of 0s, 1s and 2s in one pass with three pointers."),
+      algo("boyer-moore-majority-vote", "Boyer–Moore Majority Vote", "Medium", "Find an element occurring more than half the time using cancellation and candidate verification."),
     ],
   },
   {
@@ -54,6 +55,7 @@ export const CURRICULUM = [
       algo("lower-upper-bound", "Lower & Upper Bound", "Easy", "Find the first position not less than / greater than a target."),
       algo("rotated-array-search", "Search in Rotated Array", "Medium", "Binary search when a sorted array has been rotated at a pivot."),
       algo("binary-search-on-answer", "Binary Search on Answer", "Medium", "Search over the answer space using a monotonic feasibility check."),
+      algo("matrix-binary-search", "Matrix Binary Search", "Medium", "Search a sorted matrix by mapping the middle index to a row and column."),
     ],
   },
   {
@@ -168,6 +170,11 @@ export const CURRICULUM = [
       algo("lowest-common-ancestor", "Lowest Common Ancestor", "Medium", "Use recursive DFS to find the deepest common ancestor in a general binary tree."),
       algo("binary-tree-maximum-path-sum", "Binary Tree Maximum Path Sum", "Hard", "Use postorder DFS to find the highest-sum path between any two nodes."),
       algo("binary-tree-boundary-traversal", "Binary Tree Boundary Traversal", "Medium", "Traverse the root, left boundary, leaves, and reversed right boundary in anti-clockwise order."),
+      algo("binary-tree-views", "Binary Tree Views", "Medium", "Compute left, right, top, and bottom views with BFS and DFS where appropriate."),
+      algo("binary-tree-serialization", "Serialize & Deserialize Binary Tree", "Medium", "Encode a binary tree with null markers and reconstruct it using preorder recursion or a level-order queue."),
+      algo("binary-tree-to-dll", "Binary Tree to Doubly Linked List", "Medium", "Convert a binary tree in inorder, reusing left and right pointers as prev and next links."),
+      algo("morris-traversal", "Morris Traversal", "Medium", "Traverse in inorder or preorder using temporary predecessor threads and O(1) auxiliary space."),
+      algo("threaded-binary-tree", "Threaded Binary Tree", "Medium", "Replace null child pointers with inorder predecessor/successor threads for stack-free forward or reverse traversal."),
       algo("vertical-order-traversal", "Vertical Order Traversal", "Hard", "Use BFS coordinates, then order columns by column, row, and value."),
       algo("avl-tree", "AVL Tree Rotations", "Hard", "Keep a BST balanced with rotations."),
     ],
