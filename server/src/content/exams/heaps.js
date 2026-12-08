@@ -1,16 +1,34 @@
-// Topic exam for "heaps": a fixed set of questions covering the whole topic.
-// Starter content for now; grow it to 30 questions (see binary-search.js).
-export default {
-  topicId: "heaps",
-  title: "Heaps",
-  durationMinutes: 30,
-  questions: [
-    {
-      id: "heap-01",
-      prompt: "What is the time complexity of reading the minimum element of a min-heap (without removing it)?",
-      options: ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
-      answer: 0,
-      explanation: "The smallest element is always at the root, so peeking at it is constant time. Removing it costs O(log n).",
-    },
-  ],
-};
+import { makeExam } from "./examFactory.js";
+const r=(p,a,w,e)=>[p,[a,...w],0,e];
+export default makeExam("heaps","Heaps","heap",[
+r("What is a binary heap?", "A complete tree satisfying heap order", ["A balanced BST", "A sorted list", "A directed graph"], "A heap stores priority, not BST ordering."),
+r("What does a min-heap root contain?", "Minimum element", ["Maximum element", "Median", "A leaf"], "Parents are no greater than children."),
+r("What does a max-heap root contain?", "Maximum element", ["Minimum element", "A median", "No element"], "Parents are no less than children."),
+r("What is the left-child index of i in a zero-based array?", "2i+1", ["i-1", "i+1", "i/2"], "Array heap positions follow 2i+1."),
+r("What is the right-child index of i?", "2i+2", ["i+2", "i/2", "i-1"], "The right child follows the left child."),
+r("What is the parent index of i?", "(i-1)/2", ["2i", "i+1", "i*2+2"], "Integer division gives the parent."),
+r("What is sift-down?", "Move a node down to restore heap order", ["Move every node up", "Sort all elements", "Reverse child pointers"], "It swaps with the preferred child."),
+r("What is sift-up?", "Move an inserted node upward", ["Move root downward", "Clear a leaf", "Merge heaps"], "It restores parent-child priority."),
+r("What is heap insertion time?", "O(log n)", ["O(1)", "O(n)", "O(n log n)"], "A node rises only the heap height."),
+r("What is extract-min or extract-max time?", "O(log n)", ["O(1)", "O(n)", "O(n²)"], "Replacement root is sifted down."),
+r("What is heap peek time?", "O(1)", ["O(log n)", "O(n)", "O(n log n)"], "The extreme is at the root."),
+r("What is build-heap time?", "O(n)", ["O(log n)", "O(n log n)", "O(n²)"], "Most nodes sift down short distances."),
+r("What is heap sort time?", "O(n log n)", ["O(n)", "O(log n)", "O(n²)"], "n heap removals cost log n each."),
+r("Is binary heap stable?", "No stable ordering guarantee", ["Always stable", "Stable for integers", "Stable after sorting"], "Heap operations do not preserve equal-key order."),
+r("What is a complete heap tree?", "Last level filled left-to-right", ["Every node has two children", "No leaf nodes", "Root is a leaf"], "Array storage depends on this shape."),
+r("What is a priority queue?", "Remove items by priority", ["Always remove FIFO", "Store keys only", "Sort all items"], "A heap provides efficient priority removal."),
+r("What is merge-k-sorted-lists role?", "Compare current heads with a heap", ["Sort every list into one stack", "Use DFS", "Use only the first list"], "A heap tracks k candidates."),
+r("What is merge-k-lists time for N elements?", "O(N log k)", ["O(Nk)", "O(N)", "O(k²)"], "Each head is popped and pushed."),
+r("What is Top K with a min-heap?", "Keep k largest candidates", ["Keep k smallest", "Keep every candidate", "Keep only root"], "The heap root is the weakest selected candidate."),
+r("What is Top K with a max-heap?", "Keep k smallest candidates", ["Keep k largest", "Keep every candidate", "Keep no candidates"], "Priority tracks opposite extrema."),
+r("What is decrease-key?", "Lower priority and sift up", ["Delete every key", "Sort all keys", "Sift down always"], "The node may need to rise."),
+r("What is increase-key in a max-heap?", "Raise priority and sift up", ["Always delete", "Sift down", "Clear heap"], "A raised value may violate max order."),
+r("What is heap space complexity?", "O(n)", ["O(1)", "O(log n)", "O(n²)"], "It stores n nodes or array elements."),
+r("What is heap array root index?", "0", ["1", "-1", "n"], "Zero-based array heaps use index zero."),
+r("What is Dijkstra's heap role?", "Select smallest tentative distance", ["Select largest edge", "Sort every vertex", "Detect cycles"], "A min-heap advances shortest known vertices."),
+r("What is heap sort auxiliary space?", "O(1)", ["O(n)", "O(log n)", "O(n²)"], "It uses the input array as heap storage."),
+r("What is heap arbitrary deletion?", "Replace target with last node and sift", ["Clear whole heap", "Remove only root", "Sort array"], "Replacement may need either direction."),
+r("What is heap property?", "Priority relation for every parent and child", ["Global sorted order", "Balanced BST shape", "Stable equal keys"], "Only local parent-child order is guaranteed."),
+r("Why is heap useful for scheduling?", "Repeated priority extraction", ["Arbitrary index lookup", "Stable sorting only", "Stack-only processing"], "Heaps efficiently return the next most urgent."),
+r("What is heapify time for a leaf-rich heap?", "Linear", ["Exponential", "Constant", "n log n"], "Low-depth nodes dominate heapify work."),
+]);

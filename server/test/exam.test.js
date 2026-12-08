@@ -22,6 +22,7 @@ test("every topic has exactly one exam, and exams are well formed", () => {
   for (const e of EXAMS) {
     assert.ok(e.durationMinutes > 0, `${e.topicId}: durationMinutes`);
     assert.ok(e.questions.length >= 1 && e.questions.length <= 60, `${e.topicId}: question count`);
+    assert.equal(e.questions.length, 30, `${e.topicId}: every topic exam must contain 30 questions`);
     for (const q of e.questions) {
       assert.ok(!ids.has(q.id), `${q.id}: question ids must be unique across quizzes and exams`);
       ids.add(q.id);

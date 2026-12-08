@@ -1,16 +1,34 @@
-// Topic exam for "searching": a fixed set of questions covering the whole topic.
-// Starter content for now; grow it to 30 questions (see binary-search.js).
-export default {
-  topicId: "searching",
-  title: "Searching",
-  durationMinutes: 30,
-  questions: [
-    {
-      id: "search-01",
-      prompt: "What is the worst-case time complexity of linear search on n elements?",
-      options: ["O(1)", "O(log n)", "O(n)", "O(n²)"],
-      answer: 2,
-      explanation: "If the target is last or missing, linear search has to look at every one of the n elements.",
-    },
-  ],
-};
+import { makeExam } from "./examFactory.js";
+const r = (prompt, answer, wrong, explanation) => [prompt, [answer, ...wrong], 0, explanation];
+export default makeExam("searching", "Searching", "search", [
+  r("What is linear search?", "Scan elements one by one", ["Halve a sorted range", "Jump in blocks", "Search the midpoint"], "Linear search has no ordering requirement."),
+  r("What is linear search worst-case time?", "O(n)", ["O(log n)", "O(1)", "O(n log n)"], "Every element may need checking."),
+  r("What is binary search suited for?", "Sorted data with random access", ["Unsorted linked lists", "Hash collisions", "Graph cycles"], "Ordering lets comparisons discard half a range."),
+  r("What is Jump Search?", "Jump fixed blocks, then scan a block", ["Sort the array", "Probe by value", "Use a stack"], "Jump search is a sorted-array alternative."),
+  r("What block size is common for Jump Search on n elements?", "√n", ["n", "log n", "n²"], "It balances jumps and linear scanning."),
+  r("What is Jump Search time complexity?", "O(√n)", ["O(n)", "O(log n)", "O(n²)"], "It takes n/jumps blocks and scans j items."),
+  r("What is interpolation search?", "Estimate a position from key values", ["Search only prime indices", "Scan every block", "Transpose the array"], "It assumes roughly uniform distribution."),
+  r("What is interpolation search average complexity on uniform data?", "O(log log n)", ["O(n)", "O(n log n)", "O(1)"], "Value estimates can rapidly narrow the range."),
+  r("What can make interpolation search poor?", "Highly skewed values", ["A sorted array", "Random access", "A positive target"], "The position formula becomes inaccurate."),
+  r("What is exponential search?", "Double a range, then binary search", ["Search powers twice", "Use even indices", "Build a hash table"], "It finds a bounded range then applies binary search."),
+  r("When is exponential search useful?", "An unknown or unbounded upper bound", ["A hash collision", "An unsorted linked list", "A trie"], "Range doubling avoids knowing array size."),
+  r("What is exponential search time in a bounded array?", "O(log i)", ["O(n)", "O(i)", "O(log n!)"], "Doubling reaches the target range logarithmically."),
+  r("What search needs O(1) extra space iteratively?", "Binary search", ["Linear scan with a map", "Breadth-first search", "Backtracking"], "It stores only low, high, and mid."),
+  r("What does a lower bound find?", "First element not less than target", ["Last equal element", "First greater element", "A hash bucket"], "It gives the insertion position for duplicates."),
+  r("What does an upper bound find?", "First element greater than target", ["First equal", "Last less than target", "The midpoint"], "It starts strictly after equal values."),
+  r("How is the number of duplicates obtained?", "upperBound - lowerBound", ["upperBound + lowerBound", "lowerBound × upperBound", "Array length"], "The bounds bracket equal values."),
+  r("Why is recursive binary search O(log n) stack space?", "One frame is used per halving step", ["It stores every element", "It doubles input", "It uses a queue"], "The call stack follows the search depth."),
+  r("How should mid be computed safely?", "low + (high - low) / 2", ["(low + high) / 2", "low × high", "low - high"], "This avoids overflow."),
+  r("What invariant does binary search maintain?", "A present target remains in [low, high]", ["The array becomes sorted", "Low equals high", "Every element is visited"], "Each update preserves candidates."),
+  r("What is binary search best case?", "Target is the first checked middle", ["Target is absent", "The array is empty", "Low never changes"], "The target may be found immediately."),
+  r("What is sentinel linear search?", "Place the target as a temporary end sentinel", ["Search only midpoint", "Use two stacks", "Sort the array"], "It can reduce loop checks."),
+  r("What property enables ternary search?", "Unimodality", ["Unsorted structure", "A graph", "A hash map"], "Ternary search compares around two midpoints."),
+  r("What property enables binary search on an answer?", "Monotonic feasibility", ["Every answer is feasible", "No answer range", "The answers are unsorted"], "A yes/no predicate flips once."),
+  r("Why use linear search for a small array?", "Low overhead and no ordering requirement", ["It is asymptotically fastest", "It guarantees O(log n)", "It halves input"], "Simple scanning can be practical."),
+  r("What if binary search is used on unsorted data?", "Correctness is not guaranteed", ["It becomes linear", "It sorts input", "It uses no comparisons"], "Sorting is required."),
+  r("What does a failed <= binary search leave in low?", "An insertion position", ["The last midpoint", "The first element", "Negative infinity"], "Low advances past values smaller than target."),
+  r("What update finds a lower bound?", "Set high = mid - 1 when arr[mid] >= target", ["Set low = mid - 1", "Set high = mid", "Swap low and high"], "It preserves leftmost candidates."),
+  r("What update finds an upper bound?", "Set low = mid + 1 when arr[mid] <= target", ["Set low = mid - 1", "Set high = mid + 1", "Move randomly"], "It skips all values not greater."),
+  r("What is doubling range start for exponential search?", "[1, 2, 4, 8, ...]", ["[n, n/2, ...]", "[0, 1, ...]", "Only [n/2, n]"], "Doubling expands the candidate range."),
+  r("Which structure gives average O(1) key lookup?", "A hash table", ["A linked queue", "A binary heap", "A trie only"], "Hashing maps a key to a bucket."),
+]);

@@ -1,16 +1,34 @@
-// Topic exam for "sliding-window": a fixed set of questions covering the whole topic.
-// Starter content for now; grow it to 30 questions (see binary-search.js).
-export default {
-  topicId: "sliding-window",
-  title: "Sliding Window",
-  durationMinutes: 30,
-  questions: [
-    {
-      id: "sw-01",
-      prompt: "Using a sliding window, what is the time complexity of finding the maximum sum of any k consecutive elements in an array of n elements?",
-      options: ["O(n · k)", "O(n)", "O(k)", "O(n log n)"],
-      answer: 1,
-      explanation: "Compute the first window once, then for each step add the new element and subtract the one leaving: one pass, O(n).",
-    },
-  ],
-};
+import { makeExam } from "./examFactory.js";
+const r = (prompt, answer, wrong, explanation) => [prompt, [answer, ...wrong], 0, explanation];
+export default makeExam("sliding-window", "Sliding Window", "sw", [
+  r("What is a fixed-size sliding window?", "A contiguous range of constant length k", ["Every permutation", "One element", "A disconnected range"], "The window length stays k."),
+  r("What is the advantage of sliding window?", "Reuse adjacent-window work", ["Resort all input", "Use no memory", "Explore permutations"], "One element enters and one leaves."),
+  r("What is a variable-size window?", "A range with changing bounds", ["A fixed k range", "A tree traversal", "A random sample"], "Bounds adjust to satisfy a condition."),
+  r("What does a window sum add?", "The entering right element", ["Every element", "The middle twice", "The leaving element"], "The sum updates incrementally."),
+  r("What does a window sum remove?", "The departing left element", ["Every element", "The right element", "The maximum"], "The outgoing element is subtracted."),
+  r("What is fixed-window time complexity?", "O(n)", ["O(nk)", "O(n²)", "O(log n)"], "Each element enters once."),
+  r("What is variable-window time complexity?", "O(n)", ["O(n²)", "O(n log n)", "O(2ⁿ)"], "Pointers move monotonically."),
+  r("What is a frequency map used for?", "Count values currently in a window", ["Sort window", "Reverse indexes", "Hash answer"], "Updates maintain counts."),
+  r("When should a variable window shrink?", "The condition becomes invalid", ["It is always valid", "Right reaches end", "Left is negative"], "Remove invalid excess."),
+  r("When should a variable window expand?", "A right element may improve validity", ["No validity exists", "Every left item leaves", "Array is empty"], "Right explores candidates."),
+  r("How find longest substring with at most k distinct chars?", "Grow right and shrink left", ["Sort chars", "Reverse string", "Check permutations"], "Counts maintain validity."),
+  r("What is minimum window substring?", "Shortest range covering required chars", ["Maximum sum", "Fixed k average", "Sorted substring"], "A frequency window identifies minimum."),
+  r("How find longest no-repeat substring?", "Shrink after a duplicate", ["Sort string", "Use even indices", "Count all suffixes"], "Track or set the repeated character."),
+  r("What structure supports sliding-window maximum?", "Monotonic deque", ["Regular stack", "Trie", "Hash set"], "It stores useful maximum candidates."),
+  r("How is a maximum deque updated?", "Remove smaller rear values", ["Remove every rear", "Remove odd indexes", "Remove front always"], "Smaller values cannot dominate later."),
+  r("What does deque front represent?", "Maximum in current window", ["Minimum forever", "Median", "Sum"], "Candidates remain until expired."),
+  r("What is fixed maximum-window time?", "O(n)", ["O(nk)", "O(n²)", "O(log n!)"], "Each index enters and leaves once."),
+  r("What should a valid window maintain?", "The problem condition", ["Exactly k values", "Left zero", "Sorted order"], "Results use only valid states."),
+  r("How get fixed-window averages?", "Update sum and divide by k", ["Multiply sums", "Sort averages", "Ignore first"], "Rolling sum gives totals."),
+  r("What is an overlapping window?", "Adjacent windows share elements", ["Windows are disjoint", "Windows are empty", "Windows are permutations"], "Sliding ranges advance."),
+  r("What is a disjoint partition?", "Ranges with no overlap", ["Overlapping ranges", "Random permutation", "A cyclic range"], "Items belong to separate segments."),
+  r("How initialize a fixed sum?", "Sum the first k elements", ["Sum n values", "Set zero forever", "Take minimum"], "The first range establishes state."),
+  r("How move a fixed window?", "Add right and subtract left", ["Reset both", "Sort range", "Double size"], "Incremental update avoids rescanning."),
+  r("What distinct-count condition shrinks a window?", "Distinct count exceeds k", ["Distinct count is negative", "Right is zero", "Array is empty"], "Left items are removed until valid."),
+  r("When update longest-window result?", "Whenever current valid window is maximal", ["Only after end", "Only at first window", "Only invalid windows"], "Track the largest valid length."),
+  r("What extra memory may frequency counting need?", "O(k) or O(alphabet)", ["O(n²)", "O(1)", "O(log n)"], "Distinct keys are stored."),
+  r("What are two-pointer windows?", "Left and right bounds across a linear range", ["Random pointers", "A pointer and heap", "Pointers in a tree"], "Bounds represent range ends."),
+  r("What is maximum-window deque space?", "O(k)", ["O(n²)", "O(1)", "O(log n)"], "It stores at most k candidates."),
+  r("What should be recalculated after each move?", "Maintained state and result", ["The entire array", "Only array length", "No values"], "Incremental updates avoid rescans."),
+  r("What is window size for [n-k+1] ranges?", "k", ["n", "n-k", "n²"], "The fixed range length remains k."),
+]);

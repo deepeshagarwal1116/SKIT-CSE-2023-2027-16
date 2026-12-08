@@ -1,16 +1,34 @@
-// Topic exam for "queue": a fixed set of questions covering the whole topic.
-// Starter content for now; grow it to 30 questions (see binary-search.js).
-export default {
-  topicId: "queue",
-  title: "Queue",
-  durationMinutes: 30,
-  questions: [
-    {
-      id: "queue-01",
-      prompt: "In which order does a queue remove elements?",
-      options: ["Last in, first out (LIFO)", "First in, first out (FIFO)", "Smallest element first", "Random order"],
-      answer: 1,
-      explanation: "A queue removes elements in the order they were added: first in, first out.",
-    },
-  ],
-};
+import { makeExam } from "./examFactory.js";
+const r = (prompt, answer, wrong, explanation) => [prompt, [answer, ...wrong], 0, explanation];
+export default makeExam("queue", "Queue", "queue", [
+  r("What ordering does a queue use?", "FIFO", ["LIFO", "Random", "Sorted"], "The oldest item leaves first."),
+  r("What is enqueue?", "Insert at the rear", ["Remove from front", "Clear queue", "Reverse queue"], "It adds a new item."),
+  r("What is dequeue?", "Remove from the front", ["Insert at rear", "Clear rear", "Sort queue"], "It returns the oldest item."),
+  r("What does front inspect?", "The next item", ["The last item", "Every item", "The middle item"], "Front peeks without removal."),
+  r("What does rear inspect?", "The newest item", ["The oldest item", "Every item", "The midpoint"], "Rear tracks insertion end."),
+  r("What indicates an empty circular queue when using size?", "size == 0", ["size == capacity", "front < 0", "rear > capacity"], "An explicit size separates empty and full."),
+  r("What is circular queue overflow?", "No free slots remain", ["The queue becomes LIFO", "A node points backward", "Every item is removed"], "Fixed capacity becomes full."),
+  r("How is circular full detected with one free slot?", "(rear+1)%capacity == front", ["rear == front", "size < 0", "front+rear==capacity"], "Modulo wrapping reuses positions."),
+  r("What is the benefit of a circular array?", "Reuse removed slots", ["Avoid all storage", "Guarantee sorting", "Use no pointers"], "Indices wrap around capacity."),
+  r("What is a deque?", "Insert and remove at both ends", ["A single-ended stack", "A heap", "A trie"], "Deque supports front and rear operations."),
+  r("What is a priority queue?", "Remove items by priority", ["Remove FIFO always", "Remove randomly", "Store no values"], "Priority determines extraction."),
+  r("What structure commonly implements priority queue?", "Binary heap", ["Linked stack", "Hash set", "Trie"], "Heaps support efficient priority extraction."),
+  r("What is a monotonic queue?", "Maintain ordered candidate extrema", ["Never insert", "Store random values", "Reverse on dequeue"], "It supports sliding-window extrema."),
+  r("What is dynamic array queue enqueue amortized time?", "O(1)", ["O(n)", "O(log n)", "O(n²)"], "Occasional resizing is amortized."),
+  r("How can a queue use two stacks?", "Transfer between stacks for dequeue", ["Use no transfer", "Sort both at start", "Share the top only"], "Lazy transfer reverses insertion order."),
+  r("What is linked-list queue enqueue/dequeue time?", "O(1)", ["O(n)", "O(log n)", "O(n²)"], "Head and tail pointers make ends direct."),
+  r("How is queue used in BFS?", "Visit nodes level by level", ["Visit depth-first branches", "Sort nodes", "Only inspect leaves"], "FIFO preserves discovery levels."),
+  r("What is a waiting queue?", "Jobs awaiting service", ["A random sampler", "A sorted cache", "A binary tree"], "Queues model arrival order."),
+  r("What is a blocking dequeue?", "Wait for an item", ["Raise overflow", "Sort queue", "Clear queue"], "It synchronizes producers and consumers."),
+  r("What is queue overflow?", "Enqueue into a full fixed queue", ["Dequeue empty queue", "Wrap rear", "Resize queue"], "Capacity is exhausted."),
+  r("What is queue underflow?", "Dequeue from an empty queue", ["Enqueue full queue", "Wrap index", "Resize queue"], "No item exists."),
+  r("What is producer-consumer queue use?", "Transfer work between components", ["Replace database", "Sort matrix", "Generate permutations"], "The queue buffers work."),
+  r("What does a monotonic deque store?", "Useful candidate indexes", ["Every visited index", "Only the first value", "Only even values"], "It prunes dominated candidates."),
+  r("What is deque insertion time with linked nodes?", "O(1)", ["O(n)", "O(n log n)", "O(2ⁿ)"], "Both ends have direct links."),
+  r("How advances a circular front?", "front=(front+1)%capacity", ["front=rear", "front*=2", "front-=capacity"], "Modulo wraps the index."),
+  r("What is queue space complexity?", "O(n)", ["O(1)", "O(log n)", "O(n²)"], "It stores n items."),
+  r("What invariant holds in a queue?", "Removal follows insertion order", ["Removal follows reverse order", "Removal uses heap priority", "Removal is random"], "FIFO is the core invariant."),
+  r("What is a buffer queue?", "Temporarily hold data between stages", ["Reverse data", "Sort permanently", "Compress every item"], "It absorbs timing differences."),
+  r("What is round-robin scheduling?", "Cycle jobs with time slices", ["Run one job forever", "Sort by memory", "Pop every second item"], "A FIFO queue rotates unfinished work."),
+  r("What is queue peek complexity?", "O(1)", ["O(n)", "O(log n)", "O(n²)"], "The front pointer is direct."),
+]);
