@@ -1,16 +1,34 @@
-// Topic exam for "hashing": a fixed set of questions covering the whole topic.
-// Starter content for now; grow it to 30 questions (see binary-search.js).
-export default {
-  topicId: "hashing",
-  title: "Hashing",
-  durationMinutes: 30,
-  questions: [
-    {
-      id: "hash-01",
-      prompt: "What is the worst-case time complexity of searching in a Hash Table?",
-      options: ["O(1)", "O(log N)", "O(N)", "O(N log N)"],
-      answer: 2,
-      explanation: "While average search time is O(1), the worst-case is O(N) when all keys hash to the same bucket (severe collision/chaining).",
-    },
-  ],
-};
+import { makeExam } from "./examFactory.js";
+const r = (prompt, answer, wrong, explanation) => [prompt, [answer, ...wrong], 0, explanation];
+export default makeExam("hashing", "Hashing", "hash", [
+  r("What does a hash table store?", "Key-value pairs", ["Only sorted integers", "A graph", "Node pointers only"], "Hash tables map keys to values."),
+  r("What does a hash function do?", "Maps a key to a bucket index", ["Sorts keys", "Creates a list", "Encrypts values"], "The index derives from the key."),
+  r("What is a collision?", "Two keys map to the same bucket", ["A key has no value", "The table is empty", "A key is deleted twice"], "Different keys can produce the same index."),
+  r("What is separate chaining?", "Store colliding entries in a collection per bucket", ["Probe the table", "Resize the key", "Sort every bucket"], "Each bucket can hold multiple entries."),
+  r("What is open addressing?", "Find the next available slot in the table", ["Create a linked list", "Discard collisions", "Store a key twice"], "It searches the table for placement."),
+  r("What is linear probing?", "Check successive table positions", ["Double the index", "Use a random tree", "Sort buckets"], "The offset increases by one."),
+  r("What is quadratic probing?", "Use quadratic-position offsets", ["Use linked buckets", "Use a random key", "Sort the table"], "Quadratic offsets reduce clustering."),
+  r("What is double hashing?", "Use a second hash for the probe offset", ["Hash twice and store twice", "Chain two tables", "Swap key and value"], "The second hash determines stride."),
+  r("What is primary clustering?", "Long occupied runs form in linear probing", ["All keys share a chain", "The table has no buckets", "A list is circular"], "Linear probes make clusters grow."),
+  r("What is load factor λ?", "Entries divided by table capacity", ["Key count only", "A hash output", "Collisions squared"], "It measures occupancy."),
+  r("Why resize a hash table?", "Keep operations efficient as load grows", ["Convert values", "Sort keys", "Prevent hashing"], "Rehashing lowers bucket lengths."),
+  r("What is rehashing?", "Move entries to a resized table", ["Delete duplicates", "Encrypt values", "Sort chains"], "Every key receives a new position."),
+  r("What is hash table average lookup?", "O(1)", ["O(log n)", "O(n)", "O(n log n)"], "Expected bucket work is constant."),
+  r("What is worst-case hash lookup?", "O(n)", ["O(1)", "O(log n)", "O(n log n)"], "All keys may collide."),
+  r("What is a good hash property?", "Distribute keys uniformly", ["Always return zero", "Depend on insertion order", "Sort keys"], "Uniform distribution reduces collisions."),
+  r("What does deleting in open addressing require?", "A tombstone or a safe reorganization", ["Clear the whole table", "Remove every key", "Remove the hash function"], "A tombstone preserves probe paths."),
+  r("What is a frequency count?", "Map an item to occurrence count", ["Sort items", "Build a graph", "Store only maximum"], "Hash maps make counting efficient."),
+  r("What is ideal average chain length?", "About load factor λ", ["n²", "The key size", "The hash value"], "Entries distribute across buckets."),
+  r("What is chaining worst-case lookup?", "O(n)", ["O(1)", "O(log n)", "O(n log n)"], "A bucket can contain every key."),
+  r("Why keep mutable keys away from hash keys?", "The key hash could change after insertion", ["It makes insert slower", "It eliminates collisions", "It sorts buckets"], "The key must remain in its original bucket."),
+  r("What is a set implemented by hashing?", "A collection of unique keys", ["A collection of ordered pairs", "A sorted graph", "A queue"], "Sets expose membership."),
+  r("What is a map implemented by hashing?", "Key-value associations", ["A value sequence", "A binary tree only", "A matrix"], "Maps support lookup by key."),
+  r("What is a cryptographic hash?", "A hash for integrity or security", ["A bucket lookup", "A sorting key", "A list function"], "It has security properties beyond speed."),
+  r("What is cache lookup via hashing?", "Map a key quickly to an entry", ["Scan every cache line", "Sort on access", "Use a stack"], "Expected lookup is constant."),
+  r("What happens with a poor hash function?", "Many keys collide in few buckets", ["Load factor becomes zero", "Lookup becomes guaranteed O(1)", "The table sorts"], "Poor distribution creates clusters."),
+  r("What is table capacity?", "Number of available bucket slots", ["Number of duplicate keys", "Hash function output", "Number of probes"], "Capacity determines index range."),
+  r("What is a hash of a mutable object?", "Derived from current object fields", ["Always constant", "A random pointer", "A sorted key"], "Mutable fields can change bucket membership."),
+  r("What is a tombstone?", "A marker for a deleted open-addressed slot", ["The table front pointer", "A collision bucket", "A resized key"], "It allows searches to continue past deletions."),
+  r("What is expected insertion complexity?", "O(1)", ["O(n)", "O(log n)", "O(n log n)"], "Low load usually needs few operations."),
+  r("What is robin hood hashing?", "A probing scheme balancing probe distances", ["A chaining-only scheme", "A sorting algorithm", "A cryptographic hash"], "It improves worst-case probing fairness."),
+]);

@@ -107,14 +107,16 @@ test("Backtracking practice has questions for every algorithm", () => {
   assert.ok(backtracking.important.every((id) => backtracking.problems[id]));
 });
 
-test("Dynamic Programming practice covers Fibonacci and Coin Change", () => {
+test("Dynamic Programming practice covers every implemented algorithm card", () => {
   const dynamicProgramming = PRACTICE_TOPICS.find((topic) => topic.topicId === "dynamic-programming");
   assert.deepEqual(
     dynamicProgramming.sections.map((section) => section.algorithmId),
-    ["fibonacci-dp", "coin-change"]
+    ["fibonacci-dp", "coin-change", "knapsack-01", "longest-common-subsequence"]
   );
   assert.ok(dynamicProgramming.sections.every((section) => section.problems.length > 0));
   assert.ok(dynamicProgramming.sections[1].problems.includes("lc-322"));
+  assert.ok(dynamicProgramming.sections[2].problems.includes("gfg-0-1-knapsack"));
+  assert.ok(dynamicProgramming.sections[3].problems.includes("lc-1143"));
 });
 
 test("Stack practice has questions for every stack algorithm", () => {

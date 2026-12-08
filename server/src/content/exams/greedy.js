@@ -1,16 +1,34 @@
-// Topic exam for "greedy": a fixed set of questions covering the whole topic.
-// Starter content for now; grow it to 30 questions (see binary-search.js).
-export default {
-  topicId: "greedy",
-  title: "Greedy",
-  durationMinutes: 30,
-  questions: [
-    {
-      id: "greedy-01",
-      prompt: "In the activity selection problem, which greedy choice gives the maximum number of non-overlapping activities?",
-      options: ["Pick the activity that starts first", "Pick the shortest activity", "Pick the activity that finishes first", "Pick the activity with the fewest overlaps"],
-      answer: 2,
-      explanation: "Choosing the activity that ends earliest leaves the most room for the remaining ones, and this can be proven optimal.",
-    },
-  ],
-};
+import { makeExam } from "./examFactory.js";
+const r=(p,a,w,e)=>[p,[a,...w],0,e];
+export default makeExam("greedy","Greedy","greedy",[
+r("What is a greedy algorithm?", "Make the best local choice at each step", ["Explore every subset", "Use only backtracking", "Never commit"], "It chooses immediately."),
+r("What must a greedy solution prove?", "Greedy choice and optimal substructure", ["One example", "Input is sorted", "No recursion"], "Proof shows choices belong to an optimum."),
+r("What is greedy-choice property?", "A local choice is in some optimum", ["Every choice is random", "Future state is irrelevant", "Input cannot change"], "It permits commitment."),
+r("What is optimal substructure?", "An optimum contains optimal subsolutions", ["States are independent", "No subproblem repeats", "All choices are equal"], "It supports decomposition."),
+r("What is activity selection?", "Choose maximum compatible activities", ["Choose latest start", "Choose longest overlap", "Choose random"], "Earliest finish leaves room."),
+r("What sort key is used for activity selection?", "Finish time", ["Start descending", "Duration descending", "Index"], "Earliest finish is key."),
+r("What is fractional knapsack selection?", "Value per weight", ["Total weight", "Largest name", "Lowest value"], "Fractional items sort by ratio."),
+r("Why is 0/1 knapsack not simply greedy?", "Ratio may miss a weight-feasible optimum", ["There is no target", "Every coin is 1", "No sorting exists"], "DP compares choices."),
+r("What is Huffman coding?", "Merge least frequent symbols", ["Sort alphabetically", "Use fixed codes", "Randomize"], "A heap builds a weighted prefix tree."),
+r("What is Huffman prefix property?", "No code is prefix of another", ["Every code differs length", "Codes are one bit", "Codes include spaces"], "It enables unambiguous decode."),
+r("What key does job sequencing use?", "Profit with deadline feasibility", ["Longest duration", "Latest deadline only", "Lowest profit"], "It schedules profitable jobs."),
+r("Why is greedy coin change not always optimal?", "Denominations may not be canonical", ["There is no target", "Every coin is 1", "Coins cannot repeat"], "DP handles unusual sets."),
+r("What is interval scheduling?", "Maximize non-overlapping count", ["Maximize overlap", "Maximize duration", "Use no sort"], "Earliest finish is greedy."),
+r("What is interval partitioning?", "Minimum resources for overlaps", ["Minimum intervals", "Maximum overlap", "Sorted values"], "Deepest overlap is lower bound."),
+r("What is minimum-arrow intervals?", "Cover overlaps at shared end points", ["Count every point", "Sort starts only", "Choose longest interval"], "A shared end covers a group."),
+r("What is minimum platforms problem?", "Track overlapping departures and arrivals", ["Count arrivals only", "Sort durations", "Use a stack"], "Peak overlap determines platforms."),
+r("What is merge intervals greedy?", "Sort starts and merge overlap", ["Reverse endpoints", "Heap only", "Check no pairs"], "Sorted starts expose contiguous overlap."),
+r("What is gas station greedy?", "Track accumulated fuel and reset start", ["Sort costs", "Visit twice", "Use full tank"], "Negative prefix identifies reset."),
+r("What is jump game greedy?", "Track farthest reachable index", ["Explore all jumps", "Sort positions", "Use stack"], "Reach updates incrementally."),
+r("What is Dijkstra greedy choice?", "Commit smallest tentative distance", ["Largest distance", "Ignore settled", "Sort only edges"], "Nonnegative weights ensure finality."),
+r("What is Prim's greedy choice?", "Add cheapest crossing edge", ["Highest edge", "Sort all vertices", "Avoid every cycle"], "It grows one component."),
+r("What is Kruskal's greedy choice?", "Add cheapest edge not forming cycle", ["Add every edge", "Start at root", "Use DFS only"], "Union-find checks safety."),
+r("What is Huffman heap complexity?", "O(n log n)", ["O(n)", "O(n²)", "O(log n)"], "n-1 merges use heap operations."),
+r("What is fractional knapsack complexity?", "O(n log n)", ["O(n)", "O(n²)", "O(1)"], "Sorting ratios dominates."),
+r("What is activity selection complexity?", "O(n log n)", ["O(n²)", "O(log n)", "O(1)"], "Sorting finish times dominates."),
+r("What is greedy exchange argument?", "Swap greedy choice into an optimum", ["Replace by random", "Add all choices", "Delete proof"], "It proves no optimum is lost."),
+r("What is greedy counterexample?", "An instance disproving optimality", ["A proof", "An optimum", "Sorted input"], "It exposes missing structure."),
+r("When is DP needed over greedy?", "No greedy-choice proof holds", ["Input is unsorted", "Only sort exists", "No subproblem"], "Greedy is problem-specific."),
+r("What is local optimum?", "Best choice for current state", ["Global solution", "Every permutation", "A sorted suffix"], "It may or may not lead globally."),
+r("What is greedy minimum coin concern?", "Canonical denominations are required for optimality", ["All coins are 1", "Coins cannot repeat", "No target exists"], "Greedy correctness depends on the coin system."),
+]);

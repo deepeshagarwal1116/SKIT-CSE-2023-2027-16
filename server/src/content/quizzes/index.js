@@ -58,6 +58,7 @@ import nQueens from "./n-queens.js";
 import sudokuSolver from "./sudoku-solver.js";
 import fibonacciDp from "./fibonacci-dp.js";
 import coinChange from "./coin-change.js";
+import knapsack01 from "./knapsack-01.js";
 export const QUIZ_BANKS = [
   classicBinarySearch,
   bubbleSort,
@@ -114,4 +115,5 @@ export const QUIZ_BANKS = [
   sudokuSolver,
   fibonacciDp,
   coinChange,
+  knapsack01,
 ];
