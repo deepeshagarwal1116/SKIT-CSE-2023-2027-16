@@ -175,6 +175,9 @@ test("Arrays practice covers every curriculum algorithm and has an Important lis
   assert.ok(arrays.sections.find((section) => section.algorithmId === "array-rotation").problems.includes("lc-189"));
   assert.ok(arrays.sections.find((section) => section.algorithmId === "kadanes-algorithm").problems.includes("lc-53"));
   assert.ok(arrays.sections.find((section) => section.algorithmId === "dutch-national-flag").problems.includes("lc-75"));
+  const majorityVote = arrays.sections.find((section) => section.algorithmId === "boyer-moore-majority-vote");
+  assert.ok(majorityVote.problems.includes("lc-169"));
+  assert.ok(majorityVote.problems.includes("lc-229"));
 });
 
 test("Prefix Sum practice includes core range-query and prefix applications", () => {
@@ -195,10 +198,23 @@ test("topicPractice marks a solved question everywhere it appears", () => {
   const classic = bs.sections.find((s) => s.algorithmId === "classic-binary-search");
   assert.equal(classic.problems.find((p) => p.id === "lc-704").solved, true);
   assert.equal(bs.solvedCount, 1);
-  assert.equal(bs.total, 9);
+  assert.equal(bs.total, 13);
 });
 
 test("topics without questions return empty lists", () => {
   assert.deepEqual(topicPractice("queue"), { topicId: "queue", important: [], sections: [], total: 0, solvedCount: 0 });
   assert.ok(totalProblems() >= 13);
+});
+
+test("Searching practice covers every curriculum algorithm and has an Important list", () => {
+  const searching = PRACTICE_TOPICS.find((topic) => topic.topicId === "searching");
+  const searchingAlgorithms = CURRICULUM.find((topic) => topic.id === "searching").algorithms;
+
+  assert.deepEqual(
+    searching.sections.filter((section) => section.algorithmId).map((section) => section.algorithmId).sort(),
+    searchingAlgorithms.map((algorithm) => algorithm.id).sort()
+  );
+  assert.ok(searching.important.length >= 5);
+  assert.ok(searching.important.every((id) => searching.problems[id]));
+  assert.ok(searching.sections.every((section) => section.problems.length > 0));
 });

@@ -131,6 +131,14 @@ test("Dijkstra quiz is available", () => {
   assert.equal(quiz.questionsPerAttempt, 5);
 });
 
+test("every Searching algorithm has a complete quiz bank", () => {
+  for (const quizId of ["linear-search", "jump-search", "interpolation-search", "exponential-search"]) {
+    const quiz = listQuizzes().find((item) => item.quizId === quizId);
+    assert.equal(quiz.questionCount, 15, `${quizId}: question count`);
+    assert.equal(quiz.questionsPerAttempt, 5, `${quizId}: questions per attempt`);
+  }
+});
+
 test("Palindrome Check quiz is available", () => {
   const quiz = listQuizzes().find((item) => item.quizId === "palindrome-check");
   assert.equal(quiz.questionCount, 15);
@@ -157,6 +165,24 @@ test("Array Rotation quiz is available with a complete question bank", () => {
 
 test("Kadane's Algorithm quiz is available with a complete question bank", () => {
   const quiz = listQuizzes().find((item) => item.quizId === "kadanes-algorithm");
+  assert.equal(quiz.questionCount, 15);
+  assert.equal(quiz.questionsPerAttempt, 5);
+});
+
+test("Dutch National Flag quiz is available with a complete question bank", () => {
+  const quiz = listQuizzes().find((item) => item.quizId === "dutch-national-flag");
+  assert.equal(quiz.questionCount, 15);
+  assert.equal(quiz.questionsPerAttempt, 5);
+});
+
+test("Boyer–Moore Majority Vote quiz is available with a complete question bank", () => {
+  const quiz = listQuizzes().find((item) => item.quizId === "boyer-moore-majority-vote");
+  assert.equal(quiz.questionCount, 15);
+  assert.equal(quiz.questionsPerAttempt, 5);
+});
+
+test("Matrix Binary Search quiz is available with a complete question bank", () => {
+  const quiz = listQuizzes().find((item) => item.quizId === "matrix-binary-search");
   assert.equal(quiz.questionCount, 15);
   assert.equal(quiz.questionsPerAttempt, 5);
 });

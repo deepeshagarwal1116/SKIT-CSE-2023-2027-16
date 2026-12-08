@@ -59,38 +59,44 @@ export function readReply(body) {
 }
 
 /**
- * Ask Gemini. If the main model is busy or unreachable (429, 5xx, network), the fallback model
- * is tried, then the main one once more, before giving up. The key is sent in a header, never
- * in the URL, so it cannot end up in logs.
+ * Ask Gemini. If the main model is busy, slow or unreachable (429, 5xx, timeout, network), the
+ * fallback model is tried, then the lite model, before giving up. When Google is under heavy
+ * load the full Flash models can take 40 s or answer 503 while the lite ones still reply in
+ * about a second, so the lite model is the last resort. The key is sent in a header, never in
+ * the URL, so it cannot end up in logs.
  */
 export async function askTutor(config, input, { fetchImpl = fetch, wait = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
   if (!config.geminiApiKey) throw new HttpError(503, "The AI tutor is not set up on this server yet.");
   const fallback = config.geminiFallbackModel || config.geminiModel;
+  const lite = config.geminiLiteModel || config.geminiModel;
   // `fast` = ask the model not to "think" first (much quicker). If a model refuses that (400),
-  // the same model is tried again without it.
+  // the same model is tried again without it. The bigger models get a shorter wait, so a slow
+  // one does not use up the time the lite model needs.
   const attempts = [
-    { model: config.geminiModel, fast: true },
-    { model: fallback, fast: true },
-    { model: config.geminiModel, fast: true },
+    { model: config.geminiModel, fast: true, timeoutMs: 8_000 },
+    { model: fallback, fast: true, timeoutMs: 8_000 },
+    { model: lite, fast: true, timeoutMs: 12_000 },
   ];
 
   const rejected = new Set();
   let res = null;
+  let timedOut = false;
   for (let i = 0; i < attempts.length; i++) {
-    const { model, fast } = attempts[i];
+    const { model, fast, timeoutMs } = attempts[i];
     if (rejected.has(model)) continue; // this model name was refused outright: do not ask again
     try {
       res = await fetchImpl(`${ENDPOINT}/${encodeURIComponent(model)}:generateContent`, {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-goog-api-key": config.geminiApiKey },
         body: JSON.stringify(buildRequest(input, { thinking: !fast })),
-        signal: AbortSignal.timeout(10_000),
+        signal: AbortSignal.timeout(timeoutMs),
       });
-    } catch {
+    } catch (e) {
+      if (e?.name === "TimeoutError") timedOut = true;
       res = null;
     }
     if (res?.status === 400 && fast) {
-      attempts.splice(i + 1, 0, { model, fast: false });
+      attempts.splice(i + 1, 0, { model, fast: false, timeoutMs });
       continue;
     }
     if (res && (res.status === 404 || res.status === 400)) rejected.add(model);
@@ -99,7 +105,8 @@ export async function askTutor(config, input, { fetchImpl = fetch, wait = (ms) =
     if (i < attempts.length - 1) await wait(600);
   }
 
-  if (!res) throw new HttpError(503, "Could not reach the AI service. Try again in a moment.");
+  if (!res && timedOut) throw new HttpError(503, "Google's AI service is very slow right now. Try again in a moment.");
+  if (!res) throw new HttpError(503, "Could not reach the AI service. Check the server's internet connection and try again.");
   if (res.status === 429) throw new HttpError(429, "The AI tutor is busy right now (free daily limit). Try again in a minute.");
   if (res.status >= 500) throw new HttpError(503, "Google's AI service is busy right now. Try again in a moment.");
   if (!res.ok) {
