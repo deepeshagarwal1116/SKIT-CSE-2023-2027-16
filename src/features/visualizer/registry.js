@@ -68,6 +68,7 @@ const VISUALIZERS = {
   "binary-tree-serialization": lazy(() => import("./algorithms/binary-tree-serialization/BinaryTreeSerializationVisualizer")), // TreeView + DFS / BFS serialization
   "binary-tree-to-dll": lazy(() => import("./algorithms/binary-tree-to-dll/BinaryTreeToDllVisualizer")), // TreeView + LinkedListView + recursion stack
   "morris-traversal": lazy(() => import("./algorithms/morris-traversal/MorrisTraversalVisualizer")), // TreeView + temporary threaded links
+  "threaded-binary-tree": lazy(() => import("./algorithms/threaded-binary-tree/ThreadedBinaryTreeVisualizer")), // TreeView + permanent predecessor/successor threads
   "vertical-order-traversal": lazy(() => import("./algorithms/vertical-order-traversal/VerticalOrderVisualizer")), // TreeView + BFS queue
   "avl-tree": lazy(() => import("./algorithms/avl-tree/AvlVisualizer")), // TreeView, rotations move nodes per step
   "binary-heap": lazy(() => import("./algorithms/binary-heap/BinaryHeapVisualizer")), // TreeView + ArrayBoxes, one marks map for both

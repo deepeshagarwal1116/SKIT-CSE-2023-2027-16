@@ -174,6 +174,7 @@ export const CURRICULUM = [
       algo("binary-tree-serialization", "Serialize & Deserialize Binary Tree", "Medium", "Encode a binary tree with null markers and reconstruct it using preorder recursion or a level-order queue."),
       algo("binary-tree-to-dll", "Binary Tree to Doubly Linked List", "Medium", "Convert a binary tree in inorder, reusing left and right pointers as prev and next links."),
       algo("morris-traversal", "Morris Traversal", "Medium", "Traverse in inorder or preorder using temporary predecessor threads and O(1) auxiliary space."),
+      algo("threaded-binary-tree", "Threaded Binary Tree", "Medium", "Replace null child pointers with inorder predecessor/successor threads for stack-free forward or reverse traversal."),
       algo("vertical-order-traversal", "Vertical Order Traversal", "Hard", "Use BFS coordinates, then order columns by column, row, and value."),
       algo("avl-tree", "AVL Tree Rotations", "Hard", "Keep a BST balanced with rotations."),
     ],

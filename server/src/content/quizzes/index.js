@@ -15,7 +15,11 @@ import mergeSort from "./merge-sort.js";
 import quickSort from "./quick-sort.js";
 import heapSort from "./heap-sort.js";
 import countingSort from "./counting-sort.js";
-import radixSort from "./radix-sort.js";
+import radixSort from "./ragit add src/features/visualizer/algorithms/threaded-binary-tree/
+git add server/src/content/quizzes/threaded-binary-tree.js
+git add src/features/visualizer/registry.js
+git add src/features/topics/curriculum.js
+git add server/src/content/quizzes/index.jsdix-sort.js";
 import singlyLinkedList from "./singly-linked-list.js";
 import reverseLinkedList from "./reverse-linked-list.js";
 import mergeTwoSortedLists from "./merge-two-sorted-lists.js";
@@ -64,6 +68,7 @@ import binaryTreeBoundaryTraversal from "./binary-tree-boundary-traversal.js";
 import binaryTreeViews from "./binary-tree-views.js";
 import binaryTreeToDll from "./binary-tree-to-dll.js";
 import morrisTraversal from "./morris-traversal.js";
+import threadedBinaryTree from "./threaded-binary-tree.js";
 import verticalOrderTraversal from "./vertical-order-traversal.js";
 import permutations from "./permutations.js";
 import combinationSum from "./combination-sum.js";
@@ -138,6 +143,7 @@ export const QUIZ_BANKS = [
   binaryTreeViews,
   binaryTreeToDll,
   morrisTraversal,
+  threadedBinaryTree,
   verticalOrderTraversal,
   permutations,
   combinationSum,
