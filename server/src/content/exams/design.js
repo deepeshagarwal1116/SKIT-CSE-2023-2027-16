@@ -1,16 +1,34 @@
-// Topic exam for "design": a fixed set of questions covering the whole topic.
-// Starter content for now; grow it to 30 questions (see binary-search.js).
-export default {
-  topicId: "design",
-  title: "Data Structure Design",
-  durationMinutes: 30,
-  questions: [
-    {
-      id: "design-01",
-      prompt: "Which combination gives an LRU cache O(1) get and put?",
-      options: ["Array + binary search", "Hash map + doubly linked list", "Min-heap + stack", "Two queues"],
-      answer: 1,
-      explanation: "The hash map finds a node in O(1); the doubly linked list moves it to the front or evicts the tail in O(1).",
-    },
-  ],
-};
+import { makeExam } from "./examFactory.js";
+const r=(p,a,w,e)=>[p,[a,...w],0,e];
+export default makeExam("design","Data Structure Design","design",[
+r("What is a Min Stack?", "Stack with getMin in O(1)", ["A sorted queue", "A priority graph", "A trie"], "It maintains an auxiliary minimum."),
+r("What does Min Stack push store?", "Value and current minimum", ["Only hash", "Only index", "Only parent"], "Minimum state tracks the top."),
+r("What is Min Stack pop?", "Remove value and restore minimum", ["Clear all", "Sort stack", "Remove only minimum"], "Auxiliary state also changes."),
+r("What is Min Stack getMin?", "Read minimum-stack top", ["Scan values", "Return size", "Return bottom"], "It answers in constant time."),
+r("What is a Trie?", "Prefix tree", ["Circular queue", "Binary heap", "Adjacency matrix"], "Words share character paths."),
+r("What is Trie insert time?", "O(L)", ["O(1)", "O(log L)", "O(L²)"], "Each character adds or follows one edge."),
+r("What is Trie search time?", "O(L)", ["O(L²)", "O(log L)", "O(1)"], "It follows L characters."),
+r("What is Trie prefix search?", "Walk prefix and inspect descendants", ["Sort words", "Hash suffix", "Reverse root"], "The prefix node defines matches."),
+r("What is Trie deletion?", "Remove unused nodes upward", ["Clear root", "Reverse edges", "Sort children"], "Shared prefixes remain."),
+r("What is an LRU cache?", "Evict least recently used", ["Evict least frequent", "Evict largest key", "Evict random"], "Recency updates on access."),
+r("What implements LRU?", "Hash map and doubly linked list", ["Array and stack", "Queue and trie", "Heap and matrix"], "Map lookup and list order combine."),
+r("What is LRU get complexity?", "O(1)", ["O(n)", "O(log n)", "O(n²)"], "Lookup and move are direct."),
+r("What is LRU put complexity?", "O(1)", ["O(n)", "O(n log n)", "O(2^n)"], "Insert and eviction are constant."),
+r("What is LFU cache?", "Evict least frequently used", ["Evict oldest only", "Evict largest key", "Evict random"], "Frequency is primary."),
+r("What tie-breaks LFU?", "Least recently used", ["Largest key", "First insertion only", "Random"], "Recency resolves frequency tie."),
+r("What implements LFU?", "Key map and frequency buckets", ["Two queues", "One sorted array", "One stack"], "Buckets group equal frequencies."),
+r("What is LFU get complexity?", "O(1)", ["O(n)", "O(log n)", "O(n log n)"], "Maps and bucket links are direct."),
+r("What is LFU put complexity?", "O(1)", ["O(n)", "O(n²)", "O(log n)"], "New node enters frequency bucket one."),
+r("Why use doubly linked list in cache?", "Node unlink and move in O(1)", ["Avoid pointers", "Provide random lookup", "Keep sorted keys"], "Previous and next links allow direct removal."),
+r("What is cache capacity?", "Maximum allowed entries", ["Minimum value", "Maximum key length", "Hash seed"], "Insertion may evict."),
+r("What is cache hit?", "Requested key is found", ["Key is evicted", "Key is inserted", "Key is expired"], "A hit may update recency."),
+r("What is cache miss?", "Requested key is absent", ["Key is found", "Key is recent", "Key is root"], "It may trigger loading."),
+r("What is TTL cache?", "Entries expire after time", ["Never expire", "Expire by frequency", "Sort by key"], "Time checks validate entries."),
+r("What is circular structure benefit?", "Reuse fixed slots", ["Avoid all nodes", "Guarantee sorting", "Provide random access"], "Modulo pointers wrap."),
+r("What is custom deque?", "Operations at both ends", ["Only push", "Only sorting", "Only lookup"], "It combines stack and queue."),
+r("What is segment tree?", "Hierarchical range aggregates", ["Prefix only", "Leaves only", "Graph edges"], "Range operations are logarithmic."),
+r("What is Fenwick tree?", "Binary indexed prefix structure", ["Dynamic heap", "Trie", "Adjacency list"], "Point updates and prefix queries are log n."),
+r("What is a cache eviction policy?", "Rule for removing entries", ["Rule for adding keys", "Rule for sorting values", "Rule for hashing"], "Policy defines capacity behavior."),
+r("What is serialization of a structure?", "Convert state for storage or transfer", ["Sort in place", "Delete state", "Hash every node"], "It enables persistence."),
+r("What should data-structure design define first?", "Operations and complexity guarantees", ["Implementation syntax", "Only cache size", "Only edge layout"], "Requirements drive structure choice."),
+]);

@@ -1,16 +1,34 @@
-// Topic exam for "pathfinding": a fixed set of questions covering the whole topic.
-// Starter content for now; grow it to 30 questions (see binary-search.js).
-export default {
-  topicId: "pathfinding",
-  title: "Pathfinding",
-  durationMinutes: 30,
-  questions: [
-    {
-      id: "path-01",
-      prompt: "When does Dijkstra's algorithm fail to give correct shortest paths?",
-      options: ["When the graph is directed", "When some edges have negative weights", "When the graph has cycles", "When the graph is disconnected"],
-      answer: 1,
-      explanation: "Dijkstra finalises a node once it is popped, assuming no later path can be shorter. Negative edges break that assumption; use Bellman-Ford instead.",
-    },
-  ],
-};
+import { makeExam } from "./examFactory.js";
+const r=(p,a,w,e)=>[p,[a,...w],0,e];
+export default makeExam("pathfinding","Pathfinding","path",[
+r("What is grid BFS?", "Shortest path in an unweighted grid", ["Maximum spanning tree", "String matching", "Random walk"], "FIFO layer order finds shortest edges."),
+r("What is BFS neighbor expansion?", "Explore adjacent unvisited cells", ["Sort all rows", "Jump midpoint", "Reverse paths"], "Neighbors are added level by level."),
+r("What is grid shortest distance?", "Minimum number of moves", ["Maximum obstacles", "Sum of indexes", "Random level"], "Unit edges give move count."),
+r("What is an obstacle?", "A cell that cannot be entered", ["A starting cell", "An edge weight", "A visited marker"], "Neighbors exclude walls."),
+r("What is a four-direction grid?", "Up, down, left, and right", ["Only diagonals", "Every direction", "Only right"], "Orthogonal moves exclude diagonals."),
+r("What is an eight-direction grid?", "Four orthogonal plus four diagonal moves", ["No diagonals", "Only up", "A row only"], "Eight-neighbor grids allow diagonals."),
+r("What is A* search?", "Best-first search using g+h", ["Random DFS", "All-pairs Floyd", "Linear scan"], "The heuristic estimates goal cost."),
+r("What is g(n) in A*?", "Cost from start to n", ["Estimate to goal", "Cell index", "Grid width"], "g is known search cost."),
+r("What is h(n) in A*?", "Heuristic estimate to goal", ["Cost from start", "Edge count", "Visited status"], "h guides priority."),
+r("What is f(n) in A*?", "g(n)+h(n)", ["g(n)-h(n)", "h(n)^2", "g(n)/h(n)"], "It orders open nodes."),
+r("What makes A* admissible?", "h never overestimates true cost", ["h is zero only", "h is random", "h is infinite"], "Admissibility preserves optimality."),
+r("What makes A* consistent?", "h(n)<=cost(n,m)+h(m)", ["h is negative", "h exceeds cost", "h is random"], "The inequality respects edges."),
+r("What heuristic suits four directions?", "Manhattan distance", ["Euclidean diagonals", "Chebyshev", "Random"], "It sums coordinate differences."),
+r("What heuristic suits eight directions?", "Chebyshev distance", ["Manhattan", "No heuristic", "Levenshtein"], "One diagonal changes both coordinates once."),
+r("What is Euclidean heuristic?", "Straight-line geometric distance", ["Manhattan sum", "Chebyshev max", "Random distance"], "It estimates geometric distance."),
+r("What is Bellman-Ford?", "Shortest paths with negative edges", ["An obstacle heuristic", "An MST", "A fixed grid"], "It relaxes V-1 passes."),
+r("What is negative cycle?", "Cycle with negative total weight", ["A wall loop", "A positive edge", "An unweighted loop"], "Paths can improve indefinitely."),
+r("What is Dijkstra?", "Shortest paths with nonnegative weights", ["Negative-edge paths", "Random DFS", "String matching"], "A min-priority queue relaxes edges."),
+r("What is a visited set?", "States already processed", ["Only start", "Only goal", "Every wall"], "It prevents repeat expansion."),
+r("What is predecessor map?", "Stores each node's incoming parent", ["Stores edge weights", "Reverses paths", "Marks walls"], "It reconstructs routes."),
+r("What is path reconstruction?", "Follow predecessors to start", ["Delete visited nodes", "Sort rows", "Restart BFS"], "The parent chain forms the route."),
+r("What is grid BFS space?", "O(R*C)", ["O(R+C)", "O(R*C*R*C)", "O(1)"], "A cell is a state."),
+r("What is A* worst-case work?", "O(E)", ["O(V)", "O(1)", "O(log V)"], "It can expand widely."),
+r("What is bidirectional BFS?", "Search from start and goal", ["Search only diagonals", "Search permutations", "Search negative weights"], "It reduces explored states."),
+r("What is 0-1 BFS?", "Shortest paths with weights 0 or 1", ["Binary search", "Hash lookup", "Regular DFS"], "A deque maintains distance order."),
+r("What risk does heuristic overestimate?", "Loss of A* optimality", ["Zero memory", "Automatic sorting", "Grid reset"], "A wrong estimate may favor an inferior route."),
+r("What is Manhattan admissibility?", "It never overestimates remaining moves", ["It overestimates", "It ignores walls", "It is grid area"], "Each move changes one coordinate."),
+r("What is weighted A*?", "Use g+w*h", ["Use no heuristic", "Use only h", "Use a stack"], "Weight trades optimality for speed."),
+r("What is shortest path in unweighted grid?", "Minimum edge count", ["Minimum wall count", "Minimum coordinate sum", "Maximum visited count"], "Allowed moves cost one."),
+r("What is jump point search?", "Prune redundant grid moves", ["Heap sort", "Random walk", "A graph MST"], "It accelerates uniform-grid search."),
+]);

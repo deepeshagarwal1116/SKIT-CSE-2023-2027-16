@@ -1,16 +1,34 @@
-// Topic exam for "dynamic-programming": a fixed set of questions covering the whole topic.
-// Starter content for now; grow it to 30 questions (see binary-search.js).
-export default {
-  topicId: "dynamic-programming",
-  title: "Dynamic Programming",
-  durationMinutes: 30,
-  questions: [
-    {
-      id: "dp-01",
-      prompt: "Which algorithm design technique does Floyd-Warshall's All-Pairs Shortest Path use?",
-      options: ["Greedy Approach", "Divide and Conquer", "Dynamic Programming", "Backtracking"],
-      answer: 2,
-      explanation: "Floyd-Warshall builds shortest paths incrementally using subproblems, storing results in a 2D matrix (Dynamic Programming).",
-    },
-  ],
-};
+import { makeExam } from "./examFactory.js";
+const r=(p,a,w,e)=>[p,[a,...w],0,e];
+export default makeExam("dynamic-programming","Dynamic Programming","dp",[
+r("What is dynamic programming?", "Solve overlapping subproblems optimally", ["Sort once", "Use random choices", "Use only matrices"], "It stores or reuses subproblem answers."),
+r("What are overlapping subproblems?", "Repeated states across recursive branches", ["Separate inputs", "No recursion", "Sorted suffixes"], "Caching avoids repeat work."),
+r("What is optimal substructure?", "An optimum contains optimal subsolutions", ["States are independent", "No subproblem repeats", "Choices are identical"], "It enables recurrence."),
+r("What is memoization?", "Top-down cache of subproblem results", ["Only bottom-up", "A sorting cache", "A graph stack"], "Memoized recursion stops repeats."),
+r("What is tabulation?", "Bottom-up filling of a table", ["Top-down recursion", "A random lookup", "A greedy sort"], "Smaller states are solved first."),
+r("What is 0/1 knapsack state?", "Index and remaining capacity", ["Only item count", "Only profit", "Only weight"], "Each item is take or skip."),
+r("What is 0/1 knapsack complexity?", "O(nW)", ["O(n)", "O(n log n)", "O(2^n)"], "n items and W capacities form the table."),
+r("What is coin-change recurrence?", "Compare states with each coin choice", ["Always divide amount", "Always use largest", "Never reuse"], "It evaluates reachable minima or counts."),
+r("What is unbounded coin change?", "Coins may be reused", ["Each coin once", "Coins sorted only", "No DP"], "The recurrence permits reuse."),
+r("What is Fibonacci recurrence?", "F(n)=F(n-1)+F(n-2)", ["F(n)=F(n/2)", "F(n)=n²", "F(n)=F(n-1)-F(n-2)"], "Two prior values define the state."),
+r("What is Fibonacci tabulation space?", "O(1)", ["O(n)", "O(n²)", "O(2^n)"], "Only two prior values are needed."),
+r("What is LCS state?", "LCS of string prefixes", ["Only character count", "Only hashes", "Only suffix length"], "A 2D table compares prefixes."),
+r("What is LCS equal-character recurrence?", "1+dp[i-1][j-1]", ["dp[i-1][j]", "0", "2*dp"], "A match extends the shared prefix."),
+r("What is LCS unequal-character recurrence?", "max(dp[i-1][j],dp[i][j-1])", ["0", "1", "dp[i-1][j-1]-1"], "One character is skipped."),
+r("What are edit-distance operations?", "Insert, delete, replace", ["Only sort", "Only rotate", "Only hash"], "The recurrence uses one-step costs."),
+r("What is LIS state?", "Longest subsequence ending at i", ["Maximum suffix", "Sorted prefix", "Character frequency"], "Prior smaller states extend i."),
+r("What is LIS O(n log n)?", "Maintain smallest tail by length", ["Try permutations", "Use no array", "Use heap only"], "Binary search updates tails."),
+r("What is interval DP base?", "Smallest intervals or one-element cases", ["Largest interval", "No interval", "Random split"], "Bases seed the table."),
+r("What is state compression?", "Keep only recurrence-needed dimensions", ["Delete recurrence", "Use random states", "Store history"], "It reduces space."),
+r("What is bottom-up direction?", "Solve dependencies before larger states", ["Solve only after recursion", "Solve random", "Solve only last"], "Dependencies determine order."),
+r("What is DAG view of DP?", "States as nodes with forward recurrence edges", ["Every state is cyclic", "States are random", "No edges"], "Topological order helps."),
+r("What is longest palindromic subsequence?", "LCS of string and reverse", ["Longest substring", "Frequency", "Permutation"], "The reverse relation exposes symmetry."),
+r("What is matrix-chain state?", "Minimum cost for a subchain", ["One matrix", "Every permutation", "Only first row"], "A split divides the chain."),
+r("What is counting DP?", "Sum ways satisfying recurrence", ["Find only maximum", "Sort ways", "Delete repeats"], "Choices contribute counts."),
+r("What is knapsack unbounded state?", "Item may be reused", ["Item once", "No target", "No table"], "The recurrence permits reuse."),
+r("What is tree DP?", "Combine child states at each node", ["Array only", "No recursion", "Global sort"], "Postorder aggregates children."),
+r("What is digit DP?", "Count numbers by digits and constraints", ["Count arrays", "Sort digits", "Use no state"], "Prefix state tracks constraints."),
+r("What is bitmask DP?", "Encode selected elements as bits", ["Encode only lengths", "Encode graph edges", "Encode strings"], "Masks represent subsets."),
+r("What is DP complexity n states with m transitions?", "O(nm)", ["O(n+m)", "O(n²m²)", "O(1)"], "Each state evaluates transitions."),
+r("What is Floyd-Warshall technique?", "Dynamic programming", ["Greedy only", "Divide and conquer", "Backtracking"], "It builds all-pairs paths over intermediates."),
+]);

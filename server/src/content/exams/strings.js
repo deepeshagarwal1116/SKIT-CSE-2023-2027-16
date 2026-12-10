@@ -1,16 +1,34 @@
-// Topic exam for "strings": a fixed set of questions covering the whole topic.
-// Starter content for now; grow it to 30 questions (see binary-search.js).
-export default {
-  topicId: "strings",
-  title: "Strings",
-  durationMinutes: 30,
-  questions: [
-    {
-      id: "str-01",
-      prompt: "Which approach checks whether two strings are anagrams in O(n) time?",
-      options: ["Sort both strings and compare", "Count character frequencies and compare the counts", "Compare every pair of characters", "Binary search each character"],
-      answer: 1,
-      explanation: "Counting characters takes one pass over each string. Sorting works too, but costs O(n log n).",
-    },
-  ],
-};
+import { makeExam } from "./examFactory.js";
+const r = (prompt, answer, wrong, explanation) => [prompt, [answer, ...wrong], 0, explanation];
+export default makeExam("strings", "Strings", "str", [
+  r("What is a string?", "An ordered sequence of characters", ["A fixed-size integer", "A graph", "A binary heap"], "Strings store characters in sequence."),
+  r("What is the index of the first character in a zero-based string?", "0", ["1", "-1", "The string length"], "Zero-based languages use 0 for the first position."),
+  r("What is a palindrome?", "A string that reads the same forwards and backwards", ["A string with no repeats", "A sorted string", "A numeric string"], "Palindrome checking compares matching ends."),
+  r("What makes two strings anagrams?", "The same character frequencies", ["The same positions", "Only the same length", "The same prefix"], "Anagrams contain identical characters in any order."),
+  r("Which time is needed to inspect n characters once?", "O(n)", ["O(1)", "O(log n)", "O(n²)"], "Each character is processed a constant number of times."),
+  r("What is a substring?", "A contiguous sequence inside a string", ["Every permutation", "Only the first character", "A character outside the string"], "Substrings occupy a continuous range."),
+  r("What is a subsequence?", "Characters kept in relative order but not necessarily contiguous", ["A contiguous substring", "Only a prefix", "A permutation"], "Subsequence elements may skip positions."),
+  r("What is a rolling hash used for?", "Updating a substring hash incrementally", ["Sorting characters", "Reversing a string", "Counting length"], "Rabin-Karp changes the window hash in constant time."),
+  r("What verification is required after a Rabin-Karp hash match?", "Compare characters directly", ["Sort the pattern", "Reverse both strings", "Always use a trie"], "Hashes can collide."),
+  r("What is the KMP prefix function?", "The longest proper prefix that is also a suffix", ["A character frequency table", "A reversed suffix array", "The string length"], "It records repeated prefix-suffix structure."),
+  r("How does KMP handle a mismatch?", "Use the prefix table to fall back", ["Restart at index zero", "Reverse the pattern", "Sort the text"], "The fallback preserves overlapping prefix data."),
+  r("What is Z[i]?", "Longest substring from i matching the prefix", ["The index of i", "Characters before i", "The hash of i"], "Z values describe prefix matches."),
+  r("How does Z-algorithm support matching?", "Concatenate pattern, separator, and text", ["Rotate the text", "Sort the alphabet", "Remove duplicates"], "Z values reveal pattern matches."),
+  r("What does Manacher's algorithm compute?", "Longest palindrome information in linear time", ["Character frequencies", "String permutations", "Sorted suffixes"], "Manacher uses palindrome symmetry."),
+  r("Why insert separators in Manacher's algorithm?", "Handle odd and even palindromes uniformly", ["Sort characters", "Remove duplicates", "Reduce memory"], "A separator gives every palindrome a center."),
+  r("What is a suffix?", "A substring ending at the final character", ["A prefix", "Only the middle", "A permutation"], "Suffixes share the end."),
+  r("What is a prefix?", "A substring beginning at index zero", ["A substring ending at the middle", "Only the final character", "A permutation"], "Prefixes share the start."),
+  r("What is case-sensitive matching?", "'A' and 'a' are different", ["Uppercase is ignored", "Only vowels compare", "Whitespace is ignored"], "Character values are compared exactly."),
+  r("What is case-insensitive matching?", "Letter case is ignored", ["Digits are ignored", "Spaces are removed", "Only prefixes compare"], "Characters are normalized for comparison."),
+  r("What is a separator in pattern matching?", "A character absent from pattern and text", ["The middle character", "A longest suffix", "A frequency count"], "It keeps concatenated sections distinct."),
+  r("What is average Rabin-Karp time for n text and m pattern?", "O(n + m)", ["O(nm)", "O(log n)", "O(m!)"], "Rare collisions need little verification."),
+  r("What is Rabin-Karp worst-case time?", "O(nm)", ["O(n)", "O(n + m)", "O(log n)"], "Repeated collisions require character verification."),
+  r("What is KMP worst-case time?", "O(n + m)", ["O(nm)", "O(n log n)", "O(m²)"], "Prefix preprocessing and linear text scan are linear."),
+  r("What is Z-algorithm time complexity?", "O(n)", ["O(n log n)", "O(n²)", "O(log n)"], "Z-box updates avoid rescanning."),
+  r("What is a trie useful for?", "Sharing common prefixes across strings", ["Sorting numbers", "Detecting graph cycles", "Storing a heap"], "Trie nodes represent characters."),
+  r("How is longest common prefix found with a trie?", "Walk shared child edges from the root", ["Compare final characters", "Sort backwards", "Multiply dimensions"], "The shared path is the common prefix."),
+  r("What is a suffix array?", "Sorted starting indexes of all suffixes", ["Sorted characters only", "A character frequency map", "A queue"], "Suffix arrays support efficient substring queries."),
+  r("What is edit distance?", "Minimum inserts, deletes, or replacements", ["Maximum substring length", "Character frequency difference", "Lexicographic rank"], "Dynamic programming compares prefixes."),
+  r("What is string hashing collision?", "Different strings receive the same hash", ["A string is empty", "Two chars differ", "A table resizes"], "Collisions require verification or stronger hashing."),
+  r("What is lexicographic comparison?", "Compare strings character by character using character order", ["Compare only length", "Compare by hash only", "Sort all suffixes randomly"], "The first differing character determines the order."),
+]);

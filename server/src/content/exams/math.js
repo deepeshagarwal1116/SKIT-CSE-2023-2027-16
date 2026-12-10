@@ -1,16 +1,34 @@
-// Topic exam for "math": a fixed set of questions covering the whole topic.
-// Starter content for now; grow it to 30 questions (see binary-search.js).
-export default {
-  topicId: "math",
-  title: "Mathematical & Miscellaneous",
-  durationMinutes: 30,
-  questions: [
-    {
-      id: "math-01",
-      prompt: "Using the Euclidean algorithm, what is gcd(48, 18)?",
-      options: ["2", "3", "6", "9"],
-      answer: 2,
-      explanation: "gcd(48, 18) = gcd(18, 12) = gcd(12, 6) = gcd(6, 0) = 6.",
-    },
-  ],
-};
+import { makeExam } from "./examFactory.js";
+const r=(p,a,w,e)=>[p,[a,...w],0,e];
+export default makeExam("math","Mathematical & Miscellaneous","math",[
+r("What is GCD?", "Largest positive common divisor", ["Smallest common multiple", "Largest product", "A remainder"], "It divides both integers."),
+r("What is Euclid's step?", "gcd(a,b)=gcd(b,a%b)", ["gcd=a+b", "gcd=a*b", "gcd=max(a,b)"], "Remainders preserve GCD."),
+r("What is Euclid worst-case time?", "O(log min(a,b))", ["O(n)", "O(n²)", "O(1)"], "It shrinks inputs logarithmically."),
+r("What is LCM formula?", "a/gcd(a,b)*b", ["a+b", "a*b*gcd", "gcd-a"], "It avoids duplicated factors."),
+r("What is prime?", "Greater than 1 with only two positive divisors", ["Every odd integer", "Divisible by 3", "No digits"], "It has 1 and itself only."),
+r("What is composite?", "Greater than 1 with a proper factor", ["Less than 1", "A prime only", "A negative"], "It has additional factors."),
+r("What is sieve of Eratosthenes?", "Mark multiples of primes", ["Sort a list", "Divide odd values", "Use a stack"], "Remaining unmarked values are prime."),
+r("What is sieve complexity?", "O(n log log n)", ["O(n²)", "O(n)", "O(log n)"], "Multiple marking dominates."),
+r("What is primality test bound?", "Check divisors to sqrt(n)", ["Check n-1 only", "Square n", "Check evens only"], "Factors repeat past the square root."),
+r("What is fast exponentiation?", "Repeated squaring with exponent halves", ["Multiply n times", "Add x repeatedly", "Sort exponent"], "It processes exponent bits."),
+r("What is exponentiation time?", "O(log e)", ["O(e)", "O(e²)", "O(1)"], "The exponent halves."),
+r("What is modular addition?", "(a+b)%m", ["a+b", "a*b", "a-b"], "The remainder stays in range."),
+r("What is modular multiplication?", "(a*b)%m", ["a+b", "a-b", "a/b"], "It reduces the product."),
+r("What is modular inverse condition?", "gcd(a,m)==1", ["a<m", "m is even", "a is prime"], "Coprime values are invertible."),
+r("What is modular exponentiation?", "Repeated squaring modulo m", ["Decimal exponent", "Never reduce", "Sort base"], "Every product is reduced."),
+r("What is Fermat's theorem condition?", "a^(p-1)%p=1 for prime p", ["p composite", "a=0", "m negative"], "It applies with coprime a."),
+r("What is Euler phi(n)?", "Count integers coprime to n", ["Count primes greater", "Count divisors", "Count digits"], "It counts reduced residues."),
+r("What is extended Euclid?", "Find coefficients for ax+by=gcd", ["Find gcd only", "Find prime", "Find square root"], "Coefficients support inverse."),
+r("What is 18 mod 5?", "3", ["2", "5", "0"], "18=15+3."),
+r("What is parity mod 2?", "0 even, 1 odd", ["Always 1", "Always 0", "Only primes"], "Remainder identifies parity."),
+r("What is factorial n!?", "Product 1 through n", ["Sum 1 through n", "n^n", "n log n"], "It multiplies the range."),
+r("What is Fibonacci?", "Sum of previous two terms", ["Division recurrence", "A prime formula", "A hash formula"], "It is a linear recurrence."),
+r("What is combination C(n,k)?", "n!/(k!(n-k)!)", ["n*k", "n+k", "n!/k"], "It counts k-subsets."),
+r("What is Pascal recurrence?", "C(n,k)=C(n-1,k-1)+C(n-1,k)", ["C(n,k)=C(n-1,k)*k", "C(n,k)=n+k", "C(n,k)=C(n,k-1)-1"], "Upper values combine."),
+r("How normalize negative modulo?", "Add m until in [0,m)", ["Ignore negative", "Multiply by -1", "Convert float"], "A remainder is nonnegative."),
+r("What prevents modular multiplication overflow?", "Use a large integer or safe algorithm", ["Ignore limits", "Cast float", "Use max integer"], "It limits or postpones overflow."),
+r("What is gcd(0,n)?", "|n|", ["0", "1", "n/2"], "n divides both."),
+r("What is lcm of coprime a,b?", "a*b", ["a+b", "gcd(a,b)", "a-b"], "Their GCD is 1."),
+r("What is modular inverse?", "(a*x)%m=1", ["a*x=m", "a*x=0", "a+x=m"], "It exists for coprime values."),
+r("What is square root search feasibility?", "i*i<=n", ["i is prime", "i is even", "Array is sorted"], "The predicate is monotonic."),
+]);

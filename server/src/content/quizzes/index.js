@@ -43,6 +43,8 @@ import topKElements from "./top-k-elements.js";
 import mergeKSortedLists from "./merge-k-sorted-lists.js";
 import bfs from "./bfs.js";
 import dfs from "./dfs.js";
+import topologicalSort from "./topological-sort.js";
+import unionFind from "./union-find.js";
 import palindromeCheck from "./palindrome-check.js";
 import stackOperations from "./stack-operations.js";
 import balancedParentheses from "./balanced-parentheses.js";
@@ -63,6 +65,8 @@ import binaryTreeMaximumPathSum from "./binary-tree-maximum-path-sum.js";
 import binaryTreeBoundaryTraversal from "./binary-tree-boundary-traversal.js";
 import binaryTreeViews from "./binary-tree-views.js";
 import binaryTreeToDll from "./binary-tree-to-dll.js";
+import morrisTraversal from "./morris-traversal.js";
+import threadedBinaryTree from "./threaded-binary-tree.js";
 import verticalOrderTraversal from "./vertical-order-traversal.js";
 import permutations from "./permutations.js";
 import combinationSum from "./combination-sum.js";
@@ -75,6 +79,7 @@ import interpolationSearch from "./interpolation-search.js";
 import exponentialSearch from "./exponential-search.js";
 import fibonacciDp from "./fibonacci-dp.js";
 import coinChange from "./coin-change.js";
+import knapsack01 from "./knapsack-01.js";
 export const QUIZ_BANKS = [
   classicBinarySearch,
   lowerUpperBound,
@@ -116,6 +121,8 @@ export const QUIZ_BANKS = [
   mergeKSortedLists,
   bfs,
   dfs,
+  topologicalSort,
+  unionFind,
   palindromeCheck,
   stackOperations,
   balancedParentheses,
@@ -136,6 +143,8 @@ export const QUIZ_BANKS = [
   binaryTreeBoundaryTraversal,
   binaryTreeViews,
   binaryTreeToDll,
+  morrisTraversal,
+  threadedBinaryTree,
   verticalOrderTraversal,
   permutations,
   combinationSum,
@@ -148,4 +157,5 @@ export const QUIZ_BANKS = [
   exponentialSearch,
   fibonacciDp,
   coinChange,
+  knapsack01,
 ];
