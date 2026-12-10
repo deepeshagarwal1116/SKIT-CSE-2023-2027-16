@@ -8,6 +8,8 @@ import { lazy } from "react";
 const VISUALIZERS = {
   // Examples, one per kit
   "linear-search": lazy(() => import("./algorithms/linear-search/LinearSearchVisualizer")), // ArrayBoxes
+  "jump-search": lazy(() => import("./algorithms/jump-search/JumpSearchVisualizer")), // ArrayBoxes
+  "interpolation-search": lazy(() => import("./algorithms/interpolation-search/InterpolationSearchVisualizer")), // ArrayBoxes
   "classic-binary-search": lazy(() => import("./algorithms/classic-binary-search/BinarySearchVisualizer")), // ArrayBoxes
   "lower-upper-bound": lazy(() => import("./algorithms/lower-upper-bound/LowerUpperBoundVisualizer")), // ArrayBoxes
   "rotated-array-search": lazy(() => import("./algorithms/rotated-array-search/RotatedArraySearchVisualizer")), // ArrayBoxes
