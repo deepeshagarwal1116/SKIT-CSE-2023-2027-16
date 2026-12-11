@@ -32,6 +32,7 @@ import trie from "./trie.js";
 import lruCache from "./lru-cache.js";
 import lfuCache from "./lfu-cache.js";
 import dijkstra from "./dijkstra.js";
+import kruskalMst from "./kruskal-mst.js";
 import treeTraversals from "./tree-traversals.js";
 import levelOrderTraversal from "./level-order-traversal.js";
 import bstOperations from "./bst-operations.js";
@@ -107,6 +108,7 @@ export const QUIZ_BANKS = [
   lruCache,
   lfuCache,
   dijkstra,
+  kruskalMst,
   treeTraversals,
   levelOrderTraversal,
   factorialFibonacci,
