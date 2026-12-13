@@ -131,6 +131,24 @@ test("Dijkstra quiz is available", () => {
   assert.equal(quiz.questionsPerAttempt, 5);
 });
 
+test("Union-Find quiz has 20 four-option questions in the required difficulty mix", () => {
+  const quizBank = QUIZ_BANKS.find((item) => item.quizId === "union-find");
+  assert.ok(quizBank);
+  assert.equal(quizBank.questions.length, 20);
+  assert.equal(new Set(quizBank.questions.map((question) => question.id)).size, 20);
+  assert.deepEqual(
+    Object.fromEntries(["Easy", "Medium", "Hard"].map((difficulty) => [
+      difficulty,
+      quizBank.questions.filter((question) => question.difficulty === difficulty).length,
+    ])),
+    { Easy: 7, Medium: 7, Hard: 6 }
+  );
+  for (const question of quizBank.questions) {
+    assert.equal(question.options.length, 4, `${question.id} must have four options`);
+    assert.ok(question.explanation.length > 40, `${question.id} needs a detailed explanation`);
+  }
+});
+
 test("every Searching algorithm has a complete quiz bank", () => {
   for (const quizId of ["linear-search", "jump-search", "interpolation-search", "exponential-search"]) {
     const quiz = listQuizzes().find((item) => item.quizId === quizId);
