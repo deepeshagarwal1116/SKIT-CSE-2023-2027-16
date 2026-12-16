@@ -51,6 +51,7 @@ const KIT = {
   "counting-sort": "Bars + GridTable",
   "radix-sort": "Bars + GridTable",
   "matrix-binary-search": "GridTable",
+  "a-star": "GridTable",
   "separate-chaining": "GridTable + LinkedListView",
   "factorial-fibonacci": "TreeView",
   "stack-operations": "Stack",

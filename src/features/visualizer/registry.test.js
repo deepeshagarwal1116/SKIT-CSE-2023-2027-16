@@ -13,6 +13,11 @@ test("Dijkstra visualizer is registered as a lazy component", () => {
   assert.ok(getVisualizer("dijkstra"));
 });
 
+test("A* visualizer is registered as a lazy component", () => {
+  assert.equal(hasVisualizer("a-star"), true);
+  assert.ok(getVisualizer("a-star"));
+});
+
 test("every Stack algorithm has a registered visualizer", () => {
   for (const algorithmId of ["stack-operations", "balanced-parentheses", "stack-using-queues", "monotonic-stack", "infix-to-postfix"]) {
     assert.equal(hasVisualizer(algorithmId), true, `${algorithmId} should be registered`);

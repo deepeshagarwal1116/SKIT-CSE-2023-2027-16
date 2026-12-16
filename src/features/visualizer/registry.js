@@ -10,6 +10,7 @@ const VISUALIZERS = {
   "linear-search": lazy(() => import("./algorithms/linear-search/LinearSearchVisualizer")), // ArrayBoxes
   "jump-search": lazy(() => import("./algorithms/jump-search/JumpSearchVisualizer")), // ArrayBoxes
   "exponential-search": lazy(() => import("./algorithms/exponential-search/ExponentialSearchVisualizer")), // ArrayBoxes
+  "a-star": lazy(() => import("./algorithms/a-star/AStarVisualizer")), // GridTable
   "interpolation-search": lazy(() => import("./algorithms/interpolation-search/InterpolationSearchVisualizer")), // ArrayBoxes
   "classic-binary-search": lazy(() => import("./algorithms/classic-binary-search/BinarySearchVisualizer")), // ArrayBoxes
   "lower-upper-bound": lazy(() => import("./algorithms/lower-upper-bound/LowerUpperBoundVisualizer")), // ArrayBoxes
