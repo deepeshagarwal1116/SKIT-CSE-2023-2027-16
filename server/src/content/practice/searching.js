@@ -15,12 +15,16 @@ export default {
     "lc-1011": { title: "Capacity To Ship Packages Within D Days", platform: "LeetCode", url: "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/", difficulty: "Medium" },
     "gfg-exponential-search": { title: "Exponential Search", platform: "GeeksforGeeks", url: "https://www.geeksforgeeks.org/problems/exponential-search/1", difficulty: "Medium" },
     "lc-875": { title: "Koko Eating Bananas", platform: "LeetCode", url: "https://leetcode.com/problems/koko-eating-bananas/", difficulty: "Medium" },
+    "lc-1091": { title: "Shortest Path in Binary Matrix", platform: "LeetCode", url: "https://leetcode.com/problems/shortest-path-in-binary-matrix/", difficulty: "Medium" },
+    "lc-1293": { title: "Shortest Path in a Grid with Obstacles Elimination", platform: "LeetCode", url: "https://leetcode.com/problems/shortest-path-in-a-grid-with-obstacles-elimination/", difficulty: "Hard" },
+    "lc-1631": { title: "Path With Minimum Effort", platform: "LeetCode", url: "https://leetcode.com/problems/path-with-minimum-effort/", difficulty: "Medium" },
   },
-  important: ["lc-704", "lc-35", "lc-278", "gfg-linear-search", "lc-69", "lc-744", "lc-367", "lc-875"],
+  important: ["lc-704", "lc-35", "lc-278", "gfg-linear-search", "lc-69", "lc-744", "lc-367", "lc-875", "lc-1091", "lc-1631"],
   sections: [
     { algorithmId: "linear-search", problems: ["gfg-linear-search", "lc-349", "lc-35"] },
     { algorithmId: "jump-search", problems: ["gfg-jump-search", "lc-744", "lc-278"] },
     { algorithmId: "interpolation-search", problems: ["gfg-interpolation-search", "lc-69", "lc-367"] },
     { algorithmId: "exponential-search", problems: ["gfg-exponential-search", "lc-704", "lc-1011", "lc-875"] },
+    { algorithmId: "a-star", problems: ["lc-1091", "lc-1293", "lc-1631"] },
   ],
 };

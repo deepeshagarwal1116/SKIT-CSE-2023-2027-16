@@ -78,6 +78,7 @@ export const CURRICULUM = [
       algo("jump-search", "Jump Search", "Easy", "Jump ahead in fixed blocks, then scan linearly."),
       algo("interpolation-search", "Interpolation Search", "Medium", "Guess the position from the value for uniformly distributed data."),
       algo("exponential-search", "Exponential Search", "Medium", "Double the range until it contains the target, then binary search."),
+      algo("a-star", "A* Search", "Hard", "Best-first search that combines known path cost with a heuristic estimate to the goal."),
     ],
   },
   {
@@ -197,7 +198,6 @@ export const CURRICULUM = [
     description: "Traverse graphs efficiently with BFS, DFS, and shortest-path logic.",
     algorithms: [
       algo("grid-bfs", "Grid Shortest Path (BFS)", "Medium", "Find the shortest path through a maze on an unweighted grid."),
-      algo("a-star", "A* Search", "Hard", "Guide the search towards the goal with a heuristic."),
       algo("bellman-ford", "Bellman-Ford", "Hard", "Shortest paths that allow negative edge weights."),
     ],
   },
