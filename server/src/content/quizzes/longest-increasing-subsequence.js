@@ -1,0 +1,22 @@
+export default {
+  quizId: "longest-increasing-subsequence",
+  title: "Longest Increasing Subsequence",
+  questionsPerAttempt: 5,
+  questions: [
+    { id: "lis-01", prompt: "What does dp[i] store in the standard LIS DP?", options: ["The LIS length ending at index i", "The LIS length starting at index i", "The largest prefix sum", "The number of zeroes"], answer: 0, explanation: "Each dp[i] represents the longest strictly increasing subsequence whose last element is nums[i]." },
+    { id: "lis-02", prompt: "What is the initial dp[i] value?", options: ["1", "0", "-1", "nums[i]"], answer: 0, explanation: "The element by itself is always an increasing subsequence of length one." },
+    { id: "lis-03", prompt: "What condition allows nums[j] to precede nums[i]?", options: ["nums[j] < nums[i]", "nums[j] > nums[i]", "j > i", "nums[j] === nums[i]"], answer: 0, explanation: "A strictly increasing subsequence requires every next value to be larger." },
+    { id: "lis-04", prompt: "Which transition extends dp[j]?", options: ["dp[i] = max(dp[i], dp[j] + 1)", "dp[i] = dp[i] + dp[j]", "dp[i] = dp[j] - 1", "dp[i] = abs(nums[j] - nums[i])"], answer: 0, explanation: "If nums[j] is smaller, dp[j] plus the current element gives a candidate for dp[i]." },
+    { id: "lis-05", prompt: "For [10, 9, 2, 5, 3, 7, 101, 18], what is the LIS length?", options: ["4", "3", "5", "8"], answer: 0, explanation: "One LIS is [2, 3, 7, 18] or [2, 5, 7, 101], both with length 4." },
+    { id: "lis-06", prompt: "What is the answer for an array already in strictly increasing order?", options: ["The array length", "One", "Zero", "Half the length"], answer: 0, explanation: "The complete array is valid as a strictly increasing subsequence." },
+    { id: "lis-07", prompt: "What is the answer for a strictly decreasing array?", options: ["1", "The array length", "0", "Half the length"], answer: 0, explanation: "No two elements can be chosen in increasing order, so each element alone gives length one." },
+    { id: "lis-08", prompt: "Does LIS require selected elements to occupy contiguous positions?", options: ["No, they may be spaced apart", "Yes, always", "Only for arrays of even length", "Only for positive values"], answer: 0, explanation: "A subsequence preserves relative order but may skip elements." },
+    { id: "lis-09", prompt: "What is the time complexity of the basic 2-loop LIS DP?", options: ["O(n²)", "O(n)", "O(n log n)", "O(2ⁿ)"], answer: 0, explanation: "For each position i, the algorithm scans all earlier positions j." },
+    { id: "lis-10", prompt: "What is the space complexity of the basic 1D LIS DP?", options: ["O(n)", "O(1)", "O(n²)", "O(log n)"], answer: 0, explanation: "The dp array stores one value for each input position." },
+    { id: "lis-11", prompt: "Can LIS be solved in O(n log n)?", options: ["Yes, with patience-sorting and binary search", "No, it is inherently exponential", "Only for binary arrays", "Only when values are sorted"], answer: 0, explanation: "A tail-length structure updated by binary search gives an optimized LIS algorithm." },
+    { id: "lis-12", prompt: "Why must j come before i?", options: ["The subsequence must preserve the original index order", "It sorts the input", "The dp array is circular", "It avoids positive values"], answer: 0, explanation: "The original array order defines the subsequence order." },
+    { id: "lis-13", prompt: "What happens to duplicate values in a strictly increasing LIS?", options: ["They cannot follow each other as the next chosen value", "They always double the length", "They are removed automatically", "They are treated as adjacent values only"], answer: 0, explanation: "Strict increase requires nums[j] < nums[i], so equal values cannot extend the subsequence." },
+    { id: "lis-14", prompt: "How is the final LIS length found?", options: ["Take the maximum value in dp", "Take the first dp value", "Sum dp", "Multiply dp"], answer: 0, explanation: "The maximum dp[i] is the longest subsequence ending anywhere in the array." },
+    { id: "lis-15", prompt: "Can an LIS with smaller final elements always be preferred for later extension?", options: ["It depends on value and position; the optimized tail method tracks the smallest tail", "No, larger tails are always better", "Yes, all values are interchangeable", "Never, only dp[i] matters"], answer: 0, explanation: "For optimal extension in the standard faster approach, smaller possible tail values are more flexible." },
+  ],
+};

@@ -19,3 +19,17 @@ test("every Stack algorithm has a registered visualizer", () => {
     assert.ok(getVisualizer(algorithmId), `${algorithmId} should resolve to a component`);
   }
 });
+
+test("all Dynamic Programming algorithm cards have registered visualizers", () => {
+  for (const algorithmId of [
+    "fibonacci-dp",
+    "coin-change",
+    "knapsack-01",
+    "longest-common-subsequence",
+    "longest-increasing-subsequence",
+    "edit-distance",
+  ]) {
+    assert.equal(hasVisualizer(algorithmId), true, `${algorithmId} should be registered`);
+    assert.ok(getVisualizer(algorithmId), `${algorithmId} should resolve to a component`);
+  }
+});

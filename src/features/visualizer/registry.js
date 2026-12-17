@@ -84,6 +84,8 @@ const VISUALIZERS = {
   "coin-change": lazy(() => import("./algorithms/coin-change/CoinChangeVisualizer")), // GridTable
   "knapsack-01": lazy(() => import("./algorithms/knapsack-01/KnapsackVisualizer")), // GridTable
   "longest-common-subsequence": lazy(() => import("./algorithms/longest-common-subsequence/LCSVisualizer")), // GridTable
+  "longest-increasing-subsequence": lazy(() => import("./algorithms/longest-increasing-subsequence/LisVisualizer")), // ArrayBoxes + dp
+  "edit-distance": lazy(() => import("./algorithms/edit-distance/EditDistanceVisualizer")), // GridTable
   "gcd-euclid": lazy(() => import("./algorithms/gcd-euclid/GcdVisualizer")), // GridTable B
 };
 

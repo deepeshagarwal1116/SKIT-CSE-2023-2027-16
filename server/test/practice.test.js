@@ -111,7 +111,7 @@ test("Dynamic Programming practice covers every implemented algorithm card", () 
   const dynamicProgramming = PRACTICE_TOPICS.find((topic) => topic.topicId === "dynamic-programming");
   assert.deepEqual(
     dynamicProgramming.sections.map((section) => section.algorithmId),
-    ["fibonacci-dp", "coin-change", "knapsack-01", "longest-common-subsequence"]
+    ["fibonacci-dp", "coin-change", "knapsack-01", "longest-common-subsequence", "longest-increasing-subsequence", "edit-distance"]
   );
   assert.ok(dynamicProgramming.sections.every((section) => section.problems.length > 0));
   assert.ok(dynamicProgramming.sections[1].problems.includes("lc-322"));

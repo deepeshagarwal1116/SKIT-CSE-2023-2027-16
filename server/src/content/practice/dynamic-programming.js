@@ -20,8 +20,13 @@ export default {
     "lc-1049": { title: "Last Stone Weight II", platform: "LeetCode", url: "https://leetcode.com/problems/last-stone-weight-ii/", difficulty: "Medium" },
     "lc-1143": { title: "Longest Common Subsequence", platform: "LeetCode", url: "https://leetcode.com/problems/longest-common-subsequence/", difficulty: "Medium" },
     "lc-1035": { title: "Uncrossed Lines", platform: "LeetCode", url: "https://leetcode.com/problems/uncrossed-lines/", difficulty: "Medium" },
-    "lc-583": { title: "Delete Operation for Two Strings", platform: "LeetCode", url: "https://leetcode.com/problems/delete-operation-for-two-strings/", difficulty: "Medium" },
     "lc-1092": { title: "Shortest Common Supersequence", platform: "LeetCode", url: "https://leetcode.com/problems/shortest-common-supersequence/", difficulty: "Hard" },
+    "lc-300": { title: "Longest Increasing Subsequence", platform: "LeetCode", url: "https://leetcode.com/problems/longest-increasing-subsequence/", difficulty: "Medium" },
+    "lc-673": { title: "Number of Longest Increasing Subsequences", platform: "LeetCode", url: "https://leetcode.com/problems/number-of-longest-increasing-subsequences/", difficulty: "Medium" },
+    "lc-354": { title: "Russian Doll Envelopes", platform: "LeetCode", url: "https://leetcode.com/problems/russian-doll-envelopes/", difficulty: "Hard" },
+    "lc-72": { title: "Edit Distance", platform: "LeetCode", url: "https://leetcode.com/problems/edit-distance/", difficulty: "Hard" },
+    "lc-583": { title: "Delete Operation for Two Strings", platform: "LeetCode", url: "https://leetcode.com/problems/delete-operation-for-two-strings/", difficulty: "Medium" },
+    "lc-712": { title: "Minimum ASCII Delete Sum for Two Strings", platform: "LeetCode", url: "https://leetcode.com/problems/minimum-ascii-delete-sum-for-two-strings/", difficulty: "Medium" },
   },
   important: ["lc-70", "lc-322", "lc-416", "lc-1143"],
   sections: [
@@ -29,5 +34,7 @@ export default {
     { algorithmId: "coin-change", problems: ["lc-322", "lc-518", "lc-279"] },
     { algorithmId: "knapsack-01", problems: ["gfg-0-1-knapsack", "lc-416", "lc-494", "lc-1049"] },
     { algorithmId: "longest-common-subsequence", problems: ["lc-1143", "lc-1035", "lc-583", "lc-1092"] },
+    { algorithmId: "longest-increasing-subsequence", problems: ["lc-300", "lc-673", "lc-354"] },
+    { algorithmId: "edit-distance", problems: ["lc-72", "lc-583", "lc-712"] },
   ],
 };

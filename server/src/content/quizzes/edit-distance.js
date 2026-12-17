@@ -1,0 +1,22 @@
+export default {
+  quizId: "edit-distance",
+  title: "Edit Distance",
+  questionsPerAttempt: 5,
+  questions: [
+    { id: "edit-01", prompt: "What does dp[i][j] represent in Levenshtein edit distance?", options: ["Minimum edits to transform the first i characters into the first j characters", "The number of equal characters", "The length of the longer string", "The number of permutations"], answer: 0, explanation: "Each state compares prefixes of the two strings." },
+    { id: "edit-02", prompt: "Which operations are allowed in standard edit distance?", options: ["Insert, delete, and replace", "Swap and sort", "Multiply and divide", "Split and merge only"], answer: 0, explanation: "The standard Levenshtein recurrence includes insertion, deletion, and substitution." },
+    { id: "edit-03", prompt: "What is dp[i][0]?", options: ["i", "0", "j", "i + 1"], answer: 0, explanation: "Transforming i characters into the empty string requires i deletions." },
+    { id: "edit-04", prompt: "What is dp[0][j]?", options: ["j", "0", "i", "j + 1"], answer: 0, explanation: "Building j characters from the empty string requires j insertions." },
+    { id: "edit-05", prompt: "When the current characters match, what recurrence applies?", options: ["dp[i][j] = dp[i-1][j-1]", "dp[i][j] = 1 + dp[i-1][j-1]", "dp[i][j] = dp[i-1][j]", "dp[i][j] = dp[i][j-1]"], answer: 0, explanation: "A matching pair needs no edit and consumes both characters." },
+    { id: "edit-06", prompt: "When characters differ, what is dp[i][j]?", options: ["1 + min(delete, insert, replace)", "max(dp[i-1][j], dp[i][j-1])", "dp[i-1][j-1]", "The character count"], answer: 0, explanation: "One edit is added to the best prefix state reached by delete, insert, or replace." },
+    { id: "edit-07", prompt: "What is the edit distance between \"horse\" and \"ros\"?", options: ["3", "2", "4", "1"], answer: 0, explanation: "A known minimal sequence is replace h->r, delete r, delete e? More precisely [horse -> rorse -> rose -> ros], three edits." },
+    { id: "edit-08", prompt: "What is the distance between identical strings?", options: ["0", "1", "The string length", "Infinity"], answer: 0, explanation: "No operations are needed when the strings already match." },
+    { id: "edit-09", prompt: "What is the distance between an empty string and a string of length m?", options: ["m", "0", "1", "m - 1"], answer: 0, explanation: "Every character must be inserted." },
+    { id: "edit-10", prompt: "What is the time complexity for lengths n and m?", options: ["O(n × m)", "O(n + m)", "O(n log m)", "O(2^(n+m))"], answer: 0, explanation: "The table has (n + 1)(m + 1) states." },
+    { id: "edit-11", prompt: "What is the space complexity of the full table?", options: ["O(n × m)", "O(n)", "O(1)", "O(n + m) only always"], answer: 0, explanation: "A full table stores one value for every pair of prefixes." },
+    { id: "edit-12", prompt: "Can edit distance space be reduced to O(min(n, m))?", options: ["Yes, using two or one rows", "No, every state is permanently required", "Only for identical strings", "Only when swaps are allowed"], answer: 0, explanation: "Only the previous row is needed to compute the next row." },
+    { id: "edit-13", prompt: "Which neighbor represents a deletion from the source string?", options: ["dp[i-1][j]", "dp[i][j-1]", "dp[i-1][j-1]", "dp[i+1][j+1]"], answer: 0, explanation: "Deleting source[i-1] consumes one source character but no target character." },
+    { id: "edit-14", prompt: "Which neighbor represents an insertion into the source?", options: ["dp[i][j-1]", "dp[i-1][j]", "dp[i-1][j-1]", "dp[i+1][j]"], answer: 0, explanation: "Insertion consumes one target character but no source character." },
+    { id: "edit-15", prompt: "Which neighbor represents replacing one character with another?", options: ["dp[i-1][j-1]", "dp[i-1][j]", "dp[i][j-1]", "dp[i][j]"], answer: 0, explanation: "Replacement consumes both the source and target characters." },
+  ],
+};

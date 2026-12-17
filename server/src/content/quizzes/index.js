@@ -80,6 +80,8 @@ import exponentialSearch from "./exponential-search.js";
 import fibonacciDp from "./fibonacci-dp.js";
 import coinChange from "./coin-change.js";
 import knapsack01 from "./knapsack-01.js";
+import longestIncreasingSubsequence from "./longest-increasing-subsequence.js";
+import editDistance from "./edit-distance.js";
 export const QUIZ_BANKS = [
   classicBinarySearch,
   lowerUpperBound,
@@ -158,4 +160,6 @@ export const QUIZ_BANKS = [
   fibonacciDp,
   coinChange,
   knapsack01,
+  longestIncreasingSubsequence,
+  editDistance,
 ];
