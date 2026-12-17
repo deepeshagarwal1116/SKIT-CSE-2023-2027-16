@@ -85,6 +85,7 @@ const VISUALIZERS = {
   "union-find": lazy(() => import("./algorithms/union-find/UnionFindVisualizer")), // GraphView forest + ArrayBoxes parent[]
   dijkstra: lazy(() => import("./algorithms/dijkstra/DijkstraVisualizer")), // GraphView + min-priority queue
   "kruskal-mst": lazy(() => import("./algorithms/kruskal-mst/KruskalVisualizer")), // GraphView (weighted) + sorted edge list, Union-Find roots as captions
+  "floyd-warshall": lazy(() => import("./algorithms/floyd-warshall/FloydWarshallVisualizer")), // GraphView (directed) + GridTable distance matrix
   "fibonacci-dp": lazy(() => import("./algorithms/fibonacci-dp/FibonacciVisualizer")), // GridTable
   "coin-change": lazy(() => import("./algorithms/coin-change/CoinChangeVisualizer")), // GridTable
   "knapsack-01": lazy(() => import("./algorithms/knapsack-01/KnapsackVisualizer")), // GridTable
