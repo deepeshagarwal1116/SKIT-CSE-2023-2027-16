@@ -32,6 +32,7 @@ import trie from "./trie.js";
 import lruCache from "./lru-cache.js";
 import lfuCache from "./lfu-cache.js";
 import dijkstra from "./dijkstra.js";
+import kruskalMst from "./kruskal-mst.js";
 import treeTraversals from "./tree-traversals.js";
 import levelOrderTraversal from "./level-order-traversal.js";
 import bstOperations from "./bst-operations.js";
@@ -77,6 +78,7 @@ import linearSearch from "./linear-search.js";
 import jumpSearch from "./jump-search.js";
 import interpolationSearch from "./interpolation-search.js";
 import exponentialSearch from "./exponential-search.js";
+import aStar from "./a-star.js";
 import fibonacciDp from "./fibonacci-dp.js";
 import coinChange from "./coin-change.js";
 import knapsack01 from "./knapsack-01.js";
@@ -109,6 +111,7 @@ export const QUIZ_BANKS = [
   lruCache,
   lfuCache,
   dijkstra,
+  kruskalMst,
   treeTraversals,
   levelOrderTraversal,
   factorialFibonacci,
@@ -157,6 +160,7 @@ export const QUIZ_BANKS = [
   jumpSearch,
   interpolationSearch,
   exponentialSearch,
+  aStar,
   fibonacciDp,
   coinChange,
   knapsack01,

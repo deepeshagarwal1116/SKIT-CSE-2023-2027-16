@@ -78,6 +78,7 @@ export const CURRICULUM = [
       algo("jump-search", "Jump Search", "Easy", "Jump ahead in fixed blocks, then scan linearly."),
       algo("interpolation-search", "Interpolation Search", "Medium", "Guess the position from the value for uniformly distributed data."),
       algo("exponential-search", "Exponential Search", "Medium", "Double the range until it contains the target, then binary search."),
+      algo("a-star", "A* Search", "Hard", "Best-first search that combines known path cost with a heuristic estimate to the goal."),
     ],
   },
   {
@@ -186,7 +187,7 @@ export const CURRICULUM = [
       algo("bfs", "Breadth-First Search", "Medium", "Explore a graph level by level with a queue."),
       algo("dfs", "Depth-First Search", "Medium", "Explore as deep as possible before backtracking."),
       algo("topological-sort", "Topological Sort", "Medium", "Order the nodes of a DAG so every edge points forward."),
-      algo("union-find", "Union-Find (Disjoint Set)", "Medium", "Track connected components with union by rank and path compression."),
+      algo("union-find", "Union-Find (Disjoint Set)", "Medium", "Create sets and track connected components with path compression, union by rank, or union by size."),
       algo("dijkstra", "Dijkstra's Algorithm", "Hard", "Find shortest paths from a source with a min-priority queue and non-negative weighted edges."),
       algo("kruskal-mst", "Kruskal's MST", "Hard", "Build a minimum spanning tree by adding the cheapest safe edges."),
       algo("floyd-warshall", "Floyd-Warshall", "Hard", "All-pairs shortest paths with dynamic programming."),
@@ -197,7 +198,6 @@ export const CURRICULUM = [
     description: "Traverse graphs efficiently with BFS, DFS, and shortest-path logic.",
     algorithms: [
       algo("grid-bfs", "Grid Shortest Path (BFS)", "Medium", "Find the shortest path through a maze on an unweighted grid."),
-      algo("a-star", "A* Search", "Hard", "Guide the search towards the goal with a heuristic."),
       algo("bellman-ford", "Bellman-Ford", "Hard", "Shortest paths that allow negative edge weights."),
     ],
   },

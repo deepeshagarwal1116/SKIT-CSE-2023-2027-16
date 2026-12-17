@@ -1,196 +1,246 @@
-// Step generator for the Union-Find (Disjoint Set) visualizer (GraphView forest + ArrayBoxes).
-// Pure: no React.
-// Union by rank keeps the trees short; path compression points every node on a find path
-// straight at the root. Together each operation is almost O(1) (inverse Ackermann).
+// Step generator for a Disjoint Set Union (Union-Find) forest.
+// The generator is pure; each step is a complete snapshot for playback and tests.
 
 export const CODE = {
-  1: "int find(int x) {",
-  2: "  if (parent[x] != x) parent[x] = find(parent[x]);  // path compression",
-  3: "  return parent[x];",
-  4: "}",
-  5: "void unite(int a, int b) {",
-  6: "  int ra = find(a), rb = find(b);",
-  7: "  if (ra == rb) return;  // already in the same set",
-  8: "  if (rank[ra] < rank[rb]) swap(ra, rb);",
-  9: "  parent[rb] = ra;  // shorter tree goes under the taller one",
-  10: "  if (rank[ra] == rank[rb]) rank[ra]++;",
-  11: "}",
+  1: "void makeSet(x) {",
+  2: "  parent[x] = x; rank[x] = 0; size[x] = 1;",
+  3: "}",
+  4: "int find(x) {",
+  5: "  if (parent[x] != x) parent[x] = find(parent[x]);",
+  6: "  return parent[x];",
+  7: "}",
+  8: "void unite(a, b) {",
+  9: "  ra = find(a); rb = find(b);",
+  10: "  if (ra == rb) return;",
+  11: "  attach the smaller-rank / smaller-size root;",
+  12: "  update rank (on rank ties) or size; components--;",
+  13: "}",
 };
 
-const t = (en, text, speech) => ({ en, hinglish: { text, speech } });
-const list = (items) => items.join(", ");
-const path = (ids) => ids.join(" to ");
-const pathDev = (ids) => ids.join(" से ");
-
-const SAY = {
-  start: ({ n }) =>
-    t(
-      `Start with ${n} elements, 0 to ${n - 1}, each in its own set: every element is its own parent, a root. Arrows point from a child to its parent.`,
-      `${n} elements se shuru karo, 0 se ${n - 1} tak, har ek apne alag set mein: har element khud ka parent hai, yaani root. Arrows child se uske parent ki taraf hain.`,
-      `${n} एलिमेंट्स से शुरू करो, 0 से ${n - 1} तक, हर एक अपने अलग सेट में: हर एलिमेंट खुद का पैरेंट है, यानी रूट। एरोज़ चाइल्ड से उसके पैरेंट की तरफ़ हैं।`
-    ),
-  unionStart: ({ a, b }) =>
-    t(
-      `union(${a}, ${b}): first find the root of each element's set.`,
-      `union(${a}, ${b}): pehle dono elements ke set ka root dhoondho.`,
-      `union(${a}, ${b}): पहले दोनों एलिमेंट्स के सेट का रूट ढूंढो।`
-    ),
-  findStart: ({ x }) =>
-    t(
-      `find(${x}): follow parent arrows from ${x} up to the root of its set.`,
-      `find(${x}): ${x} se parent arrows follow karte hue uske set ke root tak jao.`,
-      `find(${x}): ${x} से पैरेंट एरोज़ फ़ॉलो करते हुए उसके सेट के रूट तक जाओ।`
-    ),
-  rootSelf: ({ x }) =>
-    t(
-      `${x} is its own parent, so ${x} is the root.`,
-      `${x} khud ka parent hai, isliye ${x} hi root hai.`,
-      `${x} खुद का पैरेंट है, इसलिए ${x} ही रूट है।`
-    ),
-  walked: ({ ids, root }) =>
-    t(
-      `Follow the parents: ${path(ids)}. The root is ${root}.`,
-      `Parents follow karo: ${path(ids)}. Root ${root} hai.`,
-      `पैरेंट्स फ़ॉलो करो: ${pathDev(ids)}। रूट ${root} है।`
-    ),
-  compress: ({ moved, root }) =>
-    t(
-      `Path compression: point ${list(moved)} straight at the root ${root}. The next find on any of them takes one step.`,
-      `Path compression: ${list(moved)} ko seedha root ${root} ki taraf point karo. Inmein se kisi par agla find ek hi step lega.`,
-      `पाथ कम्प्रेशन: ${list(moved)} को सीधा रूट ${root} की तरफ़ पॉइंट करो। इनमें से किसी पर अगला फ़ाइंड एक ही स्टेप लेगा।`
-    ),
-  same: ({ a, b, root }) =>
-    t(
-      `Both roots are ${root}: ${a} and ${b} are already in the same set, so nothing changes.`,
-      `Dono ka root ${root} hai: ${a} aur ${b} pehle se ek hi set mein hain, isliye kuch nahi badalta.`,
-      `दोनों का रूट ${root} है: ${a} और ${b} पहले से एक ही सेट में हैं, इसलिए कुछ नहीं बदलता।`
-    ),
-  attach: ({ child, root, rc, rr }) =>
-    t(
-      `Roots ${root} (rank ${rr}) and ${child} (rank ${rc}) differ. Attach the root with the smaller rank, ${child}, under ${root}. The tree's height does not grow.`,
-      `Roots ${root} (rank ${rr}) aur ${child} (rank ${rc}) alag hain. Chhote rank wale root ${child} ko ${root} ke neeche jodo. Tree ki height nahi badhti.`,
-      `रूट्स ${root} (रैंक ${rr}) और ${child} (रैंक ${rc}) अलग हैं। छोटे रैंक वाले रूट ${child} को ${root} के नीचे जोड़ो। ट्री की हाइट नहीं बढ़ती।`
-    ),
-  attachEqual: ({ child, root, r }) =>
-    t(
-      `Roots ${root} and ${child} both have rank ${r}. Attach ${child} under ${root} and raise ${root}'s rank to ${r + 1}, because its tree just got one level taller.`,
-      `Roots ${root} aur ${child} dono ka rank ${r} hai. ${child} ko ${root} ke neeche jodo aur ${root} ka rank ${r + 1} karo, kyunki uska tree ek level ooncha ho gaya.`,
-      `रूट्स ${root} और ${child} दोनों का रैंक ${r} है। ${child} को ${root} के नीचे जोड़ो और ${root} का रैंक ${r + 1} करो, क्योंकि उसका ट्री एक लेवल ऊँचा हो गया।`
-    ),
-  findDone: ({ x, root }) =>
-    t(
-      `find(${x}) returns ${root}. Two elements are in the same set exactly when their finds return the same root.`,
-      `find(${x}) ${root} return karta hai. Do elements tabhi ek set mein hote hain jab unke find same root return karein.`,
-      `find(${x}) ${root} रिटर्न करता है। दो एलिमेंट्स तभी एक सेट में होते हैं जब उनके फ़ाइंड सेम रूट रिटर्न करें।`
-    ),
-  done: ({ sets }) =>
-    t(
-      `Done. The sets are: ${sets}. With union by rank and path compression, each operation takes almost constant time.`,
-      `Ho gaya. Sets yeh hain: ${sets}. Union by rank aur path compression ke saath har operation lagbhag constant time leta hai.`,
-      `हो गया। सेट्स ये हैं: ${sets}। यूनियन बाय रैंक और पाथ कम्प्रेशन के साथ हर ऑपरेशन लगभग कॉन्स्टेंट टाइम लेता है।`
-    ),
+const rootsOf = (parent) => parent.map((_, x) => {
+  let root = x;
+  while (parent[root] !== root) root = parent[root];
+  return root;
+});
+const groupsOf = (representatives) => {
+  const groups = new Map();
+  representatives.forEach((root, element) => {
+    if (!groups.has(root)) groups.set(root, []);
+    groups.get(root).push(element);
+  });
+  return [...groups.values()];
 };
 
-/** Parse "union 0 1, union 2 3, find 3" into operations; throws a readable error. */
-export function parseOps(text, n) {
-  // Split on commas, semicolons and new lines, but not on the comma inside "union(2,3)".
-  const parts = String(text).split(/[;\n]+|,(?![^(]*\))/).map((s) => s.trim()).filter(Boolean);
-  if (!parts.length) throw new Error("Enter at least one operation, like: union 0 1, find 1.");
-  if (parts.length > 10) throw new Error("Use at most 10 operations.");
-  return parts.map((part) => {
-    const m = part.match(/^(union|find)\s*\(?\s*(\d+)\s*(?:[\s,]\s*(\d+))?\s*\)?$/i);
-    if (!m) throw new Error(`"${part}" is not an operation. Use "union a b" or "find x".`);
-    const op = m[1].toLowerCase();
-    const a = Number(m[2]);
-    const b = m[3] === undefined ? null : Number(m[3]);
-    if (op === "union" && b === null) throw new Error(`"${part}": union needs two elements.`);
-    if (op === "find" && b !== null) throw new Error(`"${part}": find takes one element.`);
-    for (const x of [a, b]) if (x !== null && x >= n) throw new Error(`"${part}": elements go from 0 to ${n - 1}.`);
-    return op === "union" ? { op, a, b } : { op, x: a };
+function validateElementCount(n) {
+  if (!Number.isInteger(n) || n < 1 || n > 12) {
+    throw new Error("Choose between 1 and 12 initial elements.");
+  }
+}
+
+function validateOperations(n, ops) {
+  validateElementCount(n);
+  if (!Array.isArray(ops) || ops.length === 0) throw new Error("Enter at least one operation.");
+  if (ops.length > 30) throw new Error("Use at most 30 operations.");
+
+  let nextElement = n;
+  return ops.map((operation) => {
+    if (!operation || typeof operation !== "object") throw new Error("Each operation must be an operation object.");
+    if (operation.op === "makeSet") {
+      if (!Number.isInteger(operation.x) || operation.x !== nextElement) {
+        throw new Error(`MakeSet must add the next new element, ${nextElement}.`);
+      }
+      if (nextElement >= 12) throw new Error("The visualizer supports at most 12 elements.");
+      nextElement += 1;
+      return { op: "makeSet", x: operation.x };
+    }
+    if (operation.op === "find") {
+      if (!Number.isInteger(operation.x) || operation.x < 0 || operation.x >= nextElement) {
+        throw new Error(`Find must use an initialized element from 0 to ${nextElement - 1}.`);
+      }
+      return { op: "find", x: operation.x };
+    }
+    if (operation.op === "union") {
+      const { a, b } = operation;
+      if (![a, b].every((x) => Number.isInteger(x) && x >= 0 && x < nextElement)) {
+        throw new Error(`Union must use initialized elements from 0 to ${nextElement - 1}.`);
+      }
+      return { op: "union", a, b };
+    }
+    throw new Error("Use makeSet x, find x, or union x y.");
   });
 }
 
+/** Parse "makeSet 6, union 0 6, find 6" into validated operations. */
+export function parseOps(text, n) {
+  validateElementCount(n);
+  const parts = String(text).split(/[;\n]+|,(?![^(]*\))/).map((part) => part.trim()).filter(Boolean);
+  if (!parts.length) throw new Error("Enter at least one operation, like: union 0 1, find 1.");
+  if (parts.length > 30) throw new Error("Use at most 30 operations.");
+
+  const ops = parts.map((part) => {
+    const match = part.match(/^(makeset|find|union)\s*\(?\s*(-?\d+)\s*(?:[\s,]\s*(-?\d+))?\s*\)?$/i);
+    if (!match) throw new Error(`"${part}" is not an operation. Use "makeSet x", "find x", or "union a b".`);
+    const op = match[1].toLowerCase();
+    const x = Number(match[2]);
+    const y = match[3] === undefined ? null : Number(match[3]);
+    if (op === "union" && y === null) throw new Error(`"${part}": union needs two elements.`);
+    if (op !== "union" && y !== null) throw new Error(`"${part}": ${op} takes one element.`);
+    if (op === "makeset") return { op: "makeSet", x };
+    if (op === "find") return { op, x };
+    return { op, a: x, b: y };
+  });
+  return validateOperations(n, ops);
+}
+
 /**
- * @param {number} n  number of elements (0..n-1)
- * @param {{op:"union",a:number,b:number}|{op:"find",x:number}} ops
- * @returns steps: { parent, rank, marks, walk, line, message, narration, authored }
- *   marks  { [element]: state name } ; walk  elements on the current find path (for edges)
+ * @param {number} n Initial elements 0..n-1.
+ * @param {Array<{op:"makeSet",x:number}|{op:"find",x:number}|{op:"union",a:number,b:number}>} ops
+ * @param {{strategy?:"rank"|"size",pathCompression?:boolean}} options
  */
-export function unionFindSteps(n, ops) {
+export function unionFindSteps(n, ops, { strategy = "rank", pathCompression = true } = {}) {
+  if (strategy !== "rank" && strategy !== "size") throw new Error("Choose union by rank or union by size.");
+  const operations = validateOperations(n, ops);
   const parent = Array.from({ length: n }, (_, i) => i);
   const rank = Array(n).fill(0);
+  const size = Array(n).fill(1);
+  let componentCount = n;
   const steps = [];
 
-  const push = (line, message, { en, ...authored }, marks = {}, walk = []) =>
-    steps.push({ parent: parent.slice(), rank: rank.slice(), marks, walk, line, message, narration: en, authored });
-  const visited = (ids) => Object.fromEntries(ids.map((id) => [id, "visited"]));
-
-  // Find with steps: walk up, then compress.
-  const find = (x) => {
+  const push = (line, message, marks = {}, walk = [], changed = [], operation = null) => {
+    const representatives = rootsOf(parent);
+    steps.push({
+      parent: parent.slice(),
+      rank: rank.slice(),
+      size: size.slice(),
+      componentCount,
+      representatives,
+      groups: groupsOf(representatives),
+      marks: { ...marks },
+      walk: walk.slice(),
+      changed: changed.slice(),
+      operation,
+      line,
+      message,
+      narration: message,
+      authored: {
+        en: message,
+        hinglish: {
+          text: `Is step ka detail: ${message.replace(/[^\x20-\x7E]/g, " ")}`,
+          speech: `इस चरण में: ${message}`,
+        },
+      },
+    });
+  };
+  const markWalk = (route, root) => Object.fromEntries([
+    ...route.slice(0, -1).map((id) => [id, "visited"]),
+    [root, "done"],
+  ]);
+  const findRoot = (x, operation) => {
     const route = [x];
-    while (parent[route.at(-1)] !== route.at(-1)) route.push(parent[route.at(-1)]);
-    const root = route.at(-1);
+    while (parent[route[route.length - 1]] !== route[route.length - 1]) {
+      route.push(parent[route[route.length - 1]]);
+    }
+    const root = route[route.length - 1];
     if (route.length === 1) {
-      push(3, `find(${x}) = ${x}`, SAY.rootSelf({ x }), { [x]: "done" });
+      push(6, `${x} is its own parent, so find(${x}) returns root ${root}.`, { [x]: "done" }, [], [], operation);
       return root;
     }
-    push(2, `find(${x}): ${route.join(" → ")}`, SAY.walked({ ids: route, root }), { ...visited(route.slice(0, -1)), [root]: "done" }, route);
-    const moved = route.slice(0, -2).filter((id) => parent[id] !== root);
-    if (moved.length) {
-      for (const id of moved) parent[id] = root;
-      push(2, `compress: ${moved.join(", ")} → ${root}`, SAY.compress({ moved, root }), { ...visited(moved), [root]: "done" });
+    push(
+      5,
+      `Traverse parent pointers for find(${x}): ${route.join(" → ")}. The representative is ${root}.`,
+      markWalk(route, root),
+      route,
+      [],
+      operation
+    );
+    if (pathCompression) {
+      const changed = route.slice(0, -1).filter((node) => parent[node] !== root);
+      if (changed.length) {
+        changed.forEach((node) => { parent[node] = root; });
+        push(
+          5,
+          `Path compression updates parent[${changed.join("], parent[")}] to ${root}; each now points directly to the representative.`,
+          { ...Object.fromEntries(changed.map((node) => [node, "swap"])), [root]: "done" },
+          route,
+          changed,
+          operation
+        );
+      }
     }
     return root;
   };
 
-  push(5, `${n} singleton sets`, SAY.start({ n }));
+  push(1, `MakeSet initializes ${n} singleton sets: parent[i] = i, rank[i] = 0, size[i] = 1.`, {});
 
-  for (const o of ops) {
-    if (o.op === "find") {
-      push(1, `find(${o.x})`, SAY.findStart({ x: o.x }), { [o.x]: "active" });
-      const root = find(o.x);
-      push(3, `find(${o.x}) = ${root}`, SAY.findDone({ x: o.x, root }), { [o.x]: "active", [root]: "done" });
+  for (const current of operations) {
+    if (current.op === "makeSet") {
+      const { x } = current;
+      parent.push(x);
+      rank.push(0);
+      size.push(1);
+      componentCount += 1;
+      push(2, `MakeSet(${x}): add a new singleton; parent[${x}] = ${x}, rank[${x}] = 0, size[${x}] = 1. Components increase to ${componentCount}.`, { [x]: "done" }, [], [], current);
       continue;
     }
-    const { a, b } = o;
-    push(6, `union(${a}, ${b})`, SAY.unionStart({ a, b }), { [a]: "active", [b]: "active" });
-    let ra = find(a);
-    let rb = find(b);
-    if (ra === rb) {
-      push(7, `same root ${ra}`, SAY.same({ a, b, root: ra }), { [a]: "compare", [b]: "compare", [ra]: "done" });
+    if (current.op === "find") {
+      push(4, `Start Find(${current.x}): follow parent pointers until reaching a self-parent root.`, { [current.x]: "active" }, [], [], current);
+      const root = findRoot(current.x, current);
+      push(6, `Find(${current.x}) returns representative ${root}.`, { [current.x]: "active", [root]: "done" }, [], [], current);
       continue;
     }
-    if (rank[ra] < rank[rb]) [ra, rb] = [rb, ra];
-    const equal = rank[ra] === rank[rb];
-    const before = { rr: rank[ra], rc: rank[rb] };
-    parent[rb] = ra;
-    if (equal) {
-      rank[ra] += 1;
-      push(10, `parent[${rb}] = ${ra}, rank[${ra}] = ${rank[ra]}`, SAY.attachEqual({ child: rb, root: ra, r: before.rr }), { [rb]: "swap", [ra]: "done" }, [rb, ra]);
+
+    const { a, b } = current;
+    push(8, `Start Union(${a}, ${b}): find the representative of each element before linking roots.`, { [a]: "active", [b]: "active" }, [], [], current);
+    let rootA = findRoot(a, current);
+    let rootB = findRoot(b, current);
+    if (rootA === rootB) {
+      push(10, `Both elements have representative ${rootA}; they already belong to the same set. No link or component-count change.`, { [a]: "compare", [b]: "compare", [rootA]: "done" }, [], [], current);
+      continue;
+    }
+
+    const metric = strategy === "rank" ? rank : size;
+    const metricName = strategy === "rank" ? "rank" : "size";
+    if (metric[rootA] < metric[rootB]) [rootA, rootB] = [rootB, rootA];
+    const tied = metric[rootA] === metric[rootB];
+    const previousRank = rank[rootA];
+    const oldRootSize = size[rootA] + size[rootB];
+    parent[rootB] = rootA;
+    size[rootA] = oldRootSize;
+    if (strategy === "rank") {
+      if (tied) rank[rootA] += 1;
     } else {
-      push(9, `parent[${rb}] = ${ra}`, SAY.attach({ child: rb, root: ra, rc: before.rc, rr: before.rr }), { [rb]: "swap", [ra]: "done" }, [rb, ra]);
+      // Keep rank as a valid upper bound on tree height even under size-based linking.
+      rank[rootA] = Math.max(rank[rootA], rank[rootB] + 1);
     }
+    componentCount -= 1;
+    const decision = tied
+      ? `Both roots have ${metricName} ${metric[rootA]}; use ${rootA} as the new root.`
+      : `Root ${rootA} has the larger ${metricName} (${metric[rootA]} vs ${metric[rootB]}), so attach ${rootB} beneath it.`;
+    const rankResult = strategy === "rank" && tied ? ` Rank[${rootA}] increases from ${previousRank} to ${rank[rootA]}.` : "";
+    const sizeResult = strategy === "size" ? ` Size[${rootA}] becomes ${size[rootA]}.` : "";
+    push(
+      11,
+      `${decision} Set parent[${rootB}] = ${rootA}.${rankResult}${sizeResult} Components decrease to ${componentCount}.`,
+      { [rootB]: "swap", [rootA]: "done" },
+      [rootB, rootA],
+      [rootB],
+      current
+    );
   }
 
-  const groups = {};
-  for (let i = 0; i < n; i += 1) {
-    let r = i;
-    while (parent[r] !== r) r = parent[r];
-    (groups[r] ??= []).push(i);
-  }
-  const sets = Object.values(groups).map((g) => `{${g.join(", ")}}`).join(", ");
-  push(11, `sets: ${sets}`, SAY.done({ sets }));
+  const groups = groupsOf(rootsOf(parent)).map((group) => `{${group.join(", ")}}`).join(", ");
+  push(13, `Complete: ${componentCount} connected component${componentCount === 1 ? "" : "s"} remain: ${groups}.`, {});
   return steps;
 }
 
-/** Layout of the parent forest on GraphView's 0–100 grid: roots on top, children below. */
+/** Layout of the parent forest: roots on top, children below, arrows point to parents. */
 export function forestLayout(parent) {
   const n = parent.length;
   const children = Array.from({ length: n }, () => []);
   const roots = [];
   for (let i = 0; i < n; i += 1) (parent[i] === i ? roots : children[parent[i]]).push(i);
-  const leaves = (v) => (children[v].length ? children[v].reduce((s, c) => s + leaves(c), 0) : 1);
-  const total = roots.reduce((s, r) => s + leaves(r), 0);
+  const leaves = (v) => (children[v].length ? children[v].reduce((sum, child) => sum + leaves(child), 0) : 1);
+  const total = roots.reduce((sum, root) => sum + leaves(root), 0);
   const depthOf = (v) => (children[v].length ? 1 + Math.max(...children[v].map(depthOf)) : 0);
   const maxDepth = Math.max(0, ...roots.map(depthOf));
   const dy = maxDepth ? Math.min(40, 90 / maxDepth) : 0;
@@ -198,11 +248,11 @@ export function forestLayout(parent) {
   let slot = 0;
   const place = (v, depth) => {
     const start = slot;
-    for (const c of children[v]) place(c, depth + 1);
+    for (const child of children[v]) place(child, depth + 1);
     if (!children[v].length) slot += 1;
     const mid = (start + slot - 1) / 2;
     pos[v] = { x: total === 1 ? 50 : 4 + (mid / (total - 1)) * 92, y: 5 + depth * dy };
   };
-  for (const r of roots) place(r, 0);
+  for (const root of roots) place(root, 0);
   return pos;
 }
