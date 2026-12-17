@@ -38,8 +38,12 @@ export default {
     "lc-1584": { title: "Min Cost to Connect All Points", platform: "LeetCode", url: "https://leetcode.com/problems/min-cost-to-connect-all-points/", difficulty: "Medium" },
     "lc-1697": { title: "Checking Existence of Edge Length Limited Paths", platform: "LeetCode", url: "https://leetcode.com/problems/checking-existence-of-edge-length-limited-paths/", difficulty: "Hard" },
     "lc-1489": { title: "Find Critical and Pseudo-Critical Edges in Minimum Spanning Tree", platform: "LeetCode", url: "https://leetcode.com/problems/find-critical-and-pseudo-critical-edges-in-minimum-spanning-tree/", difficulty: "Hard" },
+    "gfg-floyd-warshall": { title: "Floyd Warshall", platform: "GeeksforGeeks", url: "https://www.geeksforgeeks.org/problems/implementing-floyd-warshall2042/1", difficulty: "Medium" },
+    "lc-1334": { title: "Find the City With the Smallest Number of Neighbors at a Threshold Distance", platform: "LeetCode", url: "https://leetcode.com/problems/find-the-city-with-the-smallest-number-of-neighbors-at-a-threshold-distance/", difficulty: "Medium" },
+    "lc-399": { title: "Evaluate Division", platform: "LeetCode", url: "https://leetcode.com/problems/evaluate-division/", difficulty: "Medium" },
+    "lc-2976": { title: "Minimum Cost to Convert String I", platform: "LeetCode", url: "https://leetcode.com/problems/minimum-cost-to-convert-string-i/", difficulty: "Medium" },
   },
-  important: ["lc-200", "lc-994", "lc-1091", "lc-547", "lc-133", "lc-127", "lc-207", "lc-210", "lc-684", "lc-743", "lc-1584"],
+  important: ["lc-200", "lc-994", "lc-1091", "lc-547", "lc-133", "lc-127", "lc-207", "lc-210", "lc-684", "lc-743", "lc-1584", "lc-1334"],
   sections: [
     { algorithmId: "bfs", problems: ["lc-1971", "lc-200", "lc-994", "lc-542", "lc-1091", "lc-127"] },
     { algorithmId: "dfs", problems: ["lc-733", "lc-1971", "lc-200", "lc-547", "lc-695", "lc-797", "lc-133"] },
@@ -47,5 +51,6 @@ export default {
     { algorithmId: "union-find", problems: ["lc-547", "lc-684", "lc-990", "lc-1319", "lc-721"] },
     { algorithmId: "dijkstra", problems: ["gfg-dijkstra", "lc-743", "lc-1631", "lc-1514", "lc-787", "lc-1976"] },
     { algorithmId: "kruskal-mst", problems: ["gfg-minimum-spanning-tree", "lc-1584", "lc-1319", "lc-1697", "lc-1489"] },
+    { algorithmId: "floyd-warshall", problems: ["gfg-floyd-warshall", "lc-1334", "lc-1462", "lc-399", "lc-2976", "lc-743"] },
   ],
 };
