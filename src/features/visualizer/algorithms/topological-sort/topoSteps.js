@@ -39,6 +39,19 @@ export const GRAPHS = {
     ],
     edges: [["A", "B"], ["B", "C"], ["C", "D"], ["D", "B"], ["A", "E"]].map(([from, to]) => ({ from, to })),
   },
+  disconnected: {
+    label: "Disconnected DAG",
+    nodes: [
+      { id: "A", x: 6, y: 22 },
+      { id: "B", x: 34, y: 22 },
+      { id: "C", x: 62, y: 22 },
+      { id: "D", x: 90, y: 22 },
+      { id: "E", x: 20, y: 78 },
+      { id: "F", x: 48, y: 78 },
+      { id: "G", x: 76, y: 78 },
+    ],
+    edges: [["A", "C"], ["B", "C"], ["C", "D"], ["E", "F"], ["F", "G"]].map(([from, to]) => ({ from, to })),
+  },
 };
 
 export const CODE = {
@@ -53,6 +66,23 @@ export const CODE = {
   9: "  if (order.size() < n) return {};  // a cycle: no valid order",
   10: "  return order;",
   11: "}",
+};
+
+export const DFS_CODE = {
+  1: "function dfs(node) {",
+  2: "  state[node] = visiting;",
+  3: "  stack.push(node);",
+  4: "  for (neighbor : adj[node]) {",
+  5: "    if (state[neighbor] == unvisited) dfs(neighbor);",
+  6: "    else if (state[neighbor] == visiting) cycle = true;",
+  7: "  }",
+  8: "  state[node] = visited;",
+  9: "  finish.push(node);",
+  10: "  stack.pop();",
+  11: "}",
+  12: "for (node : nodes) if (unvisited) dfs(node);",
+  13: "if (cycle) no topological order;",
+  14: "else reverse(finish);",
 };
 
 const t = (en, text, speech) => ({ en, hinglish: { text, speech } });
@@ -191,6 +221,115 @@ export function topoSteps(graph) {
     push(9, `cycle among ${cycle.join(" ")}`, SAY.cycle({ order, left: cycle }));
   } else {
     push(10, `order: ${order.join(" ")}`, SAY.done({ order, n: ids.length }));
+  }
+  return steps;
+}
+
+/**
+ * DFS-based topological sort steps. The recursive call stack is represented explicitly
+ * as stack frames, and finish order is reversed for the topological result.
+ */
+export function dfsTopoSteps(graph) {
+  const adj = outEdges(graph);
+  const ids = graph.nodes.map((n) => n.id);
+  const state = Object.fromEntries(ids.map((id) => [id, 0]));
+  const stack = [];
+  const finishOrder = [];
+  const steps = [];
+  let cycle = [];
+  let checking = null;
+  let hasCycle = false;
+
+  const narration = (en, text, speech) => ({
+    en,
+    hinglish: { text, speech },
+  });
+  const push = (line, message, say, extra = {}) => {
+    steps.push({
+      indeg: null,
+      queue: [],
+      stack: stack.slice(),
+      order: extra.order ?? [],
+      finishOrder: finishOrder.slice(),
+      states: { ...state },
+      current: extra.current ?? null,
+      checking,
+      removed: extra.removed ?? [],
+      cycle: cycle.slice(),
+      line,
+      message,
+      narration: say.en,
+      authored: { hinglish: say.hinglish },
+      finished: extra.finished ?? false,
+      possible: extra.possible,
+    });
+  };
+
+  push(12, "visit unvisited components", narration(
+    "Run DFS for every unvisited node so disconnected components are also explored.",
+    "Har unvisited node ke liye DFS chalao taaki disconnected components bhi explore hon.",
+    "हर अनविज़िटेड नोड के लिए डीएफ़एस चलाओ ताकि डिस्कनेक्टेड कंपोनेंट्स भी एक्सप्लोर हों।"
+  ));
+
+  const visit = (node) => {
+    state[node] = 1;
+    stack.push(node);
+    push(2, `mark ${node} visiting`, narration(
+      `Mark ${node} visiting and push it onto the recursive call stack.`,
+      `${node} ko visiting mark karo aur recursive call stack mein push karo.`,
+      `${node} को विज़िटिंग मार्क करो और रिकर्सिव कॉल स्टैक में पुश करो।`
+    ), { current: node });
+
+    for (const neighbor of adj[node]) {
+      checking = neighbor;
+      push(4, `inspect edge ${node} → ${neighbor}`, narration(
+        `Inspect directed edge ${node} to ${neighbor}.`,
+        `Directed edge ${node} se ${neighbor} dekho.`,
+        `डायरेक्टेड एज ${node} से ${neighbor} देखो।`
+      ), { current: node });
+      if (state[neighbor] === 0) {
+        visit(neighbor);
+        checking = null;
+      } else if (state[neighbor] === 1) {
+        hasCycle = true;
+        if (!cycle.includes(neighbor)) cycle.push(neighbor);
+        push(6, `back edge ${node} → ${neighbor} detected`, narration(
+          `A back edge ${node} to visiting node ${neighbor} proves that a cycle exists.`,
+          `${node} se visiting node ${neighbor} tak back edge mili; cycle ka proof hai.`,
+          `${node} से विज़िटिंग नोड ${neighbor} तक बैक एज मिली; साइकल का प्रमाण है।`
+        ), { current: node });
+        checking = null;
+      }
+    }
+
+    state[node] = 2;
+    finishOrder.push(node);
+    stack.pop();
+    push(9, `finish ${node}; add it to finish order`, narration(
+      `Finish ${node}, mark it visited, and append it to the DFS finish order.`,
+      `${node} finish karo, visited mark karo, aur DFS finish order mein append karo.`,
+      `${node} फ़िनिश करो, विज़िटेड मार्क करो, और डीएफ़एस फ़िनिश ऑर्डर में जोड़ो।`
+    ), { current: node });
+  };
+
+  for (const id of ids) {
+    if (state[id] === 0) visit(id);
+  }
+
+  checking = null;
+  if (hasCycle) {
+    push(13, `cycle detected: ${cycle.join(", ")}`, narration(
+      `A cycle was detected, so no topological order is possible.`,
+      `Cycle detect hui, isliye koi topological order possible nahi hai.`,
+      `साइकल डिटेक्ट हुई, इसलिए कोई टोपोलॉजिकल ऑर्डर संभव नहीं है।`
+    ), { finished: true, possible: false });
+  } else {
+    const order = finishOrder.slice().reverse();
+    push(14, `reverse finish order: ${order.join(", ")}`, narration(
+      `Reverse the DFS finish order to construct the topological order: ${order.join(", ")}.`,
+      `DFS finish order ko reverse karo: ${order.join(", ")}.`,
+      `डीएफ़एस फ़िनिश ऑर्डर को रिवर्स करो: ${order.join(", ")}।`
+    ), { order, finished: true, possible: true });
   }
   return steps;
 }
