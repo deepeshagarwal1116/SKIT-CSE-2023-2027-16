@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 
-import { CODE, GRAPHS, outEdges, topoSteps } from "./topoSteps.js";
+import { CODE, DFS_CODE, GRAPHS, dfsTopoSteps, outEdges, topoSteps } from "./topoSteps.js";
 import { checkNarration } from "../stepChecks.js";
 
 const isTopological = (graph, order) => {
@@ -56,4 +56,21 @@ test("the example graphs are consistent", () => {
 
 test("every step has a code line and narration in English and Hinglish", () => {
   for (const g of Object.values(GRAPHS)) checkNarration(topoSteps(g), CODE);
+});
+
+test("DFS produces a valid topological order for DAGs and handles disconnected components", () => {
+  for (const key of ["courses", "chain", "disconnected"]) {
+    const g = GRAPHS[key];
+    const last = dfsTopoSteps(g).at(-1);
+    assert.equal(last.possible, true, key);
+    assert.equal(last.order.length, g.nodes.length, key);
+    assert.ok(isTopological(g, last.order), key);
+  }
+});
+
+test("DFS detects cycles and every DFS step has valid narration", () => {
+  const steps = dfsTopoSteps(GRAPHS.cycle);
+  assert.equal(steps.at(-1).possible, false);
+  assert.ok(steps.at(-1).cycle.length > 0);
+  checkNarration(steps, DFS_CODE);
 });
