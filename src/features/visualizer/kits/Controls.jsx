@@ -5,7 +5,7 @@ import { Loader2, Play, Shuffle } from "lucide-react";
 // the same: <Field>, <SelectField>, <RunButton>, <ErrorText>, <Stat>.
 
 const inputClass =
-  "mt-1 rounded-xl border border-gray-800 bg-gray-950 px-3 py-2 text-sm text-gray-200 outline-none focus:border-cyan-500";
+  "theme-input mt-1 rounded-xl border border-gray-800 bg-gray-950 px-3 py-2 text-sm text-gray-200 outline-none focus:border-cyan-500";
 
 export function Field({ label, value, onChange, width = "w-64", ...props }) {
   return (
@@ -20,7 +20,7 @@ export function SelectField({ label, value, onChange, options }) {
   return (
     <label className="flex flex-col text-xs text-gray-400">
       {label}
-      <select value={value} onChange={(e) => onChange(e.target.value)} className={`${inputClass} cursor-pointer`}>
+      <select value={value} onChange={(e) => onChange(e.target.value)} className={`${inputClass} cursor-pointer`} aria-label={label}>
         {options.map((o) => (
           <option key={o.value} value={o.value} className="bg-gray-900">
             {o.label}
@@ -38,6 +38,7 @@ export function RunButton({ onRun, busy, onRandom }) {
       <button
         onClick={onRun}
         disabled={busy}
+        aria-busy={busy || undefined}
         className="inline-flex items-center gap-2 rounded-xl bg-cyan-600 px-4 py-2 text-sm font-bold text-white hover:bg-cyan-700 cursor-pointer disabled:cursor-progress disabled:opacity-70"
       >
         {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />} Run

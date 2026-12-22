@@ -57,7 +57,7 @@ export default function VisualizerLayout({
     <div className="px-4 py-8 max-w-7xl mx-auto relative z-10">
       {/* Header */}
       <header className="relative z-10 mb-8 text-center animate-fade-in-up">
-        <h1 className="text-4xl sm:text-5xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-cyan-300 via-blue-400 to-cyan-300">
+        <h1 className="visualizer-title text-4xl sm:text-5xl font-extrabold bg-clip-text text-transparent bg-gradient-to-r from-cyan-300 via-blue-400 to-cyan-300">
           {title}
         </h1>
         <p className="text-gray-400 mt-3 text-base max-w-2xl mx-auto">
