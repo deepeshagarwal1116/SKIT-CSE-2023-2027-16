@@ -25,7 +25,7 @@ export default function AppLayout() {
           <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-pink-500/10 rounded-full blur-3xl animate-pulse-slow" />
         </div>
 
-        <header className="relative z-20 border-b border-gray-800">
+        <header className="app-header relative z-20 border-b border-gray-800">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
             <div className="flex items-center gap-4">
               <NavLink to="/" className="flex items-center gap-2">

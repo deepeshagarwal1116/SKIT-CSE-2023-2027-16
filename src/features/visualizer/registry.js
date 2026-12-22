@@ -93,6 +93,7 @@ const VISUALIZERS = {
   "longest-increasing-subsequence": lazy(() => import("./algorithms/longest-increasing-subsequence/LisVisualizer")), // ArrayBoxes + dp
   "edit-distance": lazy(() => import("./algorithms/edit-distance/EditDistanceVisualizer")), // GridTable
   "gcd-euclid": lazy(() => import("./algorithms/gcd-euclid/GcdVisualizer")), // GridTable B
+  "hash-table": lazy(() => import("./algorithms/hash-table/HashTableVisualizer")), // GridTable
 };
 
 export const getVisualizer = (algorithmId) => VISUALIZERS[algorithmId] ?? null;
