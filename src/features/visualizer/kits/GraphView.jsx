@@ -24,6 +24,8 @@ export default function GraphView({
   stateOf = () => "default",
   edgeStateOf = () => "default",
   captionOf = () => null,
+  nodeStyleOf = () => null,
+  edgeStyleOf = () => null,
 }) {
   const pos = Object.fromEntries(nodes.map((n) => [n.id, { x: 30 + n.x * SCALE_X, y: 30 + n.y * SCALE_Y }]));
 
@@ -51,7 +53,7 @@ export default function GraphView({
               y2={b.y - uy * (R + (directed ? 4 : 0))}
               strokeWidth={state === "default" ? 2 : 3.5}
               markerEnd={directed ? "url(#graph-arrow)" : undefined}
-              className={`${pick(SVG_EDGE, state)} transition-all duration-300`}
+              className={`${edgeStyleOf(e) ?? pick(SVG_EDGE, state)} transition-all duration-300`}
             />
             {e.weight !== undefined && (
               <text x={(a.x + b.x) / 2} y={(a.y + b.y) / 2 - 6} textAnchor="middle" className="fill-current text-[12px] font-bold text-gray-400">
@@ -67,10 +69,11 @@ export default function GraphView({
         const c = pick(SVG_NODE, state);
         const { x, y } = pos[n.id];
         const caption = captionOf(n.id);
+        const customStyle = nodeStyleOf(n.id);
         return (
           <g key={n.id} data-kit-state={state}>
-            <circle cx={x} cy={y} r={R} strokeWidth="2.5" className={`${c.shape} transition-all duration-300`} />
-            <text x={x} y={y + 5} textAnchor="middle" className={`fill-current text-sm font-bold ${c.text}`}>
+            <circle cx={x} cy={y} r={R} strokeWidth="2.5" className={`${customStyle ?? c.shape} transition-all duration-300`} />
+            <text x={x} y={y + 5} textAnchor="middle" className={`fill-current text-sm font-bold ${customStyle ? "text-gray-950" : c.text}`}>
               {n.label ?? n.id}
             </text>
             {caption !== null && caption !== undefined && (

@@ -62,14 +62,14 @@ const SAY = {
       speech: `एस्टिमेटेड पोजिशन पर ${value} है, जो टारगेट के बराबर है। टारगेट इंडेक्स ${pos} पर मिल गया।`,
     },
   }),
-  goRight: ({ pos, value, target, next }) => ({
+  goRight: ({ value, target, next }) => ({
     en: `${value} is smaller than ${target}, so the target must be to the right. Low moves to index ${next}.`,
     hinglish: {
       text: `${value}, ${target} se chhota hai, isliye target right mein hoga. Low ab index ${next} par jayega.`,
       speech: `${value}, ${target} से छोटा है, इसलिए टारगेट राइट में होगा। लो अब इंडेक्स ${next} पर जाएगा।`,
     },
   }),
-  goLeft: ({ pos, value, target, next }) => ({
+  goLeft: ({ value, target, next }) => ({
     en: `${value} is greater than ${target}, so the target must be to the left. High moves to index ${next}.`,
     hinglish: {
       text: `${value}, ${target} se bada hai, isliye target left mein hoga. High ab index ${next} par jayega.`,

@@ -82,6 +82,7 @@ const VISUALIZERS = {
   bfs: lazy(() => import("./algorithms/bfs/BfsVisualizer")), // GraphView
   dfs: lazy(() => import("./algorithms/dfs/DfsVisualizer")), // GraphView + CallStack, same graph as BFS
   "topological-sort": lazy(() => import("./algorithms/topological-sort/TopoSortVisualizer")), // GraphView (directed), Kahn with in-degrees
+  "strongly-connected-components": lazy(() => import("./algorithms/strongly-connected-components/KosarajuVisualizer")), // GraphView (directed), Kosaraju two-pass DFS
   "union-find": lazy(() => import("./algorithms/union-find/UnionFindVisualizer")), // GraphView forest + ArrayBoxes parent[]
   dijkstra: lazy(() => import("./algorithms/dijkstra/DijkstraVisualizer")), // GraphView + min-priority queue
   "kruskal-mst": lazy(() => import("./algorithms/kruskal-mst/KruskalVisualizer")), // GraphView (weighted) + sorted edge list, Union-Find roots as captions
