@@ -46,6 +46,7 @@ import mergeKSortedLists from "./merge-k-sorted-lists.js";
 import bfs from "./bfs.js";
 import dfs from "./dfs.js";
 import topologicalSort from "./topological-sort.js";
+import stronglyConnectedComponents from "./strongly-connected-components.js";
 import unionFind from "./union-find.js";
 import palindromeCheck from "./palindrome-check.js";
 import stackOperations from "./stack-operations.js";
@@ -130,6 +131,7 @@ export const QUIZ_BANKS = [
   bfs,
   dfs,
   topologicalSort,
+  stronglyConnectedComponents,
   unionFind,
   palindromeCheck,
   stackOperations,

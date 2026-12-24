@@ -43,7 +43,7 @@ const SAY = {
       speech: `इंडेक्स ${prev} से इंडेक्स ${blockEnd} तक के ब्लॉक का एंडपॉइंट ${value} है। इस एंडपॉइंट को टारगेट ${target} से कम्पेयर करें।`,
     },
   }),
-  jump: ({ prev, nextBlock, nextEnd }) => ({
+  jump: ({ prev, nextEnd }) => ({
     en: `The endpoint is before the target, so skip this block. The next block starts at index ${prev} and its new endpoint is index ${nextEnd}.`,
     hinglish: {
       text: `Endpoint target se pehle hai, isliye block skip karein. Agla block index ${prev} se shuru hoga aur endpoint index ${nextEnd} par hoga.`,
@@ -136,7 +136,7 @@ export function jumpSearchSteps(array, target) {
     push(
       5,
       `jump to block [${prev}, ${Math.min(block, array.length) - 1}]`,
-      SAY.jump({ prev, nextBlock: block, nextEnd: Math.min(block, array.length) - 1 }),
+      SAY.jump({ prev, nextEnd: Math.min(block, array.length) - 1 }),
       { blockEnd: Math.min(block, array.length) - 1, jumpedEndpoints: [...jumpedEndpoints] }
     );
   }

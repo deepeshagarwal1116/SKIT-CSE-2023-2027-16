@@ -187,6 +187,7 @@ export const CURRICULUM = [
       algo("bfs", "Breadth-First Search", "Medium", "Explore a graph level by level with a queue."),
       algo("dfs", "Depth-First Search", "Medium", "Explore as deep as possible before backtracking."),
       algo("topological-sort", "Topological Sort", "Medium", "Order the nodes of a DAG so every edge points forward."),
+      algo("strongly-connected-components", "Strongly Connected Components (Kosaraju)", "Hard", "Find SCCs with two DFS passes and a reversed graph."),
       algo("union-find", "Union-Find (Disjoint Set)", "Medium", "Create sets and track connected components with path compression, union by rank, or union by size."),
       algo("dijkstra", "Dijkstra's Algorithm", "Hard", "Find shortest paths from a source with a min-priority queue and non-negative weighted edges."),
       algo("kruskal-mst", "Kruskal's MST", "Hard", "Build a minimum spanning tree by adding the cheapest safe edges."),
