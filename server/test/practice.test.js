@@ -206,6 +206,16 @@ test("topics without questions return empty lists", () => {
   assert.ok(totalProblems() >= 13);
 });
 
+test("Frequency Counting practice lists direct and duplicate-count applications", () => {
+  const hashing = PRACTICE_TOPICS.find((topic) => topic.topicId === "hashing");
+  const frequencyCounting = hashing.sections.find((section) => section.algorithmId === "frequency-counting");
+  const problems = frequencyCounting.problems.map((id) => hashing.problems[id]);
+
+  assert.deepEqual(frequencyCounting.problems, ["lc-1", "lc-49"]);
+  assert.deepEqual(problems.map((problem) => problem.title), ["Two Sum", "Group Anagrams"]);
+  assert.ok(problems.every((problem) => /^https:\/\//.test(problem.url)));
+});
+
 test("Searching practice covers every curriculum algorithm and has an Important list", () => {
   const searching = PRACTICE_TOPICS.find((topic) => topic.topicId === "searching");
   const searchingAlgorithms = CURRICULUM.find((topic) => topic.id === "searching").algorithms;

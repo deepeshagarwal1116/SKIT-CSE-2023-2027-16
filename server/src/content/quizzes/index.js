@@ -87,6 +87,7 @@ import knapsack01 from "./knapsack-01.js";
 import longestIncreasingSubsequence from "./longest-increasing-subsequence.js";
 import editDistance from "./edit-distance.js";
 import hashTable from "./hash-table.js";
+import frequencyCounting from "./frequency-counting.js";
 export const QUIZ_BANKS = [
   classicBinarySearch,
   lowerUpperBound,
@@ -172,4 +173,5 @@ export const QUIZ_BANKS = [
   longestIncreasingSubsequence,
   editDistance,
   hashTable,
+  frequencyCounting,
 ];
