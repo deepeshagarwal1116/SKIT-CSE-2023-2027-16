@@ -128,7 +128,7 @@ test("LIS and Edit Distance DP algorithms have complete quiz banks", () => {
 });
 
 test("Hashing algorithm quizzes are available", () => {
-  for (const quizId of ["hash-table", "frequency-counting"]) {
+  for (const quizId of ["hash-table", "frequency-counting", "separate-chaining"]) {
     const quiz = listQuizzes().find((item) => item.quizId === quizId);
     assert.equal(quiz.questionCount, 15, `${quizId}: question count`);
     assert.equal(quiz.questionsPerAttempt, 5, `${quizId}: questions per attempt`);

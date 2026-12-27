@@ -216,6 +216,16 @@ test("Frequency Counting practice lists direct and duplicate-count applications"
   assert.ok(problems.every((problem) => /^https:\/\//.test(problem.url)));
 });
 
+test("Separate Chaining practice lists hash-set and collision applications", () => {
+  const hashing = PRACTICE_TOPICS.find((topic) => topic.topicId === "hashing");
+  const separateChaining = hashing.sections.find((section) => section.algorithmId === "separate-chaining");
+  const problems = separateChaining.problems.map((id) => hashing.problems[id]);
+
+  assert.deepEqual(separateChaining.problems, ["lc-705", "lc-706", "lc-49"]);
+  assert.deepEqual(problems.map((problem) => problem.title), ["Design HashSet", "Design HashMap", "Group Anagrams"]);
+  assert.ok(problems.every((problem) => /^https:\/\//.test(problem.url)));
+});
+
 test("Searching practice covers every curriculum algorithm and has an Important list", () => {
   const searching = PRACTICE_TOPICS.find((topic) => topic.topicId === "searching");
   const searchingAlgorithms = CURRICULUM.find((topic) => topic.id === "searching").algorithms;
