@@ -95,6 +95,8 @@ const VISUALIZERS = {
   "edit-distance": lazy(() => import("./algorithms/edit-distance/EditDistanceVisualizer")), // GridTable
   "gcd-euclid": lazy(() => import("./algorithms/gcd-euclid/GcdVisualizer")), // GridTable B
   "hash-table": lazy(() => import("./algorithms/hash-table/HashTableVisualizer")), // GridTable
+  "frequency-counting": lazy(() => import("./algorithms/frequency-counting/FrequencyCountingVisualizer")), // GridTable
+  "separate-chaining": lazy(() => import("./algorithms/separate-chaining/SeparateChainingVisualizer")), // GridTable + LinkedListView
 };
 
 export const getVisualizer = (algorithmId) => VISUALIZERS[algorithmId] ?? null;

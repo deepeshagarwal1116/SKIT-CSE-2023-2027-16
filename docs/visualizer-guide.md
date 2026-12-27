@@ -38,6 +38,12 @@ Kadane's Algorithm tracks the best subarray ending at the current index and the 
 including the range bounds; initializing from the first value correctly handles all-negative input.
 Boyer–Moore Majority Vote visualizes cancellation to select a candidate, then verifies its actual
 frequency in a second pass so inputs without a strict majority return no result.
+Frequency Counting scans the input once and maintains a hash map of distinct values and their
+counts, then scans the map to find the highest frequency; ties keep whichever value is encountered
+first in the map.
+Separate Chaining uses a GridTable of seven bucket heads and LinkedListView chains. Its demo
+supports insert, search, and delete, keeps colliding keys in the same bucket, and rejects duplicate
+insertions. Deletion unlinks the matching node; miss and duplicate operations leave table state unchanged.
 
 ## 2. Copy the example folder
 
