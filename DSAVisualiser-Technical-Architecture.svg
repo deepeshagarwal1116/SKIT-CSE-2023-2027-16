@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" fill="#fdfdfd"/>
+
+  <text x="58" y="92" font-family="Arial, Helvetica, sans-serif" font-size="58" fill="#202124">
+    DSAVisualiser: Technical Architecture
+  </text>
+
+  <g font-family="Arial, Helvetica, sans-serif">
+    <g>
+      <path d="M78 210 H610 L680 275 L610 340 H78 Z" fill="#4e66a0"/>
+      <text x="110" y="283" font-size="23" fill="#ffffff">
+        Frontend: React, Vite, Tailwind CSS
+      </text>
+    </g>
+
+    <g>
+      <path d="M78 385 H610 L680 450 L610 515 H78 Z" fill="#596fa8"/>
+      <text x="110" y="458" font-size="23" fill="#ffffff">
+        Backend: Node.js, Express, Zod, JWT
+      </text>
+    </g>
+
+    <g>
+      <path d="M78 560 H610 L680 625 L610 690 H78 Z" fill="#747fb5"/>
+      <text x="110" y="633" font-size="23" fill="#ffffff">
+        Database: MongoDB Atlas, Mongoose
+      </text>
+    </g>
+  </g>
+
+  <g font-family="Arial, Helvetica, sans-serif" fill="#202124">
+    <g>
+      <text x="820" y="162" font-size="32">Frontend</text>
+      <foreignObject x="820" y="192" width="700" height="145">
+        <div xmlns="http://www.w3.org/1999/xhtml"
+             style="font-family:Arial,Helvetica,sans-serif;font-size:24px;line-height:1.42;color:#202124;">
+          React 19 with Vite for build tooling, Tailwind CSS 4 for styling,
+          and React Router for client-side navigation—delivering a fast,
+          responsive, feature-based user interface.
+        </div>
+      </foreignObject>
+    </g>
+
+    <g>
+      <text x="820" y="376" font-size="32">Backend</text>
+      <foreignObject x="820" y="406" width="700" height="145">
+        <div xmlns="http://www.w3.org/1999/xhtml"
+             style="font-family:Arial,Helvetica,sans-serif;font-size:24px;line-height:1.42;color:#202124;">
+          Node.js 20+ with Express 5, Zod request validation, and JWT-based
+          authentication for secure REST API communication and session
+          management.
+        </div>
+      </foreignObject>
+    </g>
+
+    <g>
+      <text x="820" y="590" font-size="32">Database</text>
+      <foreignObject x="820" y="620" width="700" height="145">
+        <div xmlns="http://www.w3.org/1999/xhtml"
+             style="font-family:Arial,Helvetica,sans-serif;font-size:24px;line-height:1.42;color:#202124;">
+          MongoDB Atlas with Mongoose ODM for flexible document storage of
+          users, quiz attempts, exam attempts, submissions, and user progress.
+        </div>
+      </foreignObject>
+    </g>
+
+    <text x="820" y="790" font-size="23" fill="#536ca3">
+      Architecture Flow: React Frontend → Express REST API → MongoDB Atlas
+    </text>
+  </g>
+</svg>

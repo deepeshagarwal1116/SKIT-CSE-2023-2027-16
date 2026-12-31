@@ -109,3 +109,7 @@ export function stopSpeaking() {
   current = null;
   window.speechSynthesis.cancel();
 }
+
+export function pauseSpeaking() {
+  if (speechSupported() && current) window.speechSynthesis.pause();
+}
