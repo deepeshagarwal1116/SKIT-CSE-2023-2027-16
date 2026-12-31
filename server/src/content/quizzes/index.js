@@ -35,6 +35,7 @@ import dijkstra from "./dijkstra.js";
 import kruskalMst from "./kruskal-mst.js";
 import floydWarshall from "./floyd-warshall.js";
 import gridBfs from "./grid-bfs.js";
+import bellmanFord from "./bellman-ford.js";
 import treeTraversals from "./tree-traversals.js";
 import levelOrderTraversal from "./level-order-traversal.js";
 import bstOperations from "./bst-operations.js";
@@ -120,6 +121,7 @@ export const QUIZ_BANKS = [
   kruskalMst,
   floydWarshall,
   gridBfs,
+  bellmanFord,
   treeTraversals,
   levelOrderTraversal,
   factorialFibonacci,
