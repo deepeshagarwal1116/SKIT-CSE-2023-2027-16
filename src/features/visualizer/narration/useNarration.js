@@ -109,9 +109,17 @@ export function useNarration(visualizer) {
   // Re-translate what is on screen when the language changes.
   const previousLanguage = useRef(language);
   useEffect(() => {
-    if (previousLanguage.current === language) return;
+    if (previousLanguage.current === language) return undefined;
     previousLanguage.current = language;
-    if (isLoaded && history.length) prepare(history, language).then(replaceHistory);
+    if (!isLoaded || !history.length) return undefined;
+    // A long lesson can take a while: drop the answer if the language has changed again.
+    let latest = true;
+    prepare(history, language).then((steps) => {
+      if (latest) replaceHistory(steps);
+    });
+    return () => {
+      latest = false;
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- run only when the language changes
   }, [language]);
 

@@ -1,4 +1,5 @@
 import { api } from "../../shared/api/client";
+import { createBatchTranslator } from "./batches";
 
 // Client for server/src/routes/translate.js (English -> Indian languages via IndicTrans2).
 
@@ -10,10 +11,8 @@ export const getTranslationStatus = () => {
   return statusPromise;
 };
 
-/** Translate up to 50 short texts. Resolves with translations in the same order. */
-export async function translateTexts(texts, lang) {
-  const unique = [...new Set(texts)];
-  const { translations } = await api("/api/translate", { method: "POST", body: { texts: unique, lang } });
-  const byText = new Map(unique.map((t, i) => [t, translations[i]]));
-  return texts.map((t) => byText.get(t));
-}
+/** translateTexts(texts, lang): any number of texts, translations in the same order. See batches.js. */
+export const translateTexts = createBatchTranslator(async (texts, lang) => {
+  const { translations } = await api("/api/translate", { method: "POST", body: { texts, lang } });
+  return translations;
+});
