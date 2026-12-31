@@ -12,6 +12,7 @@ export function useVisualizer({ defaultSpeed = 1200, initialState = {} } = {}) {
   const [history, setHistory] = useState([]);
   const [currentStep, setCurrentStep] = useState(-1);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
   const [speed, setSpeed] = useState(defaultSpeed);
   const [isLoaded, setIsLoaded] = useState(false);
   const [hold, setHold] = useState(false);
@@ -21,6 +22,7 @@ export function useVisualizer({ defaultSpeed = 1200, initialState = {} } = {}) {
     clearTimeout(playbackTimer.current);
     playbackTimer.current = null;
     setIsPlaying(false);
+    setIsPaused(false);
   }, []);
 
   const stepForward = useCallback(() => {
@@ -36,8 +38,15 @@ export function useVisualizer({ defaultSpeed = 1200, initialState = {} } = {}) {
   }, []);
 
   const togglePlay = useCallback(() => {
-    setIsPlaying((playing) => !playing);
-  }, []);
+    if (isPlaying) {
+      clearTimeout(playbackTimer.current);
+      playbackTimer.current = null;
+      setIsPaused(true);
+    } else {
+      setIsPaused(false);
+    }
+    setIsPlaying(!isPlaying);
+  }, [isPlaying]);
 
   const reset = useCallback(() => {
     clearTimeout(playbackTimer.current);
@@ -46,6 +55,7 @@ export function useVisualizer({ defaultSpeed = 1200, initialState = {} } = {}) {
     setHistory([]);
     setCurrentStep(-1);
     setIsPlaying(false);
+    setIsPaused(false);
     setHold(false);
   }, []);
 
@@ -62,6 +72,7 @@ export function useVisualizer({ defaultSpeed = 1200, initialState = {} } = {}) {
     setCurrentStep(0);
     setIsLoaded(true);
     setIsPlaying(false);
+    setIsPaused(false);
     setHold(false);
   }, []);
 
@@ -108,6 +119,7 @@ export function useVisualizer({ defaultSpeed = 1200, initialState = {} } = {}) {
     currentStep,
     currentState: history[currentStep] || initialState,
     isPlaying,
+    isPaused,
     speed,
     isLoaded,
     stepForward,

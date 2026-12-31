@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { useLocation } from "react-router-dom";
 import { ENGLISH, LANGUAGES, getLanguage } from "../../translation/languages";
 import { getTranslationStatus, translateTexts } from "../../translation/api";
-import { loadVoices, pickVoice, speak, speechRateForSpeed, speechSupported, stopSpeaking } from "./speech";
+import { loadVoices, pauseSpeaking, pickVoice, speak, speechRateForSpeed, speechSupported, stopSpeaking } from "./speech";
 
 const PREFS_KEY = "algoVisualizerNarration";
 
@@ -103,7 +103,7 @@ export function useNarration(visualizer) {
     [language]
   );
 
-  const { history, isLoaded, currentStep, speed, setHold, replaceHistory } = visualizer;
+  const { history, isLoaded, currentStep, speed, isPaused, setHold, replaceHistory } = visualizer;
   const currentStepData = history[currentStep];
 
   // Re-translate what is on screen when the language changes.
@@ -128,6 +128,10 @@ export function useNarration(visualizer) {
   const canSpeak = enabled && supported && isLoaded && Boolean(text) && (voice || language === ENGLISH);
   const playbackRate = speechRateForSpeed(speed);
   useLayoutEffect(() => {
+    if (isPaused) {
+      pauseSpeaking();
+      return undefined;
+    }
     if (!canSpeak) {
       setHold(false);
       return undefined;
@@ -143,7 +147,7 @@ export function useNarration(visualizer) {
     return () => {
       active = false;
     };
-  }, [canSpeak, text, currentStep, voice, playbackRate, language, setHold]);
+  }, [canSpeak, text, currentStep, voice, playbackRate, language, isPaused, setHold]);
 
   useEffect(() => {
     if (!enabled || !isLoaded) stopSpeaking();
