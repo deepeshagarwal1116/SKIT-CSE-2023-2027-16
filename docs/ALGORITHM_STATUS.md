@@ -178,7 +178,7 @@ Topic exam: 30/30 ✅ · 30 min · Important questions: 11
 | Binary Tree Maximum Path Sum | `binary-tree-maximum-path-sum` | Hard | TreeView | ✅ | 15/15 ✅ | — |
 | Binary Tree Boundary Traversal | `binary-tree-boundary-traversal` | Medium | TreeView | ✅ | 15/15 ✅ | — |
 | Binary Tree Views | `binary-tree-views` | Medium | TreeView | ✅ | 15/15 ✅ | — |
-| Serialize & Deserialize Binary Tree | `binary-tree-serialization` | Medium | TreeView | ✅ | — | — |
+| Serialize & Deserialize Binary Tree | `binary-tree-serialization` | Hard | TreeView | ✅ | 20/20 ✅ | — |
 | Binary Tree to Doubly Linked List | `binary-tree-to-dll` | Medium | TreeView | ✅ | 15/15 ✅ | — |
 | Morris Traversal | `morris-traversal` | Medium | TreeView | ✅ | 15/15 ✅ | — |
 | Threaded Binary Tree | `threaded-binary-tree` | Medium | TreeView | ✅ | 15/15 ✅ | — |

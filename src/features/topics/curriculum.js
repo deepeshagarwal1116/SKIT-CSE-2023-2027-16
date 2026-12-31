@@ -172,7 +172,7 @@ export const CURRICULUM = [
       algo("binary-tree-maximum-path-sum", "Binary Tree Maximum Path Sum", "Hard", "Use postorder DFS to find the highest-sum path between any two nodes."),
       algo("binary-tree-boundary-traversal", "Binary Tree Boundary Traversal", "Medium", "Traverse the root, left boundary, leaves, and reversed right boundary in anti-clockwise order."),
       algo("binary-tree-views", "Binary Tree Views", "Medium", "Compute left, right, top, and bottom views with BFS and DFS where appropriate."),
-      algo("binary-tree-serialization", "Serialize & Deserialize Binary Tree", "Medium", "Encode a binary tree with null markers and reconstruct it using preorder recursion or a level-order queue."),
+      algo("binary-tree-serialization", "Serialize & Deserialize Binary Tree", "Hard", "Encode a binary tree with null markers and reconstruct it using a level-order parent queue."),
       algo("binary-tree-to-dll", "Binary Tree to Doubly Linked List", "Medium", "Convert a binary tree in inorder, reusing left and right pointers as prev and next links."),
       algo("morris-traversal", "Morris Traversal", "Medium", "Traverse in inorder or preorder using temporary predecessor threads and O(1) auxiliary space."),
       algo("threaded-binary-tree", "Threaded Binary Tree", "Medium", "Replace null child pointers with inorder predecessor/successor threads for stack-free forward or reverse traversal."),
