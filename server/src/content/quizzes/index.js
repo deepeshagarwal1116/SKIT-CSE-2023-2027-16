@@ -73,6 +73,7 @@ import binaryTreeToDll from "./binary-tree-to-dll.js";
 import morrisTraversal from "./morris-traversal.js";
 import threadedBinaryTree from "./threaded-binary-tree.js";
 import verticalOrderTraversal from "./vertical-order-traversal.js";
+import binaryTreeSerialization from "./binary-tree-serialization.js";
 import permutations from "./permutations.js";
 import combinationSum from "./combination-sum.js";
 import ratInAMaze from "./rat-in-a-maze.js";
@@ -162,6 +163,7 @@ export const QUIZ_BANKS = [
   morrisTraversal,
   threadedBinaryTree,
   verticalOrderTraversal,
+  binaryTreeSerialization,
   permutations,
   combinationSum,
   ratInAMaze,
